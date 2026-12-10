@@ -71,7 +71,7 @@ def _gaussian_blur_per_sample(x: torch.Tensor, sigma: torch.Tensor, k: int = 9) 
     return xx.view(B, C, H, W)
 
 
-def augment_batch(imgs: torch.Tensor, strength: str = "base") -> torch.Tensor:
+def augment_batch(imgs: torch.Tensor, strength: str = "base", color_safe: bool = False) -> torch.Tensor:
     """Vectorized GPU augmentation: uint8 (B,3,H,W) -> normalized float32 (B,3,H,W).
 
     Every image gets its own random draw, with only a handful of batched kernels.
@@ -83,6 +83,7 @@ def augment_batch(imgs: torch.Tensor, strength: str = "base") -> torch.Tensor:
                       padding, brightness/contrast/saturation 1 +- 0.40, per-channel colour gain (white balance) +-8%,
                       random grayscale (p=0.05), Gaussian blur (p=0.3, sigma 0.4-1.6), Gaussian noise (p=0.4, std<=0.04),
                       one random erasing rectangle (p=0.25, 4-16% of the area).
+    color_safe=True   preserves paint hue/saturation (skips saturation jitter, per-channel gain, and random grayscale).
     """
     if strength not in ("base", "strong"):
         raise ValueError(f"unknown aug strength: {strength}")
@@ -117,8 +118,9 @@ def augment_batch(imgs: torch.Tensor, strength: str = "base") -> torch.Tensor:
     x = F.grid_sample(x, grid, mode="bilinear", padding_mode=pad_mode, align_corners=False)
 
     # Colour jitter (brightness, contrast, saturation), per-image factors, random op order per batch
-    j = 0.40 if strong else 0.15
-    for op in torch.randperm(3).tolist():
+    j = 0.15 if color_safe else (0.40 if strong else 0.15)
+    ops = [0, 1] if color_safe else torch.randperm(3).tolist()
+    for op in ops:
         f = (1.0 - j + torch.rand(B, 1, 1, 1, device=dev) * 2 * j)
         if op == 0:
             x = (x * f).clamp_(0.0, 1.0)
@@ -130,11 +132,12 @@ def augment_batch(imgs: torch.Tensor, strength: str = "base") -> torch.Tensor:
             x = ((x - g) * f + g).clamp_(0.0, 1.0)
 
     if strong:
-        # per-channel gain (white balance / lighting colour)
-        x = (x * (1.0 + (torch.rand(B, 3, 1, 1, device=dev) * 2 - 1) * 0.08)).clamp_(0.0, 1.0)
-        # random grayscale
-        gs = torch.rand(B, device=dev) < 0.05
-        x = torch.where(gs[:, None, None, None], _gray(x).expand(-1, 3, -1, -1), x)
+        if not color_safe:
+            # per-channel gain (white balance / lighting colour)
+            x = (x * (1.0 + (torch.rand(B, 3, 1, 1, device=dev) * 2 - 1) * 0.08)).clamp_(0.0, 1.0)
+            # random grayscale
+            gs = torch.rand(B, device=dev) < 0.05
+            x = torch.where(gs[:, None, None, None], _gray(x).expand(-1, 3, -1, -1), x)
         # blur (sigma ~0 -> identity for the images that are not selected)
         sigma = torch.where(torch.rand(B, device=dev) < 0.3, _uniform(B, 0.4, 1.6, dev), torch.zeros(B, device=dev))
         if bool((sigma > 0).any()):
@@ -205,14 +208,16 @@ def add_robustness_args(parser) -> None:
 # Objective
 # ==============================================================================
 class TrainObjective:
-    """Cross-entropy (optional label smoothing) + optional auxiliary make-level loss.
+    """Cross-entropy (optional label smoothing) + optional auxiliary make-level and body-type losses.
 
     The make-level loss is the NLL of P(make) = sum of P(model) over the make's models, so a prediction of the right make
     but the wrong model is penalized less than a wrong make. It needs class names of the form 'Make/Model'.
     """
 
     def __init__(self, class_to_idx: Dict[str, int], label_smoothing: float = 0.0, make_loss_weight: float = 0.0,
-                 device: Optional[torch.device] = None, kd_ls_matrix: Optional[np.ndarray] = None, kd_ls_alpha: float = 0.1):
+                 device: Optional[torch.device] = None, kd_ls_matrix: Optional[np.ndarray] = None, kd_ls_alpha: float = 0.1,
+                 body_loss_weight: float = 0.0, class_to_body: Optional[torch.Tensor] = None,
+                 color_loss_weight: float = 0.0):
         self.ce = nn.CrossEntropyLoss(ignore_index=IGNORE_INDEX, label_smoothing=label_smoothing)
         self.kd_S, self.kd_alpha = None, kd_ls_alpha
         if kd_ls_matrix is not None:
@@ -237,8 +242,19 @@ class TrainObjective:
                 self.make_proj = torch.zeros(len(names), len(makes), device=device)
                 self.make_proj[torch.arange(len(names)), self.class_to_make] = 1.0
                 print(f"[Loss] auxiliary make loss enabled: {len(makes)} makes, weight {make_loss_weight}")
+        self.body_loss_weight = body_loss_weight
+        self.class_to_body = class_to_body.to(device) if class_to_body is not None else None
+        if self.body_loss_weight > 0:
+            print(f"[Loss] auxiliary body-type loss enabled: weight {self.body_loss_weight}")
+        self.color_loss_weight = color_loss_weight
+        if self.color_loss_weight > 0:
+            print(f"[Loss] auxiliary color-branch loss enabled: weight {self.color_loss_weight}")
 
-    def __call__(self, logits: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
+    def __call__(self, logits: torch.Tensor, labels: torch.Tensor,
+                 body_logits: Optional[torch.Tensor] = None,
+                 body_labels: Optional[torch.Tensor] = None,
+                 color_logits: Optional[torch.Tensor] = None,
+                 color_labels: Optional[torch.Tensor] = None) -> torch.Tensor:
         if self.kd_S is not None:
             valid = labels != IGNORE_INDEX
             y = labels.clamp_min(0)
@@ -253,6 +269,19 @@ class TrainObjective:
                                       self.class_to_make[labels.clamp_min(0)])
             loss = loss + self.make_loss_weight * F.nll_loss(torch.log(p_make.clamp_min(1e-8)), make_labels,
                                                              ignore_index=IGNORE_INDEX)
+        if self.body_loss_weight > 0 and body_logits is not None:
+            if body_labels is None and self.class_to_body is not None:
+                body_labels = torch.where(labels == IGNORE_INDEX, torch.full_like(labels, IGNORE_INDEX),
+                                          self.class_to_body[labels.clamp_min(0)])
+            if body_labels is not None:
+                loss = loss + self.body_loss_weight * F.cross_entropy(
+                    body_logits.float(), body_labels, ignore_index=IGNORE_INDEX
+                )
+        if self.color_loss_weight > 0 and color_logits is not None and color_labels is not None:
+            if bool((color_labels != IGNORE_INDEX).any()):
+                loss = loss + self.color_loss_weight * F.cross_entropy(
+                    color_logits.float(), color_labels, ignore_index=IGNORE_INDEX
+                )
         return loss
 
 
@@ -284,7 +313,8 @@ class ModelEMA:
 # ==============================================================================
 class PlatesManiaDataset(Dataset):
     def __init__(self, df: pd.DataFrame, base_img_dir: Path, img_size: int = 512,
-                 crop_top_pct: float = 0.15, crop_bottom_pct: float = 0.0, crop_jitter: float = 0.0):
+                 crop_top_pct: float = 0.15, crop_bottom_pct: float = 0.0, crop_jitter: float = 0.0,
+                 return_color: bool = False):
         col = "image_path" if "image_path" in df.columns else "image_rel_path"
         base_str = str(base_img_dir)
         strip_images = bool(base_str) and not os.path.isdir(os.path.join(base_str, "images"))
@@ -302,6 +332,12 @@ class PlatesManiaDataset(Dataset):
             paths.append(full_p)
         self.paths = paths
         self.labels = df["label"].values.astype(np.int64)
+        self.return_color = return_color
+        self.color_labels = (
+            df["color_label"].values.astype(np.int64)
+            if "color_label" in df.columns
+            else np.full(len(df), IGNORE_INDEX, dtype=np.int64)
+        )
         self.img_size = img_size
         self.crop_top_pct = crop_top_pct
         self.crop_bottom_pct = crop_bottom_pct
@@ -318,15 +354,21 @@ class PlatesManiaDataset(Dataset):
             top = int(h * jitter_fraction(self.crop_top_pct, self.crop_jitter))
             bottom = max(top + 10, int(h * (1.0 - jitter_fraction(self.crop_bottom_pct, self.crop_jitter))))
             cropped = img[:, top:bottom, :]
-            return resize_uint8(cropped, self.img_size), self.labels[idx]
+            out_img = resize_uint8(cropped, self.img_size)
+            if self.return_color:
+                return out_img, self.labels[idx], self.color_labels[idx]
+            return out_img, self.labels[idx]
         except Exception as e:
             print(f"[WARN] Failed to load image {path}: {e}", file=sys.stderr, flush=True)
-            return torch.zeros((3, self.img_size, self.img_size), dtype=torch.uint8), IGNORE_INDEX
+            z = torch.zeros((3, self.img_size, self.img_size), dtype=torch.uint8)
+            if self.return_color:
+                return z, IGNORE_INDEX, IGNORE_INDEX
+            return z, IGNORE_INDEX
 
 
 class ExternalMergedDataset(Dataset):
     def __init__(self, df: pd.DataFrame, img_size: int = 512, crop_bottom_pct: float = 0.0, crop_jitter: float = 0.0,
-                 base_img_dir: Optional[Path] = None):
+                 base_img_dir: Optional[Path] = None, return_color: bool = False):
         if base_img_dir is None:
             try:
                 import paths as _paths
@@ -347,6 +389,12 @@ class ExternalMergedDataset(Dataset):
                 resolved_paths.append(raw_p)
         self.paths = np.array(resolved_paths)
         self.labels = df["label"].values.astype(np.int64)
+        self.return_color = return_color
+        self.color_labels = (
+            df["color_label"].values.astype(np.int64)
+            if "color_label" in df.columns
+            else np.full(len(df), IGNORE_INDEX, dtype=np.int64)
+        )
         self.img_size = img_size
         self.crop_bottom_pct = crop_bottom_pct
         self.crop_jitter = crop_jitter
@@ -373,10 +421,37 @@ class ExternalMergedDataset(Dataset):
             else:
                 bottom_h = max(20, int(h * (1.0 - jitter_fraction(self.crop_bottom_pct, self.crop_jitter))))
                 cropped = img[:, :bottom_h, :]
-            return resize_uint8(cropped, self.img_size), self.labels[idx]
+            out_img = resize_uint8(cropped, self.img_size)
+            if self.return_color:
+                return out_img, self.labels[idx], self.color_labels[idx]
+            return out_img, self.labels[idx]
         except Exception as e:
             print(f"[WARN] Failed to load image {path}: {e}", file=sys.stderr, flush=True)
-            return torch.zeros((3, self.img_size, self.img_size), dtype=torch.uint8), IGNORE_INDEX
+            z = torch.zeros((3, self.img_size, self.img_size), dtype=torch.uint8)
+            if self.return_color:
+                return z, IGNORE_INDEX, IGNORE_INDEX
+            return z, IGNORE_INDEX
+
+
+class ColorFolderDataset(Dataset):
+    """Dataset of color-labeled images returning (img_uint8, IGNORE_INDEX, color_label)."""
+
+    def __init__(self, samples: list, img_size: int = 512):
+        self.paths = [str(p) for p, _ in samples]
+        self.color_labels = np.array([int(lbl) for _, lbl in samples], dtype=np.int64)
+        self.img_size = img_size
+
+    def __len__(self):
+        return len(self.paths)
+
+    def __getitem__(self, idx: int):
+        path = self.paths[idx]
+        try:
+            img = io.read_image(path, mode=io.ImageReadMode.RGB)
+            return resize_uint8(img, self.img_size), IGNORE_INDEX, self.color_labels[idx]
+        except Exception as e:
+            print(f"[WARN] Failed to load image {path}: {e}", file=sys.stderr, flush=True)
+            return torch.zeros((3, self.img_size, self.img_size), dtype=torch.uint8), IGNORE_INDEX, IGNORE_INDEX
 
 
 # ==============================================================================
@@ -393,10 +468,12 @@ class VMMRNet(nn.Module):
     """
 
     def __init__(self, backbone: nn.Module, pool: str = "gap", make_gating: str = "none",
-                 make_proj: Optional[torch.Tensor] = None):
+                 make_proj: Optional[torch.Tensor] = None, body_head: bool = False, num_body_types: int = 8,
+                 color_tap_idx: Optional[int] = None, num_colors: int = 10):
         super().__init__()
         self.features, self.classifier = backbone.features, backbone.classifier
-        self.pool, self.make_gating = pool, make_gating
+        self.pool, self.make_gating, self.body_head = pool, make_gating, body_head
+        self.color_tap_idx, self.num_colors = color_tap_idx, num_colors
         n_cls, dim = self.classifier[1].weight.shape
         if pool == "gem":
             self.gem_p = nn.Parameter(torch.tensor(3.0))
@@ -406,6 +483,15 @@ class VMMRNet(nn.Module):
             self.make_fc = nn.Linear(dim, make_proj.shape[1])
             self.beta = nn.Parameter(torch.zeros(1 if make_gating == "scalar" else n_cls))
             self.register_buffer("make_proj", make_proj.float().clone())
+        if body_head:
+            self.body_fc = nn.Linear(dim, num_body_types)
+        if color_tap_idx is not None:
+            if not (0 <= color_tap_idx < len(self.features) - 1):
+                raise ValueError(f"color_tap_idx must be in [0, {len(self.features) - 2}], got {color_tap_idx}")
+            self.color_tail = copy.deepcopy(self.features[color_tap_idx + 1 :])
+            for prm in self.color_tail.parameters():
+                prm.requires_grad = True
+            self.color_fc = nn.Linear(dim, num_colors)
 
     def _pool(self, f: torch.Tensor) -> torch.Tensor:
         if self.pool == "gem":
@@ -426,27 +512,54 @@ class VMMRNet(nn.Module):
             logits = logits + (self.beta * log_pm).to(logits.dtype)
         return logits, make_logits
 
+    def _forward_features(self, x: torch.Tensor):
+        if self.color_tap_idx is None:
+            return self.features(x), None
+        tap = self.features[: self.color_tap_idx + 1](x)
+        f_main = self.features[self.color_tap_idx + 1 :](tap)
+        f_color = self.color_tail(tap)
+        c_emb = torch.flatten(F.adaptive_avg_pool2d(f_color, (1, 1)), 1)
+        return f_main, self.color_fc(c_emb)
+
     def forward_train(self, x: torch.Tensor):
-        """(logits, make_logits-or-None); make_logits feeds the dedicated make recognizer loss."""
-        return self._heads(self._pool(self.features(x)))
+        """Returns (logits, make_logits[, body_logits][, color_logits]) depending on enabled heads."""
+        f_main, color_logits = self._forward_features(x)
+        e = self._pool(f_main)
+        logits, make_logits = self._heads(e)
+        if self.body_head and self.color_tap_idx is not None:
+            return logits, make_logits, self.body_fc(e), color_logits
+        if self.body_head:
+            return logits, make_logits, self.body_fc(e)
+        if self.color_tap_idx is not None:
+            return logits, make_logits, color_logits
+        return logits, make_logits
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.forward_train(x)[0]
 
     def forward_export(self, x: torch.Tensor):
-        features = self.features(x)
+        features, color_logits = self._forward_features(x)
         e = self._pool(features)
         logits, _ = self._heads(e)
         class_maps = F.conv2d(features, self.classifier[1].weight[:, :, None, None])
+        if self.body_head and self.color_tap_idx is not None:
+            return logits, self.body_fc(e), color_logits, e, class_maps
+        if self.body_head:
+            return logits, self.body_fc(e), e, class_maps
+        if self.color_tap_idx is not None:
+            return logits, color_logits, e, class_maps
         return logits, e, class_maps
 
 
 def create_vmmr_model(num_classes: int, dropout: float = 0.25, unfreeze_layers: int = 5, pool: str = "gap",
-                      make_gating: str = "none", class_to_idx: Optional[Dict[str, int]] = None) -> VMMRNet:
+                      make_gating: str = "none", class_to_idx: Optional[Dict[str, int]] = None,
+                      body_head: bool = False, num_body_types: int = 8,
+                      color_tap_idx: Optional[int] = None, num_colors: int = 10) -> VMMRNet:
     backbone = create_model(num_classes, dropout, unfreeze_layers)
     make_proj = build_make_proj(class_to_idx) if (make_gating != "none" and class_to_idx) else None
-    model = VMMRNet(backbone, pool, make_gating, make_proj)
-    for name in ("gem_p", "make_fc", "beta"):                      # new heads always train
+    model = VMMRNet(backbone, pool, make_gating, make_proj, body_head=body_head, num_body_types=num_body_types,
+                    color_tap_idx=color_tap_idx, num_colors=num_colors)
+    for name in ("gem_p", "make_fc", "beta", "body_fc", "color_tail", "color_fc"):
         mod = getattr(model, name, None)
         if mod is not None:
             for prm in (mod.parameters() if isinstance(mod, nn.Module) else [mod]):
@@ -457,7 +570,11 @@ def create_vmmr_model(num_classes: int, dropout: float = 0.25, unfreeze_layers: 
 def model_cfg_of(model: VMMRNet, img_size: int, dropout: float, unfreeze_layers: int) -> dict:
     return {"num_classes": model.classifier[1].out_features, "dropout": dropout, "unfreeze_layers": unfreeze_layers,
             "img_size": img_size, "pool": model.pool, "make_gating": model.make_gating,
-            "num_makes": (model.make_proj.shape[1] if model.make_gating != "none" else 0)}
+            "num_makes": (model.make_proj.shape[1] if model.make_gating != "none" else 0),
+            "body_head": model.body_head,
+            "num_body_types": (model.body_fc.out_features if model.body_head else 0),
+            "color_tap_idx": model.color_tap_idx,
+            "num_colors": (model.num_colors if model.color_tap_idx is not None else 0)}
 
 
 def load_vmmr_from_pt(path, device="cpu") -> VMMRNet:
@@ -466,21 +583,109 @@ def load_vmmr_from_pt(path, device="cpu") -> VMMRNet:
     cfg = ck["model_cfg"]
     backbone = create_model(cfg["num_classes"], cfg.get("dropout", 0.25), cfg.get("unfreeze_layers", 5))
     proj = torch.zeros(cfg["num_classes"], cfg["num_makes"]) if cfg.get("make_gating", "none") != "none" else None
-    model = VMMRNet(backbone, cfg.get("pool", "gap"), cfg.get("make_gating", "none"), proj)
+    model = VMMRNet(backbone, cfg.get("pool", "gap"), cfg.get("make_gating", "none"), proj,
+                    body_head=cfg.get("body_head", False), num_body_types=cfg.get("num_body_types", 8),
+                    color_tap_idx=cfg.get("color_tap_idx", None), num_colors=cfg.get("num_colors", 10))
     model.load_state_dict(ck["state_dict"])
     return model.to(device).eval()
 
 
+def load_warm_start_weights(
+    model: VMMRNet,
+    pt_path: Path,
+    src_class_to_idx: Optional[Dict[str, int]] = None,
+    dst_class_to_idx: Optional[Dict[str, int]] = None,
+) -> dict:
+    """Transfer compatible backbone, pooling, classifier, and make-head weights from an earlier VMMRNet checkpoint.
+
+    When both `src_class_to_idx` and `dst_class_to_idx` are provided, overlapping classes and makes are matched by
+    normalized alphanumeric name so index reordering (e.g. Run 5 -> label_map_final.json) is handled cleanly.
+    """
+    import re
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+
+    ck = torch.load(str(pt_path), map_location="cpu", weights_only=False)
+    src_sd = ck["state_dict"] if "state_dict" in ck else ck
+    dst_sd = model.state_dict()
+
+    copied_exact = 0
+    for k, v in src_sd.items():
+        if k in dst_sd and dst_sd[k].shape == v.shape and not k.startswith(("classifier.", "make_fc.", "beta", "make_proj")):
+            dst_sd[k].copy_(v)
+            copied_exact += 1
+
+    if "gem_p" in src_sd and "gem_p" in dst_sd:
+        dst_sd["gem_p"].copy_(src_sd["gem_p"])
+
+    # Initialize branched color_tail from source features[color_tap_idx + 1:] if not already in src_sd
+    if getattr(model, "color_tap_idx", None) is not None:
+        prefix = f"features."
+        tap_start = model.color_tap_idx + 1
+        for k, v in dst_sd.items():
+            if k.startswith("color_tail.") and k not in src_sd:
+                parts = k.split(".", 2)
+                if len(parts) == 3 and parts[1].isdigit():
+                    src_feat_k = f"{prefix}{tap_start + int(parts[1])}.{parts[2]}"
+                    if src_feat_k in src_sd and src_sd[src_feat_k].shape == v.shape:
+                        v.copy_(src_sd[src_feat_k])
+
+    matched_cls = 0
+    if "classifier.1.weight" in src_sd and "classifier.1.weight" in dst_sd:
+        sw, sb = src_sd["classifier.1.weight"], src_sd["classifier.1.bias"]
+        dw, db = dst_sd["classifier.1.weight"], dst_sd["classifier.1.bias"]
+        if src_class_to_idx and dst_class_to_idx:
+            src_norm = {norm(k): i for k, i in src_class_to_idx.items()}
+            for name, di in dst_class_to_idx.items():
+                si = src_norm.get(norm(name))
+                if si is not None and si < sw.shape[0] and di < dw.shape[0]:
+                    dw[di].copy_(sw[si])
+                    db[di].copy_(sb[si])
+                    if "beta" in src_sd and "beta" in dst_sd and src_sd["beta"].numel() > 1 and dst_sd["beta"].numel() > 1:
+                        dst_sd["beta"][di].copy_(src_sd["beta"][si])
+                    matched_cls += 1
+        else:
+            n = min(sw.shape[0], dw.shape[0])
+            dw[:n].copy_(sw[:n])
+            db[:n].copy_(sb[:n])
+            matched_cls = n
+
+    matched_makes = 0
+    if "make_fc.weight" in src_sd and "make_fc.weight" in dst_sd and src_class_to_idx and dst_class_to_idx:
+        src_makes = sorted({k.split("/", 1)[0] for k in src_class_to_idx if "/" in k})
+        dst_makes = sorted({k.split("/", 1)[0] for k in dst_class_to_idx if "/" in k})
+        src_m_norm = {norm(m): i for i, m in enumerate(src_makes)}
+        for di, m in enumerate(dst_makes):
+            si = src_m_norm.get(norm(m))
+            if si is not None and si < src_sd["make_fc.weight"].shape[0] and di < dst_sd["make_fc.weight"].shape[0]:
+                dst_sd["make_fc.weight"][di].copy_(src_sd["make_fc.weight"][si])
+                dst_sd["make_fc.bias"][di].copy_(src_sd["make_fc.bias"][si])
+                matched_makes += 1
+
+    model.load_state_dict(dst_sd)
+    stats = {"copied_exact": copied_exact, "matched_classes": matched_cls, "matched_makes": matched_makes}
+    print(f"[WarmStart] Loaded {pt_path.name}: {stats}")
+    return stats
+
+
 def build_param_groups(model: VMMRNet, backbone_lr: float, head_lr: float, layer_lr_decay: float = 1.0):
     """AdamW param groups. layer_lr_decay=1 -> one backbone group (the original behaviour); otherwise block i of
-    features gets backbone_lr * decay**(n_blocks-1-i), so shallow blocks move less."""
-    head = [p for n, p in model.named_parameters() if not n.startswith("features.") and p.requires_grad]
+    features (and color_tail if present) gets backbone_lr * decay**(n_blocks-1-i), so shallow blocks move less."""
+    head = [p for n, p in model.named_parameters()
+            if not n.startswith(("features.", "color_tail.")) and p.requires_grad]
     if layer_lr_decay == 1.0:
-        groups = [{"params": [p for p in model.features.parameters() if p.requires_grad], "lr": backbone_lr}]
+        bb_params = [p for p in model.features.parameters() if p.requires_grad]
+        if getattr(model, "color_tail", None) is not None:
+            bb_params += [p for p in model.color_tail.parameters() if p.requires_grad]
+        groups = [{"params": bb_params, "lr": backbone_lr}]
     else:
         n = len(model.features)
         groups = [{"params": [p for p in blk.parameters() if p.requires_grad],
                    "lr": backbone_lr * layer_lr_decay ** (n - 1 - i)} for i, blk in enumerate(model.features)]
+        if getattr(model, "color_tail", None) is not None:
+            tap_start = model.color_tap_idx + 1
+            groups += [{"params": [p for p in blk.parameters() if p.requires_grad],
+                        "lr": backbone_lr * layer_lr_decay ** (n - 1 - (tap_start + j))}
+                       for j, blk in enumerate(model.color_tail)]
         groups = [g for g in groups if g["params"]]
     return groups + [{"params": head, "lr": head_lr}]
 
@@ -614,6 +819,18 @@ def export_to_onnx(model: nn.Module, num_classes: int, img_size: int, out_onnx_p
     cpu_model = OnnxExportWrapper(copy.deepcopy(model).cpu()).eval()
     dummy_input = torch.randn(1, 3, img_size, img_size, device="cpu")
 
+    has_body = bool(getattr(model, "body_head", False))
+    has_color = getattr(model, "color_tap_idx", None) is not None
+    output_names = ["predictions"]
+    if has_body:
+        output_names.append("body_type_predictions")
+    if has_color:
+        output_names.append("color_predictions")
+    output_names.extend(["embeddings", "class_maps"])
+    dynamic_axes = {"input_image": {0: "batch_size"}}
+    for name in output_names:
+        dynamic_axes[name] = {0: "batch_size"}
+
     out_onnx_path.parent.mkdir(parents=True, exist_ok=True)
     torch.onnx.export(
         cpu_model,
@@ -623,12 +840,11 @@ def export_to_onnx(model: nn.Module, num_classes: int, img_size: int, out_onnx_p
         opset_version=13,
         do_constant_folding=True,
         input_names=["input_image"],
-        output_names=["predictions", "embeddings", "class_maps"],
-        dynamic_axes={"input_image": {0: "batch_size"}, "predictions": {0: "batch_size"},
-                      "embeddings": {0: "batch_size"}, "class_maps": {0: "batch_size"}},
+        output_names=output_names,
+        dynamic_axes=dynamic_axes,
         dynamo=False
     )
-    print(f"[ONNX] Exported model successfully to: {out_onnx_path}")
+    print(f"[ONNX] Exported model successfully to: {out_onnx_path} (outputs={output_names})")
 
 
 def save_run_config(output_dir: Path, args, script_name: str, extra: Optional[dict] = None) -> Path:

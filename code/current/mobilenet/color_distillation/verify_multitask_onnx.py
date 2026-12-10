@@ -50,6 +50,9 @@ def main():
     parser.add_argument("--label-map", default=str(MOBILENET_DIR / "backup_run4" / "output_run4" / "models" / "label_map.json"))
     parser.add_argument("--annotations", default=str(MOBILENET_DIR / "annotation_runs" / "run2" / "annotations.csv"))
     parser.add_argument("--num-samples", type=int, default=256, help="Number of test samples to verify")
+    parser.add_argument("--num-colors", type=int, choices=[10, 13], default=13)
+    parser.add_argument("--expect-body-type", action="store_true", help="Require body_type_predictions (5-output Run 6 ONNX)")
+    parser.add_argument("--skip-bench", action="store_true", help="Only verify signatures and single forward pass")
     args = parser.parse_args()
 
     onnx_path = Path(args.onnx_path)
@@ -81,11 +84,23 @@ def main():
         print(f"  - {out.name:20s}: shape={out.shape}, type={out.type}")
 
     expected_outputs = {"predictions", "color_predictions", "embeddings", "class_maps"}
+    if args.expect_body_type:
+        expected_outputs.add("body_type_predictions")
     actual_outputs = {out.name for out in outputs}
     if not expected_outputs.issubset(actual_outputs):
-        print(f"[WARN] Expected outputs {expected_outputs} but got {actual_outputs}")
-    else:
-        print("[SUCCESS] All 4 multi-task outputs verified!")
+        print(f"[ERROR] Expected outputs {expected_outputs} but got {actual_outputs}")
+        sys.exit(1)
+    color_out = next(out for out in outputs if out.name == "color_predictions")
+    if color_out.shape[-1] != args.num_colors:
+        print(f"[ERROR] Expected color_predictions dim {args.num_colors}, got {color_out.shape}")
+        sys.exit(1)
+    print(f"[SUCCESS] All {len(expected_outputs)} multi-task outputs verified!")
+
+    if args.skip_bench:
+        dummy = np.random.randn(1, 3, 512, 512).astype(np.float32)
+        outs = session.run(None, {"input_image": dummy})
+        print("[SUCCESS] Single forward pass succeeded:", [o.shape for o in outs])
+        return
 
     # 2. Benchmark Latency
     print("\n--- Latency Benchmark ---")

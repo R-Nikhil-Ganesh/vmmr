@@ -1,18 +1,20 @@
-# Run 6 — Production Full-Taxonomy Upgrade: 1,416-Class Vehicle Recognition & Multi-Task Car Body Type Classification
+# Run 6 — Multi-Task Upgrade (1,235-Class Split Comparable to Run 5): Body Type & Branched Color Tail
 
 ## 1. Goal & Architectural Overview
 
-Upgrade the production **Model C** vehicle recognition system from the 1,235-class base taxonomy to the **complete 1,416-class taxonomy** across **49 vehicle makes**, while adding direct, native **vehicle body type (car type)** recognition (SUV, Sedan, Hatchback, Coupe, Convertible, Wagon, Pickup, Van).
+Upgrade the production **Model C** vehicle recognition system on the **exact 1,235-class / 35-make split** used in Run 5 (`PM_MANIFEST_CSV` + `splits_1235models/` with `label < 1235`) for apples-to-apples comparison, while adding **8-class car body type** recognition and a **branched MobileNetV2 10-class color tail**:
 
-The resulting unified multi-task ONNX model will simultaneously output:
+1. **Stage 1 (`train_mobilenet_v2_run6.py`, single-tail)**: Warm-starts from Run 5 and trains all 19 blocks unlocked on 1,235-class Make/Model + 8-class Body Type → 4-output `mobilenet_v2_best.onnx`.
+2. **Stage 2 (`layer_probe.py`)**: Probes Stage 1's unlocked Run 6 ONNX on the 10-class color taxonomy to select the optimal tap block $k$ (`best_color_layer.json`).
+3. **Stage 3 (`train_mobilenet_v2_run6.py --tap-layer-json`)**: Warm-starts from Stage 1's `.pt` checkpoint, keeps the shared stem `features[0:k+1]` **unlocked**, and jointly trains `main_tail` (`features[k+1:19]`) and `color_tail` (`cloned features[k+1:19]` + `color_fc`) → native 5-output ONNX.
 
 | Output Name | Tensor Shape | Description | Origin / Tap Point |
 | :--- | :---: | :--- | :--- |
-| `predictions` | `B × 1416` | Fine-grained Make/Model logits (49 makes, 1,416 models) | Make-gated classifier head |
+| `predictions` | `B × 1235` | Fine-grained Make/Model logits (35 makes, 1,235 models) | Make-gated classifier head (`main_tail`) |
 | `body_type_predictions` | `B × 8` | Car body type logits (`sedan`, `suv`, `hatchback`, etc.) | Semantic `embeddings` (1,280-D) |
-| `color_predictions` | `B × 13` | Vehicle paint color logits | Photometric `features[16]` (160-D) |
+| `color_predictions` | `B × 10` | Vehicle paint color logits (`Black`, `White`, ..., `Silver/Grey`) | Branched `color_tail` (`features[k+1:19]`) |
 | `embeddings` | `B × 1280` | Latent vehicle feature representation | Penultimate layer after GeM pooling ($p=3.0$) |
-| `class_maps` | `B × 1416 × 16 × 16` | Per-class spatial evidence heatmaps | $1\times 1$ convolution on `features[18]` |
+| `class_maps` | `B × 1235 × 16 × 16` | Per-class spatial evidence heatmaps | $1\times 1$ convolution on `features[18]` |
 
 ---
 
@@ -20,12 +22,11 @@ The resulting unified multi-task ONNX model will simultaneously output:
 
 | Fact | Source / Verification | Architectural Effect |
 | :--- | :--- | :--- |
-| **Complete 1,416-Class Split** | `splits_1235models/label_map.json` (1,416 classes, 49 makes) | Run 5 restricted training to 1,235 classes (`--taxonomy base`), dropping 22,651 External train rows. Run 6 trains on all 1,416 classes (`--taxonomy auto`), utilizing the entire dataset. |
-| **External Training Data Scale** | `splits_1235models/train.csv` (47,805 total rows) | 22,651 rows are in classes 1235–1415. Incorporating them fully expands vehicle coverage across European, Asian, and American markets. |
-| **Run 5 Champion Weights Available** | `run5/output_run5/models/mobilenet_v2_best.pt` | Run 5 fine-tuned all 19 backbone blocks with GeM pooling ($p=3.0$) and layerwise LR decay ($\gamma=0.85$). We warm-start from this checkpoint to accelerate convergence and retain feature fidelity. |
+| **Verified 1,593-Class Final Label Map** | `run6/label_map_final.json` (1,593 classes, 49 makes) | Deduplicated case-insensitively and alphanumeric-normalized across all on-folder classes (`web_scrap`, `1-merged_data`, `dvm_car`). Run 6 trains on all 1,593 classes. |
+| **Name-Based Warm-Start from Run 5** | `run5/output_run5/models/mobilenet_v2_best.pt` + `run5/output_run5/models/label_map.json` | Run 5 fine-tuned all 19 backbone blocks with GeM pooling ($p=3.0$) and layerwise LR decay ($\gamma=0.85$). Overlapping `Make/Model` and `Make` weights are transferred by normalized name into the 1,593-class head. |
 | **Ground-Truth Body Type Datasets** | Stanford Cars (16,185 images), BoxCars116k (26,853 images), CompCars (136k images) | High-quality image-level body type annotations exist for training and validating the body type head. |
 | **Unambiguous Model-to-Body Mapping** | Catalog specifications across the 1,416 classes | Over 85% of fine-grained models possess an unambiguous primary body style (e.g. RAV4 $\to$ SUV, F-150 $\to$ Pickup, Camry $\to$ Sedan, Odyssey $\to$ Van). This provides strong supervision across the ~800k PlatesMania images. |
-| **Reference Production Color Head** | `color_distillation/output_mlp512x2/` (Deep MLP-512×2) | 77.43% accuracy on independent CompCars human GT. Spliced onto `features[16]` of the final ONNX model. |
+| **Reference Production Color Head** | `run6/train/train_color_head_run6.py` (Deep MLP-512×2, 10 colors) | Re-trained on Run 6 `features[16]` using `label_map_final.json`'s 10-class color taxonomy (`Black`, `White`, `Red`, `Yellow`, `Blue`, `Green`, `Purple`, `Brown`, `Champagne`, `Silver/Grey`) and spliced onto the final ONNX model. |
 
 ---
 
@@ -67,25 +68,25 @@ flowchart TD
 
     subgraph MultiTaskHeads["Multi-Task Heads"]
         F16 --> CH["Color Head (Deep MLP-512x2)"]
-        CH --> C_OUT["color_predictions: B x 13"]
+        CH --> C_OUT["color_predictions: B x 10"]
 
         EMB --> MG["Make Head (Linear 1280 -> 49)"]
-        EMB --> CLS["Classifier (Linear 1280 -> 1416)"]
+        EMB --> CLS["Classifier (Linear 1280 -> 1593)"]
         MG -.->|Beta * Log P(make)| CLS
-        CLS --> M_OUT["predictions: B x 1416"]
+        CLS --> M_OUT["predictions: B x 1593"]
 
         EMB --> BH["Body Type Head (Linear 1280 -> 8)"]
         BH --> B_OUT["body_type_predictions: B x 8"]
 
-        F18 --> CMAP["1x1 Conv (1280 -> 1416)"]
-        CMAP --> MAP_OUT["class_maps: B x 1416 x 16 x 16"]
+        F18 --> CMAP["1x1 Conv (1280 -> 1593)"]
+        CMAP --> MAP_OUT["class_maps: B x 1593 x 16 x 16"]
     end
 ```
 
 ### 4.1. Joint Multi-Task Objective
 
 During training, each batch provides:
-- Vehicle model label $y_{\text{model}} \in \{0 \dots 1415\}$
+- Vehicle model label $y_{\text{model}} \in \{0 \dots 1592\}$
 - Vehicle make label $y_{\text{make}} \in \{0 \dots 48\}$ (from marginalization projection)
 - Vehicle body type label $y_{\text{body}} \in \{0 \dots 7\}$ (from class mapping + dataset ground truth)
 
@@ -98,8 +99,8 @@ where $w_{\text{make}} = 0.3$, $w_{\text{body}} = 0.3$, and $\mathcal{L}_{\text{
 To eliminate cold-start instability and maintain the high accuracy of the Run 5 model, weights are transferred via `load_warm_start_weights`:
 1. `features.*` (Backbone 19 blocks): 100% copied from Run 5.
 2. `gem_p` (GeM pooling parameter): Copied from Run 5.
-3. `classifier.1.weight[0:1235, :]` and `classifier.1.bias[0:1235]`: Copied from Run 5. New classes ($1235 \dots 1415$) initialized with Xavier uniform.
-4. `make_fc.weight` and `bias`: The 35 existing makes copied from Run 5; the 14 new makes initialized with Xavier uniform.
+3. `classifier.1.weight`, `classifier.1.bias`, and `beta`: Copied by normalized `Make/Model` name from Run 5 (`1,235` classes) into matching indices of `label_map_final.json` (`1,593` classes); new classes initialized with Xavier uniform (bias `0`, `beta = 0`).
+4. `make_fc.weight` and `bias`: Copied by normalized `Make` name for overlapping makes; new makes initialized with Xavier uniform.
 5. `body_fc` (Linear $1280 \to 8$): Initialized with Xavier uniform.
 
 ---
@@ -113,11 +114,11 @@ To eliminate cold-start instability and maintain the high accuracy of the Run 5 
 - String parsing and alias normalization functions for external datasets.
 
 #### [NEW] `code/current/mobilenet/body_type/build_body_type_map.py`
-- Loads `splits_1235models/label_map.json` (1,416 classes).
-- Maps all 1,416 classes to their body type using catalog definitions and verified keywords.
+- Loads `run6/label_map_final.json` (1,593 classes).
+- Maps all 1,593 classes to their body type using catalog definitions and verified keywords.
 - Generates:
-  - `code/current/mobilenet/body_type/data/body_type_map_1416.json`
-  - `code/current/mobilenet/body_type/data/body_type_proj_1416.npy` (shape: `[1416, 8]`)
+  - `code/current/mobilenet/body_type/data/body_type_map_1593.json`
+  - `code/current/mobilenet/body_type/data/body_type_proj_1593.npy` (shape: `[1593, 8]`)
 
 ---
 
@@ -137,17 +138,17 @@ To eliminate cold-start instability and maintain the high accuracy of the Run 5 
 
 #### [NEW] `code/current/mobilenet/run6/train/train_mobilenet_v2_run6.py`
 *(Or updated `train_mobilenet_v2_merged.py`)*:
-- Sets default `--taxonomy auto` (1,416 classes).
-- Accepts `--warm-start-pt` (pointing to Run 5 checkpoint).
+- Sets default `--label-map-path` to `run6/label_map_final.json` (1,593 classes).
+- Accepts `--warm-start-pt` (pointing to Run 5 checkpoint) and `--warm-start-label-map`.
 - Accepts `--body-loss-weight` (default `0.3`).
-- Accepts `--body-type-map` (pointing to `body_type_map_1416.json`).
+- Accepts `--body-type-map` (pointing to `body_type_map_1593.json`).
 - Outputs to `code/current/mobilenet/run6/output_run6/`.
 
 #### [NEW] `code/current/mobilenet/bash_scripts/run_train_run6.sh`
 - Tmux-wrapped runner executing:
   ```bash
   python train_mobilenet_v2_run6.py \
-      --taxonomy auto \
+      --label-map-path code/current/mobilenet/run6/label_map_final.json \
       --unfreeze-layers 19 \
       --layer-lr-decay 0.85 \
       --pool gem \
@@ -155,6 +156,7 @@ To eliminate cold-start instability and maintain the high accuracy of the Run 5 
       --make-loss-weight 0.3 \
       --body-loss-weight 0.3 \
       --warm-start-pt code/current/mobilenet/run5/output_run5/models/mobilenet_v2_best.pt \
+      --warm-start-label-map code/current/mobilenet/run5/output_run5/models/label_map.json \
       --aug-strength strong \
       --crop-jitter 0.08 \
       --label-smoothing 0.1 \
@@ -170,7 +172,7 @@ To eliminate cold-start instability and maintain the high accuracy of the Run 5 
 #### [NEW] `code/current/mobilenet/body_type/export_multitask_5outputs.py`
 - Loads `run6/output_run6/models/mobilenet_v2_best.onnx` (which contains `predictions`, `body_type_predictions`, `embeddings`, `class_maps`).
 - Splices the reference Deep MLP-512×2 color head onto `features[16]`.
-- Exports `run6/output_run6/models/mobilenet_v2_multitask_1416_5outputs.onnx`.
+- Exports `run6/output_run6/models/mobilenet_v2_multitask_1593_5outputs.onnx`.
 
 ---
 

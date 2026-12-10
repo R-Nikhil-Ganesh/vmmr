@@ -52,6 +52,16 @@ COLOR2IDX = {c: i for i, c in enumerate(COLORS)}
 L16_ONNX_OUTPUT = "/features/features.16/Add_output_0"
 L16_CHANNELS = 160
 
+TAP_LAYERS = {
+    "L3": ("/features/features.3/Add_output_0", 24),
+    "L6": ("/features/features.6/Add_output_0", 32),
+    "L10": ("/features/features.10/Add_output_0", 64),
+    "L13": ("/features/features.13/Add_output_0", 96),
+    "L16": ("/features/features.16/Add_output_0", 160),
+    "L17": ("/features/features.17/conv/conv.2/Conv_output_0", 320),
+    "L18": ("/features/features.18/features.18.2/Clip_output_0", 1280),
+}
+
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 3, 1, 1)
 IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(1, 3, 1, 1)
 
@@ -234,14 +244,17 @@ def export_multitask_onnx(
     std: np.ndarray,
     out_onnx_path: str,
     head_type: str = "mlp",
+    num_colors: int = len(COLORS),
+    tap_onnx_output: str = L16_ONNX_OUTPUT,
+    tap_channels: int = L16_CHANNELS,
 ):
     """Splices the trained color head directly into the ONNX graph."""
-    print(f"[Export] Splicing color head ({head_type}) onto {base_onnx_path}...")
+    print(f"[Export] Splicing color head ({head_type}, {tap_onnx_output}, {tap_channels}ch -> {num_colors}) onto {base_onnx_path}...")
     model = onnx.load(base_onnx_path)
 
     pool_node = helper.make_node(
         "GlobalAveragePool",
-        inputs=[L16_ONNX_OUTPUT],
+        inputs=[tap_onnx_output],
         outputs=["color_pool_raw"],
         name="color_head_pool",
     )
@@ -255,8 +268,8 @@ def export_multitask_onnx(
 
     scale = (1.0 / std).astype(np.float32)
     shift = (-mean / std).astype(np.float32)
-    scale_init = helper.make_tensor("color_norm_scale", TensorProto.FLOAT, [L16_CHANNELS], scale.flatten())
-    shift_init = helper.make_tensor("color_norm_shift", TensorProto.FLOAT, [L16_CHANNELS], shift.flatten())
+    scale_init = helper.make_tensor("color_norm_scale", TensorProto.FLOAT, [tap_channels], scale.flatten())
+    shift_init = helper.make_tensor("color_norm_shift", TensorProto.FLOAT, [tap_channels], shift.flatten())
 
     mul_node = helper.make_node("Mul", inputs=["color_flat_raw", "color_norm_scale"], outputs=["color_norm_mul"], name="color_norm_mul")
     add_node = helper.make_node("Add", inputs=["color_norm_mul", "color_norm_shift"], outputs=["color_feat_norm"], name="color_norm_add")
@@ -313,7 +326,7 @@ def export_multitask_onnx(
     model.graph.node.extend(new_nodes)
     model.graph.initializer.extend(new_inits)
 
-    color_out_vi = helper.make_tensor_value_info("color_predictions", TensorProto.FLOAT, ["batch_size", len(COLORS)])
+    color_out_vi = helper.make_tensor_value_info("color_predictions", TensorProto.FLOAT, ["batch_size", num_colors])
     model.graph.output.append(color_out_vi)
 
     Path(out_onnx_path).parent.mkdir(parents=True, exist_ok=True)
