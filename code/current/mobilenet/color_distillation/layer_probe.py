@@ -33,7 +33,8 @@ import onnxruntime as ort
 # Add parent directories to path
 SCRIPT_DIR = Path(__file__).resolve().parent
 MOBILENET_DIR = SCRIPT_DIR.parent
-sys.path.insert(0, str(MOBILENET_DIR / "annotation"))
+sys.path.insert(0, str(MOBILENET_DIR))
+sys.path.insert(0, "/home/researchadmin/Econ-n/archive/mobilenet_archive/annotation")
 from common import load_crop, parse_bbox
 
 COLORS_10 = [
@@ -352,7 +353,7 @@ def _collect_colour_dataset(ds_root: Path, split: str) -> List[dict]:
 
 def main():
     parser = argparse.ArgumentParser(description="MobileNetV2 Layer Selection Probing for Color Distillation")
-    parser.add_argument("--annotations", default="/home/researchadmin/Econ-n/main_branch_artifacts/run2/annotations.csv")
+    parser.add_argument("--annotations", default="/home/researchadmin/Econ-n/main_branch_artifacts/annotation_run2/annotations.csv")
     parser.add_argument("--colour-dataset", default="/home/researchadmin/Econ-n/repo-clone/colour_dataset",
                         help="Optional vCorR colour_dataset root (used automatically when --num-colors 10)")
     parser.add_argument("--label-map-path", default="")
@@ -371,7 +372,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     if args.num_colors == 10:
-        if Path(args.label_map_path).exists():
+        if args.label_map_path and Path(args.label_map_path).is_file():
             with open(args.label_map_path, "r", encoding="utf-8") as f:
                 lm = json.load(f)
             active_c2i = {k: int(v) for k, v in lm["color_to_idx"].items()}

@@ -33,7 +33,8 @@ from PIL import Image
 # Add paths
 SCRIPT_DIR = Path(__file__).resolve().parent
 MOBILENET_DIR = SCRIPT_DIR.parent
-sys.path.insert(0, str(MOBILENET_DIR / "annotation"))
+sys.path.insert(0, str(MOBILENET_DIR))
+sys.path.insert(0, "/home/researchadmin/Econ-n/archive/mobilenet_archive/annotation")
 from common import load_crop, load_label_map
 
 COLORS = ["white", "black", "silver", "gray", "red", "blue", "green", "yellow", "orange", "brown", "beige", "gold", "other"]
