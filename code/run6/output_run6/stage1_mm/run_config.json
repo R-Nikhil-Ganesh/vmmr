@@ -1,6 +1,6 @@
 {
   "script": "run6/train/train_mobilenet_v2_run6.py",
-  "timestamp_utc": "2026-12-17T09:27:07.427706+00:00",
+  "timestamp_utc": "2026-12-17T12:04:37.013561+00:00",
   "argv": [
     "/home/researchadmin/Econ-n/repo-clone/vmmr/code/run6/train/train_mobilenet_v2_run6.py",
     "--label-map-path",
@@ -64,7 +64,7 @@
     "color_tap_idx": null,
     "tap_layer_json": null,
     "color_loss_weight": 0.5,
-    "annotations": "/home/researchadmin/Econ-n/main_branch_artifacts/annotation_run2/annotations.csv",
+    "annotations": "/home/researchadmin/Econ-n/repo-clone/vmmr/code/run3_letters_annotations.csv",
     "colour_dataset": "/home/researchadmin/Econ-n/repo-clone/colour_dataset",
     "warm_start_pt": "/home/researchadmin/Econ-n/main_branch_artifacts/run5/output_run5/models/mobilenet_v2_best.pt",
     "warm_start_label_map": "/home/researchadmin/Econ-n/repo-clone/vmmr/code/run5/output_run5/models/label_map.json",
@@ -81,7 +81,7 @@
     "make_loss_weight": 0.3,
     "ema_decay": 0.0
   },
-  "git_commit": "bf74d3a3c8865d3ae26876c2da5d17a42717cf69",
+  "git_commit": "76cf1a2ae3b8a1d037cfd84d06e83bcd75b69c7d",
   "git_dirty": true,
   "environment": {
     "hostname": "RMP-RESEARCH4",

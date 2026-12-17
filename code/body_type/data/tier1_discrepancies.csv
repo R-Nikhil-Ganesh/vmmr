@@ -1,0 +1,414 @@
+class_name,class_idx,run6_body_type,mmc_body_type
+Acura/CL,0,coupe,sedan
+Alfa Romeo/1750,22,coupe,sedan
+Alfa Romeo/1900,23,coupe,sedan
+Alfa Romeo/2000,24,coupe,sedan
+Alfa Romeo/2600,25,convertible,sedan
+Alfa Romeo/6C,28,convertible,sedan
+Alfa Romeo/Crosswagon Q4,35,wagon,suv
+Alfa Romeo/Junior Zagato,41,coupe,suv
+Alfa Romeo/Sprint,46,coupe,sedan
+Alfa Romeo/TZ,48,coupe,sedan
+Audi/Q6_SQ6,70,suv,sedan
+Audi/Quattro,73,coupe,sedan
+Audi/RS2,77,wagon,sedan
+Audi/RS6,81,wagon,sedan
+BMW/2 Series,86,coupe,sedan
+BMW/320_321,88,coupe,sedan
+BMW/327,90,convertible,sedan
+BMW/328,91,convertible,sedan
+BMW/C Series,99,motorcycle,sedan
+BMW/E9,101,coupe,sedan
+BMW/F Series,103,motorcycle,sedan
+BMW/G Series,104,motorcycle,sedan
+BMW/Isetta,105,coupe,sedan
+BMW/K Series,106,motorcycle,sedan
+BMW/M1,107,coupe,sedan
+BMW/R Series,115,motorcycle,sedan
+BMW/S Series,116,motorcycle,sedan
+BMW/i8,123,coupe,sedan
+Buick/Envista,133,suv,sedan
+Buick/GS,134,coupe,sedan
+Buick/Master Six,139,sedan,van
+Buick/Riviera,144,coupe,sedan
+Cadillac/Allante,153,convertible,sedan
+Cadillac/ELR,163,coupe,sedan
+Cadillac/XLR,177,convertible,sedan
+Chevrolet/2123 Niva,184,suv,sedan
+Chevrolet/AK-Series,185,pickup,sedan
+Chevrolet/Advance-Design,186,pickup,sedan
+Chevrolet/Apache,188,pickup,sedan
+Chevrolet/Monte Carlo,193,coupe,sedan
+Chrysler/Aspen,200,suv,sedan
+Chrysler/Cordoba,203,coupe,sedan
+Chrysler/Daytona,205,coupe,sedan
+Chrysler/Neon,214,sedan,hatchback
+Chrysler/Prowler,219,convertible,coupe
+Chrysler/Ypsilon,230,hatchback,sedan
+Cupra/Terramar,236,suv,sedan
+Dodge/B-Series,239,pickup,sedan
+Dodge/D-Series,246,pickup,sedan
+Dodge/Daytona,249,coupe,sedan
+Dodge/Hornet,252,suv,sedan
+Ford/Aerostar,256,van,sedan
+Ford/Capri,264,coupe,sedan
+Ford/Cargo,265,pickup,sedan
+Ford/Cougar,271,coupe,sedan
+Ford/Country Sedan,272,wagon,sedan
+Ford/Country Squire,273,wagon,sedan
+Ford/Courier,274,pickup,sedan
+Ford/E-Series,279,van,sedan
+Ford/Econovan,281,van,sedan
+Ford/Equator,283,suv,sedan
+Ford/F-1,291,pickup,sedan
+Ford/F-100,292,pickup,sedan
+Ford/F-550,297,pickup,sedan
+Ford/F-59,298,van,sedan
+Ford/F-600,299,pickup,sedan
+Ford/F-650,300,pickup,sedan
+Ford/F-750,301,pickup,sedan
+Ford/F-800,302,pickup,sedan
+Ford/F-Max,303,pickup,sedan
+Ford/Festiva,307,hatchback,sedan
+Ford/Fiesta Courier,310,van,hatchback
+Ford/Freda,315,van,sedan
+Ford/Freestar,316,van,sedan
+Ford/Freestyle,317,suv,sedan
+Ford/GP _ GPW,319,suv,sedan
+Ford/GT40,321,coupe,sedan
+Ford/Gran Torino,324,coupe,sedan
+Ford/L-Series,329,pickup,sedan
+Ford/M151 MUTT,333,suv,sedan
+Ford/Model T,338,convertible,sedan
+Ford/Mustang Mach-E,341,suv,coupe
+Ford/OSI,342,coupe,sedan
+Ford/Otosan P100,344,pickup,sedan
+Ford/Police Interceptor Utility,348,suv,sedan
+Ford/Probe,351,coupe,sedan
+Ford/RS200,353,coupe,sedan
+Ford/Ranchero,354,pickup,sedan
+Ford/Sierra,358,sedan,pickup
+Ford/Spectron,360,van,sedan
+Ford/Taurus X,365,suv,sedan
+Ford/Torino,370,coupe,sedan
+Ford/Windstar,381,van,sedan
+GMC/Blue Chip Series,385,pickup,sedan
+GMC/CCKW,386,pickup,sedan
+GMC/C_K-Series,387,pickup,sedan
+GMC/Hummer EV,391,suv,sedan
+GMC/New Design,393,pickup,sedan
+GMC/Top Kick,401,pickup,sedan
+GMC/Typhoon,402,suv,sedan
+GMC/Vandura,403,van,sedan
+Honda/ADV,405,motorcycle,sedan
+Honda/Activa,408,motorcycle,sedan
+Honda/AirBlade,410,motorcycle,sedan
+Honda/Astrea,414,motorcycle,sedan
+Honda/Blade,418,motorcycle,sedan
+Honda/Breeze,419,suv,sedan
+Honda/Brio,420,hatchback,sedan
+Honda/Bros,421,motorcycle,sedan
+Honda/CB Series,422,motorcycle,sedan
+Honda/CBF Series,423,motorcycle,sedan
+Honda/CBR Series,424,motorcycle,sedan
+Honda/CBX Series,425,motorcycle,sedan
+Honda/CG Series,426,motorcycle,sedan
+Honda/CL Series,427,motorcycle,sedan
+Honda/CM Series,428,motorcycle,sedan
+Honda/CMX Series (Rebel),429,motorcycle,sedan
+Honda/CN250 _ Fusion _ Helix _ Spazio,430,motorcycle,sedan
+Honda/CRF Series,433,motorcycle,sedan
+Honda/CTX Series,435,motorcycle,sedan
+Honda/CX Series,436,motorcycle,sedan
+Honda/Capa,437,van,sedan
+Honda/Click,441,motorcycle,sedan
+Honda/Crossroad,444,suv,sedan
+Honda/Cub_Super Cub,445,motorcycle,sedan
+Honda/DN-01,446,motorcycle,sedan
+Honda/Dio,447,motorcycle,sedan
+Honda/Dream,449,motorcycle,sedan
+Honda/Dylan,450,motorcycle,sedan
+Honda/Edix,451,van,sedan
+Honda/FR-V,454,van,sedan
+Honda/Foresight,456,motorcycle,sedan
+Honda/Forza,457,motorcycle,sedan
+Honda/Future,459,motorcycle,sedan
+Honda/Giorno,460,motorcycle,sedan
+Honda/Gold Wing,461,motorcycle,sedan
+Honda/Gyro,463,motorcycle,sedan
+Honda/Innova,465,motorcycle,sedan
+Honda/Integra SJ,469,sedan,coupe
+Honda/Joker _ SRX,472,motorcycle,suv
+Honda/Lead,473,motorcycle,sedan
+Honda/Logo,476,hatchback,sedan
+Honda/M-NV,477,suv,van
+Honda/MSX,478,motorcycle,sedan
+Honda/Mobilio,479,van,sedan
+Honda/Monkey,480,motorcycle,sedan
+Honda/N BOX,481,van,sedan
+Honda/N-WGN,485,van,sedan
+Honda/NC Series,486,motorcycle,sedan
+Honda/NSR Series,487,motorcycle,sedan
+Honda/NT Series,489,motorcycle,sedan
+Honda/NTV 650,490,motorcycle,sedan
+Honda/NV Series,491,motorcycle,van
+Honda/NX Series,492,motorcycle,suv
+Honda/Orthia,494,wagon,sedan
+Honda/PCX Series,495,motorcycle,sedan
+Honda/PS Series,496,motorcycle,sedan
+Honda/Pacific Coast,497,motorcycle,sedan
+Honda/Pantheon,498,motorcycle,sedan
+Honda/Prologue,502,suv,sedan
+Honda/S-MX,505,van,sedan
+Honda/S660,507,convertible,sedan
+Honda/S800,508,coupe,sedan
+Honda/SH Series,509,motorcycle,sedan
+Honda/SJ Series,510,motorcycle,sedan
+Honda/ST Series,511,motorcycle,sedan
+Honda/Scoopy,513,motorcycle,sedan
+Honda/Silver Wing,515,motorcycle,sedan
+Honda/Spacy,516,motorcycle,sedan
+Honda/Steed,517,motorcycle,sedan
+Honda/Street,520,van,sedan
+Honda/Supra,521,motorcycle,coupe
+Honda/Tact,522,motorcycle,sedan
+Honda/That's,523,van,sedan
+Honda/Today,524,hatchback,sedan
+Honda/Today (AF Series),525,motorcycle,sedan
+Honda/UR-V,527,suv,sedan
+Honda/VF Series,528,motorcycle,sedan
+Honda/VFR Series,529,motorcycle,sedan
+Honda/VRX400 Roadster,530,motorcycle,convertible
+Honda/VT Series,531,motorcycle,sedan
+Honda/VTR Series,532,motorcycle,sedan
+Honda/VTX Series,533,motorcycle,sedan
+Honda/Valkyrie,534,motorcycle,coupe
+Honda/Vamos,535,van,sedan
+Honda/Vario,536,motorcycle,sedan
+Honda/Vezel,537,suv,sedan
+Honda/Vision,539,motorcycle,sedan
+Honda/Wave,541,motorcycle,sedan
+Honda/Win,542,motorcycle,sedan
+Honda/Winner,543,motorcycle,sedan
+Honda/X-ADV,544,motorcycle,sedan
+Honda/XR-V,545,suv,sedan
+Honda/XR_XL Series,546,motorcycle,sedan
+Honda/Z,547,suv,sedan
+Honda/Zoomer,550,motorcycle,sedan
+Honda/e,551,hatchback,sedan
+Honda/e_NP1,552,suv,sedan
+Honda/e_NP2,553,suv,sedan
+Honda/e_NS1,554,suv,sedan
+Honda/e_Ny1,555,suv,sedan
+Hyundai/Bayon,564,suv,sedan
+Hyundai/Entourage,569,van,sedan
+Hyundai/Galloper,572,suv,sedan
+Hyundai/Grace,576,van,sedan
+Hyundai/Grand Starex,577,van,sedan
+Hyundai/H-1,579,van,sedan
+Infiniti/Q30,585,hatchback,sedan
+Isuzu/810,596,pickup,sedan
+Isuzu/Bighorn,600,suv,sedan
+Isuzu/C_E-Series,601,pickup,sedan
+Isuzu/Citibus,602,van,sedan
+Isuzu/Citiport,603,van,sedan
+Isuzu/F-Series,606,pickup,sedan
+Isuzu/Forward,607,pickup,sedan
+Isuzu/Giga,609,pickup,sedan
+Isuzu/KB,610,pickup,sedan
+Isuzu/Midi,612,van,sedan
+Isuzu/N-Series,613,pickup,sedan
+Jeep/Avenger,614,suv,sedan
+Jeep/CJ-Series,615,suv,sedan
+Jeep/Comanche,617,pickup,sedan
+Jeep/J-Series,623,pickup,sedan
+Kia/AM818 Cosmos,629,van,sedan
+Kia/Besta,632,van,sedan
+Kia/Bongo,633,pickup,sedan
+Kia/Ceres,642,pickup,sedan
+Kia/Combi,644,van,wagon
+Kia/EV3,646,suv,sedan
+Kia/EV5,648,suv,sedan
+Kia/EV6,649,suv,sedan
+Kia/EV9,650,suv,sedan
+Kia/Granbird,652,van,sedan
+Kia/Granto,653,pickup,sedan
+Kia/Joice,654,van,sedan
+Kia/K-Series Trucks,655,pickup,sedan
+Kia/KX1,664,suv,sedan
+Kia/KX3,665,suv,sedan
+Kia/New Cosmos,669,van,sedan
+Kia/PV5,673,van,sedan
+Kia/Pregio,676,van,sedan
+Kia/Ray,680,hatchback,sedan
+Kia/Retona,681,suv,sedan
+Kia/Rhino,682,pickup,sedan
+Kia/Sonet,690,suv,sedan
+Kia/Venga,698,hatchback,sedan
+Kia/Visto,699,hatchback,sedan
+Lexus/LBX,708,suv,sedan
+Lexus/LM,711,van,sedan
+Mazda/2,728,hatchback,sedan
+Mazda/3,729,hatchback,sedan
+Mazda/5,731,van,sedan
+Mazda/8,734,van,sedan
+Mazda/Axela,739,hatchback,sedan
+Mazda/B-Series,740,pickup,sedan
+Mazda/BT-50,741,pickup,sedan
+Mazda/Biante,742,van,sedan
+Mazda/Bongo,743,van,sedan
+Mazda/Bongo Friendee,744,van,sedan
+Mazda/Carol,757,hatchback,sedan
+Mazda/E-Series,761,van,sedan
+Mazda/EZ-60,763,suv,sedan
+Mazda/MX-3,771,coupe,sedan
+Mazda/MX-30,772,suv,sedan
+Mazda/MX-6,774,coupe,sedan
+Mazda/Proceed,778,pickup,sedan
+Mazda/Proceed Levante,779,suv,sedan
+Mazda/Proceed Marvie,780,suv,sedan
+Mazda/RX-7,782,coupe,suv
+Mazda/RX-8,783,coupe,suv
+Mazda/Scrum,786,van,sedan
+Mazda/Verisa,790,hatchback,sedan
+Mitsubishi/Canter,794,pickup,sedan
+Mitsubishi/Legnum,802,wagon,sedan
+Mitsubishi/Space Runner,807,van,sedan
+Nissan/100NX,810,coupe,sedan
+Nissan/Atleon,824,pickup,sedan
+Nissan/Bassara,827,van,sedan
+Nissan/Cherry Vanette,835,van,sedan
+Nissan/Clipper,838,van,sedan
+Nissan/Datsun,842,pickup,sedan
+Nissan/Datsun Vanette,843,van,sedan
+Nissan/Diesel Big Thumb,844,pickup,sedan
+Nissan/Diesel C-Series,845,pickup,sedan
+Nissan/Diesel Condor,846,pickup,sedan
+Nissan/Eco,848,pickup,sedan
+Nissan/Evalia,850,van,sedan
+Nissan/Homy,858,van,sedan
+Nissan/Interstar,859,van,sedan
+Nissan/Kix,862,suv,sedan
+Nissan/Kubistar,863,van,sedan
+Nissan/Lafesta,864,van,sedan
+Nissan/Largo,867,van,sedan
+Nissan/Liberty,875,van,suv
+Nissan/Livina,876,van,sedan
+Nissan/Mistral,882,suv,sedan
+Nissan/NT300_400,886,pickup,sedan
+Nissan/Otti,898,van,sedan
+Nissan/Prairie,906,van,sedan
+Nissan/Presage,907,van,sedan
+Nissan/Primastar,910,van,sedan
+Nissan/Rasheen,917,suv,sedan
+Nissan/S-Cargo,921,van,sedan
+Nissan/Safari,922,suv,van
+Nissan/Skystar,927,pickup,sedan
+Nissan/Sunny California,931,wagon,convertible
+Nissan/Sunny Vanette,934,van,sedan
+Nissan/Terra,937,suv,sedan
+Nissan/Townstar,943,van,sedan
+Nissan/Trade,944,pickup,sedan
+Nissan/Urvan,946,van,sedan
+Nissan/Vanette,947,van,sedan
+Nissan/Vanette Largo,948,van,sedan
+Nissan/Z,954,coupe,sedan
+Subaru/Alcyone,964,coupe,sedan
+Subaru/Domingo,970,van,sedan
+Subaru/E10_E12,971,van,sedan
+Subaru/Exiga,972,wagon,sedan
+Subaru/Libero,981,van,sedan
+Subaru/R1,984,hatchback,sedan
+Subaru/R2,985,hatchback,sedan
+Subaru/Rex,986,hatchback,sedan
+Subaru/SVX,987,coupe,sedan
+Subaru/Solterra,989,suv,sedan
+Subaru/Stella,990,van,sedan
+Subaru/Traviq,991,van,sedan
+Subaru/Trezia,992,hatchback,sedan
+Subaru/Vivio,994,hatchback,sedan
+Subaru/XT,996,coupe,sedan
+Suzuki/Ertiga,999,van,sedan
+Suzuki/Every,1000,van,sedan
+Suzuki/Jimny Sierra,1004,suv,pickup
+Suzuki/SV Series,1006,motorcycle,sedan
+Suzuki/Swace,1008,wagon,sedan
+Toyota/Allex,1014,hatchback,sedan
+Toyota/Avanza,1022,van,sedan
+Toyota/Avensis Verso,1024,van,sedan
+Toyota/Cami,1029,suv,sedan
+Toyota/Commuter,1040,van,sedan
+Toyota/Corolla Levin,1047,coupe,sedan
+Toyota/Corolla Spacio,1048,van,sedan
+Toyota/Corolla Verso,1049,van,sedan
+Toyota/Cynos,1057,coupe,sedan
+Toyota/Duet,1058,hatchback,sedan
+Toyota/FunCargo,1065,hatchback,sedan
+Toyota/Gaia,1066,van,sedan
+Toyota/Granvia,1067,van,sedan
+Toyota/Hilux Surf,1072,suv,pickup
+Toyota/Innova,1073,van,sedan
+Toyota/Ipsum,1074,van,sedan
+Toyota/Isis,1075,van,sedan
+Toyota/Kluger,1077,suv,sedan
+Toyota/LiteAce,1081,van,sedan
+Toyota/Nadia,1087,van,sedan
+Toyota/Opa,1089,van,sedan
+Toyota/Picnic,1091,van,sedan
+Toyota/Porte,1093,hatchback,sedan
+Toyota/ProAce,1097,van,sedan
+Toyota/ProAce City,1098,van,hatchback
+Toyota/Ractis,1102,hatchback,sedan
+Toyota/Raum,1104,van,sedan
+Toyota/Roomy,1105,van,sedan
+Toyota/Sienta,1109,van,sedan
+Toyota/Soarer,1110,coupe,sedan
+Toyota/Sprinter,1111,sedan,van
+Toyota/Sprinter Carib,1112,wagon,van
+Toyota/Sprinter Marino,1113,sedan,van
+Toyota/Sprinter Trueno,1114,coupe,van
+Toyota/Succeed,1116,van,wagon
+Toyota/Tank,1119,van,sedan
+Toyota/TownAce,1121,van,sedan
+Toyota/Urban Cruiser,1124,suv,sedan
+Toyota/Veloz,1126,suv,sedan
+Toyota/Verso,1129,van,sedan
+Toyota/Will Cypha,1134,hatchback,sedan
+Toyota/Will VS,1135,hatchback,sedan
+Toyota/Wish,1137,van,sedan
+Toyota/bB,1141,hatchback,sedan
+Toyota/bZ4X,1142,suv,sedan
+Volkswagen/Atlas,1146,suv,pickup
+Volkswagen/Brasília,1149,hatchback,sedan
+Volkswagen/Buggy,1150,convertible,sedan
+Volkswagen/California,1154,van,convertible
+Volkswagen/Constellation,1157,pickup,sedan
+Volkswagen/Corrado,1158,coupe,sedan
+Volkswagen/Crafter,1159,van,sedan
+Volkswagen/CrossCaddy,1160,van,sedan
+Volkswagen/CrossGolf,1161,hatchback,sedan
+Volkswagen/Delivery,1162,pickup,sedan
+Volkswagen/Gol,1167,hatchback,sedan
+Volkswagen/Grand California,1172,van,convertible
+Volkswagen/ID.Buzz,1178,van,sedan
+Volkswagen/ID.Unyx 06,1179,suv,sedan
+Volkswagen/Iltis,1180,suv,sedan
+Volkswagen/Karmann-Ghia,1183,coupe,sedan
+Volkswagen/L80,1185,pickup,sedan
+Volkswagen/LT,1186,van,sedan
+Volkswagen/Nivus,1192,suv,sedan
+Volkswagen/Parati,1193,wagon,sedan
+Volkswagen/R36,1199,wagon,sedan
+Volkswagen/Rabbit,1200,hatchback,sedan
+Volkswagen/Suran,1207,van,sedan
+Volkswagen/Tacqua,1210,suv,sedan
+Volkswagen/Talagon,1212,suv,sedan
+Volkswagen/Taro,1214,pickup,sedan
+Volkswagen/Tavendor,1215,suv,sedan
+Volkswagen/Tayron,1216,suv,sedan
+Volkswagen/Teramont,1217,suv,sedan
+Volkswagen/Tharu,1218,suv,sedan
+Volkswagen/Vanagon,1227,van,sedan
+Volkswagen/Viloran,1229,van,sedan
+Volkswagen/XL1,1232,coupe,sedan
+Volvo/FH,1234,pickup,sedan

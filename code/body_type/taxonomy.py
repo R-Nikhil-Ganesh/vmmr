@@ -1,7 +1,7 @@
 """
 Vehicle Body Type (Car Type) Taxonomy and Normalization Utilities.
 
-Standard 8-Class Canonical Taxonomy:
+Standard 9-Class Canonical Taxonomy:
   0: sedan
   1: suv
   2: hatchback
@@ -10,6 +10,7 @@ Standard 8-Class Canonical Taxonomy:
   5: wagon
   6: pickup
   7: van
+  8: motorcycle
 """
 
 from typing import Optional, Dict
@@ -23,6 +24,7 @@ BODY_TYPES = [
     "wagon",
     "pickup",
     "van",
+    "motorcycle",
 ]
 
 BODY_TYPE_TO_IDX: Dict[str, int] = {name: i for i, name in enumerate(BODY_TYPES)}
@@ -59,7 +61,7 @@ BOXCARS_TYPE_MAP: Dict[str, str] = {
 
 
 def normalize_body_type(text: str) -> Optional[str]:
-    """Normalizes raw body style strings into one of the 8 canonical categories."""
+    """Normalizes raw body style strings into one of the 9 canonical categories."""
     if not text:
         return None
     s = text.lower().strip()
@@ -69,6 +71,8 @@ def normalize_body_type(text: str) -> Optional[str]:
         return s
 
     # Aliases
+    if s in ("motorbike", "scooter", "moped", "underbone", "two-wheeler"):
+        return "motorcycle"
     if s in ("saloon", "notchback"):
         return "sedan"
     if s in ("crossover", "compact suv", "4x4", "off-roader", "cuv"):

@@ -1,0 +1,1236 @@
+class_name,class_idx,current_body_type,vlm_majority,vlm_votes,agreement_pct,mean_conf,mismatch,ambiguous
+Alfa Romeo/156,18,sedan,coupe,coupe:2|hatchback:1|sedan:1|wagon:1,40.0,0.9984,True,True
+Buick/Wildcat,151,sedan,coupe,coupe:2|convertible:2|sedan:1,40.0,0.9798,True,True
+Cadillac/Eldorado,164,sedan,convertible,convertible:2|coupe:2|wagon:1,40.0,0.9275,True,True
+Chevrolet/150,182,sedan,pickup,pickup:2|wagon:2|sedan:1,40.0,0.9987,True,True
+Chrysler/Valiant,225,sedan,coupe,coupe:2|wagon:2|sedan:1,40.0,0.9795,True,True
+Cupra/Tavascan,235,suv,coupe,coupe:2|suv:2|hatchback:1,40.0,0.9776,True,True
+Dodge/Coronet,244,sedan,coupe,coupe:2|convertible:2|sedan:1,40.0,0.9987,True,True
+Ford/Anglia,257,sedan,coupe,coupe:2|sedan:2|wagon:1,40.0,0.9964,True,True
+Ford/C-Max,263,van,sedan,sedan:1|hatchback:1|suv:1|wagon:1|van:1,20.0,0.8232,True,True
+Ford/Consul,266,sedan,coupe,coupe:2|sedan:2|wagon:1,40.0,0.9992,True,True
+Ford/Galaxie,322,sedan,convertible,convertible:2|coupe:2|wagon:1,40.0,0.9806,True,True
+Ford/Maverick,334,pickup,coupe,coupe:2|suv:2|pickup:1,40.0,0.9999,True,True
+Ford/Model 48,335,sedan,coupe,coupe:2|sedan:2|wagon:1,40.0,0.999,True,True
+Ford/Model A,336,sedan,van,van:2|coupe:1|sedan:1|pickup:1,40.0,0.9893,True,True
+Ford/Model B,337,sedan,convertible,convertible:2|coupe:2|sedan:1,40.0,0.9758,True,True
+Ford/Puma,352,suv,coupe,coupe:2|suv:2|hatchback:1,40.0,0.9998,True,True
+Ford/Super Deluxe,361,sedan,coupe,coupe:2|sedan:1|pickup:1|wagon:1,40.0,0.9995,True,True
+Honda/Airwave,411,wagon,van,van:2|hatchback:2|wagon:1,40.0,0.7978,True,True
+Honda/N-Series,483,sedan,coupe,coupe:2|hatchback:2|wagon:1,40.0,0.9433,True,True
+Hyundai/Excel,571,sedan,hatchback,hatchback:2|wagon:2|sedan:1,40.0,0.9554,True,True
+Kia/Carens,637,van,suv,suv:2|coupe:1|hatchback:1|wagon:1,40.0,0.9406,True,True
+Mitsubishi/Space Star,808,hatchback,wagon,wagon:2|sedan:1|van:1|hatchback:1,40.0,0.9697,True,True
+Nissan/Almera Tino,819,sedan,hatchback,hatchback:2|van:2|sedan:1,40.0,0.8345,True,True
+Nissan/Bluebird,828,sedan,hatchback,hatchback:2|sedan:2|wagon:1,40.0,0.9088,True,True
+Nissan/Pao,899,sedan,hatchback,hatchback:2|pickup:1|suv:1|wagon:1,40.0,0.8808,True,True
+Nissan/R'nessa,916,sedan,wagon,wagon:2|suv:2|sedan:1,40.0,0.9078,True,True
+Subaru/WRX,995,sedan,coupe,coupe:2|wagon:1|hatchback:1|sedan:1,40.0,0.9893,True,True
+Toyota/Avensis,1023,sedan,wagon,wagon:2|sedan:2|hatchback:1,40.0,1.0,True,True
+Toyota/Corsa,1053,hatchback,wagon,wagon:2|sedan:2|hatchback:1,40.0,1.0,True,True
+Volkswagen/Arteon,1145,wagon,coupe,coupe:2|wagon:2|sedan:1,40.0,0.6862,True,True
+Acura/Integra,4,coupe,sedan,sedan:3|coupe:2,60.0,0.9995,True,False
+Acura/ZDX,13,suv,sedan,sedan:3|coupe:2,60.0,0.9993,True,False
+Alfa Romeo/146,15,hatchback,sedan,sedan:3|hatchback:2,60.0,0.9972,True,False
+Alfa Romeo/4C,27,coupe,convertible,convertible:3|coupe:2,60.0,0.9905,True,False
+Alfa Romeo/8C,30,coupe,convertible,convertible:4|coupe:1,80.0,0.9942,True,False
+Alfa Romeo/Giulietta,39,hatchback,coupe,coupe:3|hatchback:2,60.0,0.9994,True,False
+Alfa Romeo/Junior,40,suv,coupe,coupe:3|suv:2,60.0,0.9358,True,False
+Alfa Romeo/MiTo,42,hatchback,coupe,coupe:3|hatchback:2,60.0,0.9191,True,False
+Audi/50,51,sedan,hatchback,hatchback:3|coupe:2,60.0,0.9627,True,False
+Audi/A3,58,hatchback,sedan,sedan:4|wagon:1,80.0,0.9879,True,False
+Audi/A6,61,sedan,wagon,wagon:3|sedan:2,60.0,0.9998,True,False
+Audi/A7,62,sedan,coupe,coupe:3|sedan:2,60.0,0.8624,True,False
+Audi/RS3,78,sedan,wagon,wagon:3|sedan:2,60.0,0.9923,True,False
+Audi/RS5,80,sedan,coupe,coupe:3|convertible:1|suv:1,60.0,0.9821,True,False
+BMW/1 Series,85,hatchback,coupe,coupe:4|wagon:1,80.0,0.9894,True,False
+BMW/326,89,sedan,convertible,convertible:4|coupe:1,80.0,0.9806,True,False
+BMW/700,97,sedan,convertible,convertible:3|sedan:2,60.0,0.9423,True,False
+BMW/i3,119,hatchback,suv,suv:3|hatchback:2,60.0,0.999,True,False
+BMW/i4,120,sedan,coupe,coupe:3|sedan:2,60.0,0.9784,True,False
+Buick/Centurion,126,sedan,convertible,convertible:3|coupe:1|sedan:1,60.0,0.9924,True,False
+Buick/Master Six,139,sedan,convertible,convertible:4|sedan:1,80.0,0.9058,True,False
+Buick/Special,147,sedan,coupe,coupe:4|wagon:1,80.0,0.9322,True,False
+Cadillac/Sixty Special,174,sedan,coupe,coupe:4|sedan:1,80.0,0.9902,True,False
+Cadillac/Superior,175,sedan,van,van:3|pickup:1|wagon:1,60.0,0.9183,True,False
+Cadillac/XLR,177,convertible,coupe,coupe:3|convertible:2,60.0,0.9851,True,False
+Chrysler/300 Letter _ Non-Letter Series,197,sedan,coupe,coupe:5,100.0,1.0,True,False
+Chrysler/Concorde,202,sedan,coupe,coupe:3|sedan:2,60.0,0.9988,True,False
+Chrysler/Delta,206,sedan,hatchback,hatchback:3|suv:2,60.0,0.957,True,False
+Chrysler/Imperial,210,sedan,coupe,coupe:3|sedan:1|convertible:1,60.0,0.9984,True,False
+Chrysler/LeBaron,213,sedan,convertible,convertible:3|coupe:2,60.0,0.9974,True,False
+Chrysler/Newport,216,sedan,coupe,coupe:3|convertible:1|sedan:1,60.0,0.8638,True,False
+Chrysler/PT Cruiser,217,hatchback,suv,suv:3|hatchback:1|sedan:1,60.0,0.9534,True,False
+Chrysler/Series 75,222,sedan,convertible,convertible:4|pickup:1,80.0,0.9358,True,False
+Chrysler/Windsor,229,sedan,coupe,coupe:3|convertible:1|sedan:1,60.0,0.9302,True,False
+Cupra/León,234,hatchback,wagon,wagon:3|hatchback:1|sedan:1,60.0,1.0,True,False
+Dodge/Aspen,237,sedan,coupe,coupe:4|wagon:1,80.0,0.9993,True,False
+Dodge/Dart,248,sedan,coupe,coupe:3|sedan:2,60.0,0.9966,True,False
+Ford/A-Series,255,sedan,coupe,coupe:4|pickup:1,80.0,0.9395,True,False
+Ford/Corsair,269,suv,sedan,sedan:3|coupe:2,60.0,0.9799,True,False
+Ford/Custom,276,sedan,coupe,coupe:4|sedan:1,80.0,0.9995,True,False
+Ford/Deluxe,278,sedan,coupe,coupe:4|pickup:1,80.0,0.8805,True,False
+Ford/Fairmont,305,sedan,wagon,wagon:3|coupe:2,60.0,0.9089,True,False
+Ford/Festiva Mini Wagon,308,wagon,suv,suv:3|van:1|wagon:1,60.0,0.9623,True,False
+Ford/Figo,311,sedan,hatchback,hatchback:3|sedan:2,60.0,1.0,True,False
+Ford/Grand C-Max,326,van,hatchback,hatchback:3|van:2,60.0,0.9967,True,False
+Ford/LTD,330,sedan,coupe,coupe:3|sedan:2,60.0,0.9732,True,False
+Ford/Pinto,346,sedan,coupe,coupe:4|wagon:1,80.0,0.9999,True,False
+Ford/Popular,349,sedan,coupe,coupe:4|sedan:1,80.0,0.9347,True,False
+Ford/S-Max,356,van,hatchback,hatchback:3|suv:1|van:1,60.0,0.9751,True,False
+Ford/Thunderbird,369,sedan,coupe,coupe:3|convertible:2,60.0,0.9628,True,False
+Ford/V8,379,sedan,convertible,convertible:3|coupe:1|sedan:1,60.0,0.997,True,False
+Honda/Avancier,415,sedan,wagon,wagon:3|suv:2,60.0,1.0,True,False
+Honda/City,438,hatchback,sedan,sedan:4|van:1,80.0,0.9999,True,False
+Honda/Integra,468,coupe,sedan,sedan:3|coupe:2,60.0,0.9762,True,False
+Honda/Jade,470,wagon,van,van:3|suv:1|hatchback:1,60.0,0.8529,True,False
+Honda/Life,475,sedan,hatchback,hatchback:3|van:2,60.0,0.9826,True,False
+Honda/Shuttle,514,wagon,van,van:4|wagon:1,80.0,0.975,True,False
+Honda/Stream,519,wagon,van,van:3|wagon:2,60.0,0.997,True,False
+Honda/Zest,549,sedan,van,van:3|hatchback:2,60.0,0.8364,True,False
+Honda/e_NP2,553,suv,sedan,sedan:3|suv:2,60.0,0.9938,True,False
+Hyundai/Solaris,581,sedan,hatchback,hatchback:3|sedan:2,60.0,0.9978,True,False
+Infiniti/Q30,585,hatchback,suv,suv:3|hatchback:2,60.0,0.8857,True,False
+Kia/Cerato Koup,641,sedan,coupe,coupe:3|sedan:2,60.0,0.9998,True,False
+Kia/EV4,647,sedan,suv,suv:5,100.0,1.0,True,False
+Kia/Joice,654,van,suv,suv:3|wagon:2,60.0,0.9138,True,False
+Kia/K-Series Trucks,655,pickup,van,van:3|pickup:2,60.0,0.9759,True,False
+Kia/Pride,677,sedan,hatchback,hatchback:3|sedan:2,60.0,0.9941,True,False
+Kia/Rondo,684,van,suv,suv:4|hatchback:1,80.0,0.9453,True,False
+Kia/Stinger,695,sedan,coupe,coupe:4|wagon:1,80.0,0.9906,True,False
+Lexus/CT,702,sedan,hatchback,hatchback:3|sedan:2,60.0,0.9998,True,False
+MINI/Paceman,726,suv,hatchback,hatchback:4|suv:1,80.0,0.9739,True,False
+Mazda/3,729,hatchback,sedan,sedan:4|hatchback:1,80.0,1.0,True,False
+Mazda/AZ-Wagon,737,wagon,van,van:5,100.0,0.9998,True,False
+Mazda/BT-50,741,pickup,suv,suv:3|pickup:2,60.0,1.0,True,False
+Mazda/Capella,756,sedan,wagon,wagon:3|sedan:1|coupe:1,60.0,0.9999,True,False
+Mazda/Familia Van,765,van,wagon,wagon:3|suv:2,60.0,0.9848,True,False
+Mazda/Flair,766,sedan,van,van:3|suv:1|hatchback:1,60.0,0.8282,True,False
+Mitsubishi/Mirage Dingo,803,hatchback,van,van:3|suv:2,60.0,0.8363,True,False
+Nissan/350Z,815,coupe,convertible,convertible:3|coupe:2,60.0,1.0,True,False
+Nissan/AD,817,wagon,suv,suv:3|wagon:2,60.0,1.0,True,False
+Nissan/Cherry,834,sedan,coupe,coupe:3|sedan:1|hatchback:1,60.0,0.8924,True,False
+Nissan/Cube,839,hatchback,van,van:5,100.0,0.9416,True,False
+Nissan/DAYZ Roox,841,hatchback,van,van:5,100.0,1.0,True,False
+Nissan/Expert,851,van,wagon,wagon:3|suv:2,60.0,0.9925,True,False
+Nissan/Lucino,877,sedan,wagon,wagon:4|sedan:1,80.0,0.9996,True,False
+Nissan/NV,887,van,pickup,pickup:3|coupe:1|wagon:1,60.0,0.9807,True,False
+Nissan/Pino,903,sedan,hatchback,hatchback:3|van:2,60.0,0.8686,True,False
+Nissan/Primera Camino,912,sedan,wagon,wagon:3|sedan:2,60.0,1.0,True,False
+Nissan/Roox,920,hatchback,van,van:5,100.0,0.9982,True,False
+Nissan/Skyline,926,sedan,coupe,coupe:3|sedan:2,60.0,0.9791,True,False
+Nissan/Tino,941,sedan,hatchback,hatchback:4|wagon:1,80.0,0.8694,True,False
+Opel/Astra,955,hatchback,sedan,sedan:3|wagon:2,60.0,0.9925,True,False
+Subaru/Impreza,974,hatchback,sedan,sedan:3|hatchback:2,60.0,0.9407,True,False
+Subaru/Outback,982,wagon,suv,suv:5,100.0,0.9997,True,False
+Subaru/Pleo,983,sedan,hatchback,hatchback:3|van:2,60.0,0.9816,True,False
+Subaru/Sambar,988,pickup,van,van:3|pickup:2,60.0,1.0,True,False
+Toyota/Camry Solara,1032,sedan,convertible,convertible:3|coupe:1|sedan:1,60.0,0.9999,True,False
+Toyota/Corolla II,1046,sedan,hatchback,hatchback:3|wagon:2,60.0,0.9836,True,False
+Toyota/Corona EXiV,1051,sedan,coupe,coupe:3|sedan:2,60.0,0.9753,True,False
+Toyota/FunCargo,1065,hatchback,van,van:4|hatchback:1,80.0,0.9237,True,False
+Toyota/Matrix,1086,hatchback,wagon,wagon:3|suv:2,60.0,0.9271,True,False
+Toyota/Picnic,1091,van,wagon,wagon:3|van:2,60.0,0.936,True,False
+Toyota/Probox,1099,wagon,van,van:3|suv:2,60.0,0.9821,True,False
+Toyota/Ractis,1102,hatchback,van,van:3|hatchback:1|suv:1,60.0,0.9182,True,False
+Toyota/ToyoAce,1122,pickup,van,van:3|pickup:2,60.0,0.9214,True,False
+Toyota/Verso,1129,van,hatchback,hatchback:4|sedan:1,80.0,0.9215,True,False
+Toyota/Vios,1130,sedan,hatchback,hatchback:3|sedan:2,60.0,0.9455,True,False
+Toyota/bB,1141,hatchback,van,van:5,100.0,0.9142,True,False
+Volkswagen/Beetle,1147,sedan,hatchback,hatchback:3|coupe:2,60.0,0.9962,True,False
+Volkswagen/Brasília,1149,hatchback,wagon,wagon:3|hatchback:2,60.0,0.9224,True,False
+Volkswagen/CC,1152,sedan,coupe,coupe:3|sedan:2,60.0,0.8737,True,False
+Volkswagen/CrossGolf,1161,hatchback,suv,suv:4|hatchback:1,80.0,0.8915,True,False
+Volkswagen/Derby,1163,sedan,coupe,coupe:3|sedan:2,60.0,0.9994,True,False
+Volkswagen/Eos,1164,convertible,coupe,coupe:4|sedan:1,80.0,0.9686,True,False
+Volkswagen/Golf Sportsvan,1170,hatchback,wagon,wagon:4|hatchback:1,80.0,0.8899,True,False
+Volkswagen/ID.7,1177,sedan,wagon,wagon:3|sedan:2,60.0,0.9616,True,False
+Volkswagen/L80,1185,pickup,van,van:3|pickup:2,60.0,0.9965,True,False
+Volkswagen/Suran,1207,van,wagon,wagon:3|suv:1|hatchback:1,60.0,0.9721,True,False
+Volkswagen/Typ 181,1223,sedan,convertible,convertible:3|pickup:1|suv:1,60.0,0.9733,True,False
+Volkswagen/Typ 3,1224,sedan,wagon,wagon:3|coupe:2,60.0,1.0,True,False
+Volkswagen/Typ 4,1225,sedan,wagon,wagon:3|sedan:1|coupe:1,60.0,0.9999,True,False
+Volkswagen/Typ 82 (Kübelwagen),1226,sedan,pickup,pickup:4|convertible:1,80.0,0.8358,True,False
+BMW/2 Series,86,coupe,coupe,coupe:2|sedan:1|convertible:1|wagon:1,40.0,0.9633,False,True
+BMW/M3,109,sedan,sedan,sedan:2|coupe:2|convertible:1,40.0,0.9969,False,True
+Buick/Invicta,135,sedan,sedan,sedan:2|coupe:2|convertible:1,40.0,0.9122,False,True
+Buick/Roadmaster,145,sedan,sedan,sedan:2|coupe:2|wagon:1,40.0,0.9757,False,True
+Buick/Super,148,sedan,sedan,sedan:2|coupe:2|convertible:1,40.0,0.9632,False,True
+Cadillac/Brougham,155,sedan,sedan,sedan:2|convertible:1|pickup:1|wagon:1,40.0,0.9956,False,True
+Cadillac/V8,176,sedan,sedan,sedan:2|coupe:2|convertible:1,40.0,0.8813,False,True
+Dodge/Caliber,240,suv,suv,suv:2|sedan:1|hatchback:1|wagon:1,40.0,0.8756,False,True
+Ford/Corcel,268,sedan,sedan,sedan:2|coupe:2|wagon:1,40.0,0.9555,False,True
+Ford/Escort,285,sedan,sedan,sedan:2|convertible:1|van:1|wagon:1,40.0,0.9546,False,True
+Ford/GP _ GPW,319,suv,suv,suv:2|pickup:2|sedan:1,40.0,0.8423,False,True
+Honda/Accord Crosstour,407,sedan,sedan,sedan:2|van:1|wagon:1|suv:1,40.0,0.997,False,True
+Honda/FR-V,454,van,van,van:2|sedan:1|hatchback:1|wagon:1,40.0,0.8295,False,True
+Honda/Z,547,suv,suv,suv:2|hatchback:2|coupe:1,40.0,0.8839,False,True
+Mitsubishi/Space Runner,807,van,van,van:2|wagon:2|hatchback:1,40.0,0.874,False,True
+Suzuki/Ignis,1002,hatchback,hatchback,hatchback:2|suv:2|wagon:1,40.0,0.9662,False,True
+Acura/CL,0,coupe,coupe,coupe:3|sedan:2,60.0,0.9994,False,False
+Acura/CSX,1,sedan,sedan,sedan:5,100.0,0.9998,False,False
+Acura/EL,2,sedan,sedan,sedan:5,100.0,1.0,False,False
+Acura/ILX,3,sedan,sedan,sedan:5,100.0,0.9989,False,False
+Acura/NSX,5,coupe,coupe,coupe:5,100.0,1.0,False,False
+Acura/RDX,6,suv,suv,suv:5,100.0,1.0,False,False
+Acura/RL,7,sedan,sedan,sedan:5,100.0,1.0,False,False
+Acura/RLX,8,sedan,sedan,sedan:5,100.0,1.0,False,False
+Acura/RSX,9,coupe,coupe,coupe:5,100.0,0.9999,False,False
+Acura/TL,10,sedan,sedan,sedan:4|coupe:1,80.0,0.9938,False,False
+Acura/TLX,11,sedan,sedan,sedan:5,100.0,1.0,False,False
+Acura/TSX,12,sedan,sedan,sedan:5,100.0,1.0,False,False
+Alfa Romeo/145,14,hatchback,hatchback,hatchback:4|van:1,80.0,0.9787,False,False
+Alfa Romeo/147,16,hatchback,hatchback,hatchback:3|coupe:1|sedan:1,60.0,0.9842,False,False
+Alfa Romeo/155,17,sedan,sedan,sedan:5,100.0,1.0,False,False
+Alfa Romeo/159,19,sedan,sedan,sedan:3|wagon:2,60.0,0.9999,False,False
+Alfa Romeo/164,20,sedan,sedan,sedan:4|coupe:1,80.0,0.999,False,False
+Alfa Romeo/166,21,sedan,sedan,sedan:5,100.0,1.0,False,False
+Alfa Romeo/1750,22,coupe,coupe,coupe:4|convertible:1,80.0,1.0,False,False
+Alfa Romeo/1900,23,coupe,coupe,coupe:4|sedan:1,80.0,1.0,False,False
+Alfa Romeo/2000,24,coupe,coupe,coupe:4|convertible:1,80.0,1.0,False,False
+Alfa Romeo/2600,25,convertible,convertible,convertible:4|coupe:1,80.0,1.0,False,False
+Alfa Romeo/33,26,sedan,sedan,sedan:3|wagon:2,60.0,0.9999,False,False
+Alfa Romeo/6C,28,convertible,convertible,convertible:4|coupe:1,80.0,0.935,False,False
+Alfa Romeo/75,29,sedan,sedan,sedan:5,100.0,0.9925,False,False
+Alfa Romeo/90,31,sedan,sedan,sedan:4|pickup:1,80.0,0.9998,False,False
+Alfa Romeo/Alfasud,32,sedan,sedan,sedan:3|wagon:1|coupe:1,60.0,0.906,False,False
+Alfa Romeo/Alfetta,33,sedan,sedan,sedan:4|pickup:1,80.0,0.9999,False,False
+Alfa Romeo/Brera,34,coupe,coupe,coupe:5,100.0,0.9905,False,False
+Alfa Romeo/Crosswagon Q4,35,wagon,wagon,wagon:5,100.0,0.9999,False,False
+Alfa Romeo/GT,36,coupe,coupe,coupe:5,100.0,1.0,False,False
+Alfa Romeo/GTV,37,coupe,coupe,coupe:4|sedan:1,80.0,0.9941,False,False
+Alfa Romeo/Giulia,38,sedan,sedan,sedan:5,100.0,0.8809,False,False
+Alfa Romeo/Junior Zagato,41,coupe,coupe,coupe:5,100.0,1.0,False,False
+Alfa Romeo/Montreal,43,coupe,coupe,coupe:5,100.0,1.0,False,False
+Alfa Romeo/S.Z,44,coupe,coupe,coupe:5,100.0,0.9987,False,False
+Alfa Romeo/Spider,45,convertible,convertible,convertible:3|coupe:2,60.0,0.9704,False,False
+Alfa Romeo/Sprint,46,coupe,coupe,coupe:5,100.0,1.0,False,False
+Alfa Romeo/Stelvio,47,suv,suv,suv:3|coupe:1|sedan:1,60.0,0.9998,False,False
+Alfa Romeo/TZ,48,coupe,coupe,coupe:5,100.0,1.0,False,False
+Alfa Romeo/Tonale,49,suv,suv,suv:4|sedan:1,80.0,0.9542,False,False
+Audi/200,50,sedan,sedan,sedan:3|wagon:2,60.0,0.9283,False,False
+Audi/5000,52,sedan,sedan,sedan:4|wagon:1,80.0,0.9989,False,False
+Audi/60,53,sedan,sedan,sedan:4|coupe:1,80.0,0.9699,False,False
+Audi/80,54,sedan,sedan,sedan:5,100.0,0.9121,False,False
+Audi/90,55,sedan,sedan,sedan:5,100.0,0.9998,False,False
+Audi/A1,56,hatchback,hatchback,hatchback:4|sedan:1,80.0,0.8869,False,False
+Audi/A2,57,hatchback,hatchback,hatchback:3|wagon:1|suv:1,60.0,0.987,False,False
+Audi/A4,59,sedan,sedan,sedan:3|wagon:2,60.0,0.9918,False,False
+Audi/A5,60,coupe,coupe,coupe:4|sedan:1,80.0,0.9864,False,False
+Audi/A8,63,sedan,sedan,sedan:5,100.0,0.9998,False,False
+Audi/Cabriolet,64,convertible,convertible,convertible:4|coupe:1,80.0,0.9358,False,False
+Audi/Coupé,65,coupe,coupe,coupe:4|wagon:1,80.0,0.9492,False,False
+Audi/Q2,66,suv,suv,suv:5,100.0,0.9998,False,False
+Audi/Q3,67,suv,suv,suv:4|sedan:1,80.0,0.9972,False,False
+Audi/Q4 e-tron,68,suv,suv,suv:5,100.0,1.0,False,False
+Audi/Q5,69,suv,suv,suv:3|sedan:2,60.0,0.9244,False,False
+Audi/Q6_SQ6,70,suv,suv,suv:5,100.0,0.995,False,False
+Audi/Q7,71,suv,suv,suv:5,100.0,1.0,False,False
+Audi/Q8,72,suv,suv,suv:5,100.0,0.9983,False,False
+Audi/Quattro,73,coupe,coupe,coupe:4|sedan:1,80.0,0.9791,False,False
+Audi/R8,74,coupe,coupe,coupe:5,100.0,1.0,False,False
+Audi/RS Q3,75,suv,suv,suv:5,100.0,1.0,False,False
+Audi/RS Q8,76,suv,suv,suv:4|wagon:1,80.0,0.9953,False,False
+Audi/RS2,77,wagon,wagon,wagon:5,100.0,1.0,False,False
+Audi/RS4,79,sedan,sedan,sedan:3|convertible:1|wagon:1,60.0,0.9999,False,False
+Audi/RS6,81,wagon,wagon,wagon:5,100.0,0.9056,False,False
+Audi/e-tron,82,suv,suv,suv:3|coupe:2,60.0,0.9992,False,False
+Audi/e-tron GT,83,coupe,coupe,coupe:5,100.0,1.0,False,False
+BMW/02 Series,84,sedan,sedan,sedan:4|coupe:1,80.0,0.9682,False,False
+BMW/3 Series,87,sedan,sedan,sedan:5,100.0,0.9989,False,False
+BMW/320_321,88,coupe,coupe,coupe:4|convertible:1,80.0,0.9103,False,False
+BMW/327,90,convertible,convertible,convertible:5,100.0,0.9806,False,False
+BMW/328,91,convertible,convertible,convertible:5,100.0,0.9994,False,False
+BMW/4 Series,92,coupe,coupe,coupe:5,100.0,0.9941,False,False
+BMW/5 Series,93,sedan,sedan,sedan:3|hatchback:1|wagon:1,60.0,0.9548,False,False
+BMW/501_502,94,sedan,sedan,sedan:3|coupe:2,60.0,0.9895,False,False
+BMW/6 Series,95,coupe,coupe,coupe:3|convertible:2,60.0,0.9411,False,False
+BMW/7 Series,96,sedan,sedan,sedan:5,100.0,0.9963,False,False
+BMW/8 Series,98,coupe,coupe,coupe:5,100.0,0.9998,False,False
+BMW/C Series,99,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+BMW/E3,100,sedan,sedan,sedan:5,100.0,0.9954,False,False
+BMW/E9,101,coupe,coupe,coupe:5,100.0,1.0,False,False
+BMW/EMW 340,102,sedan,sedan,sedan:3|coupe:2,60.0,0.9232,False,False
+BMW/F Series,103,motorcycle,motorcycle,motorcycle:5,100.0,0.9962,False,False
+BMW/G Series,104,motorcycle,motorcycle,motorcycle:4|van:1,80.0,1.0,False,False
+BMW/Isetta,105,coupe,coupe,coupe:4|van:1,80.0,0.9919,False,False
+BMW/K Series,106,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+BMW/M1,107,coupe,coupe,coupe:5,100.0,1.0,False,False
+BMW/M2,108,coupe,coupe,coupe:5,100.0,0.9998,False,False
+BMW/M4,110,coupe,coupe,coupe:5,100.0,0.9124,False,False
+BMW/M5,111,sedan,sedan,sedan:4|coupe:1,80.0,0.9244,False,False
+BMW/M6,112,coupe,coupe,coupe:5,100.0,0.9845,False,False
+BMW/M8,113,coupe,coupe,coupe:5,100.0,1.0,False,False
+BMW/Neue Klasse,114,sedan,sedan,sedan:4|wagon:1,80.0,0.9992,False,False
+BMW/R Series,115,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+BMW/S Series,116,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+BMW/X1,117,suv,suv,suv:5,100.0,1.0,False,False
+BMW/X2,118,suv,suv,suv:5,100.0,0.9998,False,False
+BMW/i5,121,sedan,sedan,sedan:4|wagon:1,80.0,0.9808,False,False
+BMW/i7,122,sedan,sedan,sedan:4|wagon:1,80.0,0.9996,False,False
+BMW/i8,123,coupe,coupe,coupe:4|convertible:1,80.0,0.9234,False,False
+BMW/iX,124,suv,suv,suv:5,100.0,0.9998,False,False
+Buick/Cascada,125,convertible,convertible,convertible:5,100.0,0.9999,False,False
+Buick/Century,127,sedan,sedan,sedan:5,100.0,0.9704,False,False
+Buick/Eight,128,sedan,sedan,sedan:4|coupe:1,80.0,0.9352,False,False
+Buick/Electra,129,sedan,sedan,sedan:3|wagon:1|convertible:1,60.0,0.9954,False,False
+Buick/Enclave,130,suv,suv,suv:5,100.0,0.988,False,False
+Buick/Encore,131,suv,suv,suv:5,100.0,1.0,False,False
+Buick/Envision,132,suv,suv,suv:5,100.0,1.0,False,False
+Buick/Envista,133,suv,suv,suv:5,100.0,1.0,False,False
+Buick/GS,134,coupe,coupe,coupe:5,100.0,1.0,False,False
+Buick/LaCrosse,136,sedan,sedan,sedan:4|coupe:1,80.0,0.9963,False,False
+Buick/LeSabre,137,sedan,sedan,sedan:3|convertible:1|coupe:1,60.0,0.9993,False,False
+Buick/Lucerne,138,sedan,sedan,sedan:5,100.0,1.0,False,False
+Buick/Park Avenue,140,sedan,sedan,sedan:5,100.0,1.0,False,False
+Buick/Rainier,141,suv,suv,suv:5,100.0,0.9999,False,False
+Buick/Regal,142,sedan,sedan,sedan:4|coupe:1,80.0,0.9983,False,False
+Buick/Rendezvous,143,suv,suv,suv:5,100.0,0.9994,False,False
+Buick/Riviera,144,coupe,coupe,coupe:4|convertible:1,80.0,1.0,False,False
+Buick/Skylark,146,sedan,sedan,sedan:3|coupe:1|convertible:1,60.0,0.9968,False,False
+Buick/Terraza,149,van,van,van:4|suv:1,80.0,0.9987,False,False
+Buick/Verano,150,sedan,sedan,sedan:5,100.0,0.9994,False,False
+Cadillac/ATS,152,sedan,sedan,sedan:3|coupe:2,60.0,0.9993,False,False
+Cadillac/Allante,153,convertible,convertible,convertible:4|sedan:1,80.0,0.9807,False,False
+Cadillac/BLS,154,sedan,sedan,sedan:3|wagon:2,60.0,1.0,False,False
+Cadillac/CT4,156,sedan,sedan,sedan:5,100.0,0.9457,False,False
+Cadillac/CT5,157,sedan,sedan,sedan:5,100.0,0.9904,False,False
+Cadillac/CT6,158,sedan,sedan,sedan:5,100.0,0.9905,False,False
+Cadillac/CTS,159,sedan,sedan,sedan:4|suv:1,80.0,0.9978,False,False
+Cadillac/Catera,160,sedan,sedan,sedan:5,100.0,1.0,False,False
+Cadillac/DTS,161,sedan,sedan,sedan:4|coupe:1,80.0,0.967,False,False
+Cadillac/DeVille,162,sedan,sedan,sedan:5,100.0,0.999,False,False
+Cadillac/ELR,163,coupe,coupe,coupe:5,100.0,1.0,False,False
+Cadillac/Escalade,165,suv,suv,suv:5,100.0,1.0,False,False
+Cadillac/Fleetwood,166,sedan,sedan,sedan:3|coupe:1|suv:1,60.0,0.8901,False,False
+Cadillac/Lyriq,167,suv,suv,suv:5,100.0,1.0,False,False
+Cadillac/SRX,168,suv,suv,suv:5,100.0,1.0,False,False
+Cadillac/STS,169,sedan,sedan,sedan:5,100.0,1.0,False,False
+Cadillac/Series 61,170,sedan,sedan,sedan:3|coupe:2,60.0,0.8754,False,False
+Cadillac/Series 62,171,sedan,sedan,sedan:3|convertible:2,60.0,0.9883,False,False
+Cadillac/Series 75,172,sedan,sedan,sedan:4|wagon:1,80.0,0.9172,False,False
+Cadillac/Seville,173,sedan,sedan,sedan:3|van:1|convertible:1,60.0,0.7791,False,False
+Cadillac/XT4,178,suv,suv,suv:5,100.0,1.0,False,False
+Cadillac/XT5,179,suv,suv,suv:5,100.0,1.0,False,False
+Cadillac/XT6,180,suv,suv,suv:5,100.0,1.0,False,False
+Cadillac/XTS,181,sedan,sedan,sedan:3|suv:2,60.0,1.0,False,False
+Chevrolet/210,183,sedan,sedan,sedan:3|coupe:2,60.0,0.9956,False,False
+Chevrolet/2123 Niva,184,suv,suv,suv:5,100.0,1.0,False,False
+Chevrolet/AK-Series,185,pickup,pickup,pickup:4|van:1,80.0,0.9995,False,False
+Chevrolet/Advance-Design,186,pickup,pickup,pickup:5,100.0,1.0,False,False
+Chevrolet/Alero,187,sedan,sedan,sedan:5,100.0,1.0,False,False
+Chevrolet/Apache,188,pickup,pickup,pickup:5,100.0,1.0,False,False
+Chevrolet/Astro,189,van,van,van:5,100.0,1.0,False,False
+Chevrolet/Avalanche,190,pickup,pickup,pickup:5,100.0,1.0,False,False
+Chevrolet/Aveo,191,hatchback,hatchback,hatchback:3|sedan:2,60.0,0.9992,False,False
+Chevrolet/Bel Air,192,sedan,sedan,sedan:3|pickup:1|coupe:1,60.0,0.935,False,False
+Chevrolet/Monte Carlo,193,coupe,coupe,coupe:5,100.0,0.9999,False,False
+Chrysler/150,194,sedan,sedan,sedan:3|wagon:1|coupe:1,60.0,0.918,False,False
+Chrysler/160_180_2 Litre,195,sedan,sedan,sedan:3|coupe:1|convertible:1,60.0,0.934,False,False
+Chrysler/200,196,sedan,sedan,sedan:5,100.0,0.9999,False,False
+Chrysler/300M,198,sedan,sedan,sedan:4|coupe:1,80.0,0.9989,False,False
+Chrysler/300_300C,199,sedan,sedan,sedan:5,100.0,0.9245,False,False
+Chrysler/Aspen,200,suv,suv,suv:5,100.0,1.0,False,False
+Chrysler/Cirrus,201,sedan,sedan,sedan:5,100.0,0.9918,False,False
+Chrysler/Cordoba,203,coupe,coupe,coupe:4|sedan:1,80.0,0.9941,False,False
+Chrysler/Crossfire,204,coupe,coupe,coupe:5,100.0,0.9995,False,False
+Chrysler/Daytona,205,coupe,coupe,coupe:5,100.0,1.0,False,False
+Chrysler/Fifth Avenue,207,sedan,sedan,sedan:4|wagon:1,80.0,0.8741,False,False
+Chrysler/Grand Caravan,208,van,van,van:5,100.0,1.0,False,False
+Chrysler/Grand Voyager,209,van,van,van:3|suv:2,60.0,0.9288,False,False
+Chrysler/Intrepid,211,sedan,sedan,sedan:3|coupe:2,60.0,0.9066,False,False
+Chrysler/LHS,212,sedan,sedan,sedan:4|coupe:1,80.0,1.0,False,False
+Chrysler/Neon,214,sedan,sedan,sedan:4|coupe:1,80.0,0.999,False,False
+Chrysler/New Yorker,215,sedan,sedan,sedan:4|coupe:1,80.0,0.8538,False,False
+Chrysler/Pacifica,218,van,van,van:3|suv:2,60.0,1.0,False,False
+Chrysler/Prowler,219,convertible,convertible,convertible:5,100.0,0.9965,False,False
+Chrysler/Saratoga,220,sedan,sedan,sedan:3|wagon:1|coupe:1,60.0,0.9097,False,False
+Chrysler/Sebring,221,sedan,sedan,sedan:4|convertible:1,80.0,1.0,False,False
+Chrysler/Stratus,223,sedan,sedan,sedan:3|convertible:2,60.0,1.0,False,False
+Chrysler/Town&Country,224,van,van,van:4|suv:1,80.0,0.9761,False,False
+Chrysler/Viper,226,coupe,coupe,coupe:4|convertible:1,80.0,1.0,False,False
+Chrysler/Vision,227,sedan,sedan,sedan:5,100.0,1.0,False,False
+Chrysler/Voyager,228,van,van,van:4|suv:1,80.0,0.9925,False,False
+Chrysler/Ypsilon,230,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Cupra/Ateca,231,suv,suv,suv:5,100.0,1.0,False,False
+Cupra/Born,232,hatchback,hatchback,hatchback:5,100.0,0.9113,False,False
+Cupra/Formentor,233,suv,suv,suv:5,100.0,1.0,False,False
+Cupra/Terramar,236,suv,suv,suv:5,100.0,1.0,False,False
+Dodge/Avenger,238,sedan,sedan,sedan:5,100.0,0.9999,False,False
+Dodge/B-Series,239,pickup,pickup,pickup:5,100.0,1.0,False,False
+Dodge/Caravan,241,van,van,van:5,100.0,1.0,False,False
+Dodge/Challenger,242,coupe,coupe,coupe:4|convertible:1,80.0,1.0,False,False
+Dodge/Charger,243,sedan,sedan,sedan:5,100.0,0.9986,False,False
+Dodge/Custom Series,245,sedan,sedan,sedan:3|coupe:2,60.0,0.9892,False,False
+Dodge/D-Series,246,pickup,pickup,pickup:5,100.0,0.9998,False,False
+Dodge/Dakota,247,pickup,pickup,pickup:5,100.0,0.9999,False,False
+Dodge/Daytona,249,coupe,coupe,coupe:5,100.0,1.0,False,False
+Dodge/Durango,250,suv,suv,suv:5,100.0,1.0,False,False
+Dodge/Grand Caravan,251,van,van,van:3|suv:2,60.0,1.0,False,False
+Dodge/Hornet,252,suv,suv,suv:5,100.0,1.0,False,False
+Dodge/Intrepid,253,sedan,sedan,sedan:3|coupe:2,60.0,0.9978,False,False
+Dodge/Journey,254,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Aerostar,256,van,van,van:5,100.0,1.0,False,False
+Ford/Aspire,258,sedan,sedan,sedan:3|coupe:1|hatchback:1,60.0,0.997,False,False
+Ford/B-Max,259,van,van,van:3|hatchback:2,60.0,0.8928,False,False
+Ford/Bronco,260,suv,suv,suv:5,100.0,0.9168,False,False
+Ford/Bronco II,261,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Bronco Sport,262,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Capri,264,coupe,coupe,coupe:4|suv:1,80.0,1.0,False,False
+Ford/Cargo,265,pickup,pickup,pickup:5,100.0,0.9361,False,False
+Ford/Contour,267,sedan,sedan,sedan:5,100.0,1.0,False,False
+Ford/Cortina,270,sedan,sedan,sedan:3|coupe:2,60.0,0.975,False,False
+Ford/Cougar,271,coupe,coupe,coupe:4|sedan:1,80.0,0.9704,False,False
+Ford/Country Sedan,272,wagon,wagon,wagon:5,100.0,1.0,False,False
+Ford/Country Squire,273,wagon,wagon,wagon:5,100.0,1.0,False,False
+Ford/Courier,274,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/Crown Victoria,275,sedan,sedan,sedan:4|wagon:1,80.0,0.976,False,False
+Ford/Customline,277,sedan,sedan,sedan:4|coupe:1,80.0,0.9948,False,False
+Ford/E-Series,279,van,van,van:5,100.0,1.0,False,False
+Ford/EcoSport,280,suv,suv,suv:5,100.0,0.9992,False,False
+Ford/Econovan,281,van,van,van:5,100.0,1.0,False,False
+Ford/Edge,282,suv,suv,suv:5,100.0,0.9848,False,False
+Ford/Equator,283,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Escape,284,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Escort Express,286,van,van,van:5,100.0,0.9941,False,False
+Ford/Everest,287,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Excursion,288,suv,suv,suv:5,100.0,0.9999,False,False
+Ford/Expedition,289,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Explorer,290,suv,suv,suv:4|pickup:1,80.0,1.0,False,False
+Ford/F-1,291,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/F-100,292,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/F-150,293,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/F-250,294,pickup,pickup,pickup:5,100.0,0.9999,False,False
+Ford/F-350,295,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/F-450,296,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/F-550,297,pickup,pickup,pickup:4|van:1,80.0,1.0,False,False
+Ford/F-59,298,van,van,van:5,100.0,0.9922,False,False
+Ford/F-600,299,pickup,pickup,pickup:4|van:1,80.0,0.9972,False,False
+Ford/F-650,300,pickup,pickup,pickup:3|van:2,60.0,0.9364,False,False
+Ford/F-750,301,pickup,pickup,pickup:5,100.0,0.9696,False,False
+Ford/F-800,302,pickup,pickup,pickup:5,100.0,0.9088,False,False
+Ford/F-Max,303,pickup,pickup,pickup:4|van:1,80.0,0.8737,False,False
+Ford/Fairlane,304,sedan,sedan,sedan:4|pickup:1,80.0,0.8412,False,False
+Ford/Falcon,306,sedan,sedan,sedan:3|coupe:1|wagon:1,60.0,0.9715,False,False
+Ford/Festiva,307,hatchback,hatchback,hatchback:4|wagon:1,80.0,0.9447,False,False
+Ford/Fiesta,309,hatchback,hatchback,hatchback:5,100.0,0.9986,False,False
+Ford/Fiesta Courier,310,van,van,van:4|pickup:1,80.0,0.9358,False,False
+Ford/Five Hundred,312,sedan,sedan,sedan:5,100.0,1.0,False,False
+Ford/Flex,313,suv,suv,suv:5,100.0,0.9993,False,False
+Ford/Focus,314,hatchback,hatchback,hatchback:4|sedan:1,80.0,1.0,False,False
+Ford/Freda,315,van,van,van:5,100.0,1.0,False,False
+Ford/Freestar,316,van,van,van:5,100.0,0.9358,False,False
+Ford/Freestyle,317,suv,suv,suv:5,100.0,0.9833,False,False
+Ford/Fusion,318,sedan,sedan,sedan:3|wagon:1|van:1,60.0,0.9986,False,False
+Ford/GT,320,coupe,coupe,coupe:5,100.0,0.939,False,False
+Ford/GT40,321,coupe,coupe,coupe:5,100.0,1.0,False,False
+Ford/Galaxy,323,van,van,van:3|hatchback:1|wagon:1,60.0,0.9241,False,False
+Ford/Gran Torino,324,coupe,coupe,coupe:4|wagon:1,80.0,0.9124,False,False
+Ford/Granada,325,sedan,sedan,sedan:4|coupe:1,80.0,0.9941,False,False
+Ford/Ka,327,hatchback,hatchback,hatchback:5,100.0,0.9978,False,False
+Ford/Kuga,328,suv,suv,suv:5,100.0,1.0,False,False
+Ford/L-Series,329,pickup,pickup,pickup:4|van:1,80.0,0.9634,False,False
+Ford/Laser,331,sedan,sedan,sedan:5,100.0,1.0,False,False
+Ford/Lobo,332,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/M151 MUTT,333,suv,suv,suv:4|pickup:1,80.0,0.8952,False,False
+Ford/Model T,338,convertible,convertible,convertible:4|coupe:1,80.0,0.9764,False,False
+Ford/Mondeo,339,sedan,sedan,sedan:3|wagon:2,60.0,0.9999,False,False
+Ford/Mustang,340,coupe,coupe,coupe:4|convertible:1,80.0,1.0,False,False
+Ford/Mustang Mach-E,341,suv,suv,suv:4|coupe:1,80.0,0.8901,False,False
+Ford/OSI,342,coupe,coupe,coupe:5,100.0,0.9807,False,False
+Ford/Orion,343,sedan,sedan,sedan:5,100.0,1.0,False,False
+Ford/Otosan P100,344,pickup,pickup,pickup:4|sedan:1,80.0,0.987,False,False
+Ford/Pickup Truck,345,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/Police Interceptor Sedan,347,sedan,sedan,sedan:5,100.0,1.0,False,False
+Ford/Police Interceptor Utility,348,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Prefect,350,sedan,sedan,sedan:4|coupe:1,80.0,1.0,False,False
+Ford/Probe,351,coupe,coupe,coupe:5,100.0,0.9954,False,False
+Ford/RS200,353,coupe,coupe,coupe:5,100.0,1.0,False,False
+Ford/Ranchero,354,pickup,pickup,pickup:3|coupe:2,60.0,0.9866,False,False
+Ford/Ranger,355,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/Scorpio,357,sedan,sedan,sedan:3|wagon:1|coupe:1,60.0,0.9926,False,False
+Ford/Sierra,358,sedan,sedan,sedan:3|wagon:2,60.0,1.0,False,False
+Ford/Sierra P100,359,pickup,pickup,pickup:5,100.0,1.0,False,False
+Ford/Spectron,360,van,van,van:5,100.0,1.0,False,False
+Ford/Taunus,362,sedan,sedan,sedan:3|coupe:2,60.0,0.9432,False,False
+Ford/Taunus Transit,363,van,van,van:4|pickup:1,80.0,1.0,False,False
+Ford/Taurus,364,sedan,sedan,sedan:5,100.0,0.9941,False,False
+Ford/Taurus X,365,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Telstar,366,sedan,sedan,sedan:3|suv:2,60.0,0.9994,False,False
+Ford/Tempo,367,sedan,sedan,sedan:5,100.0,1.0,False,False
+Ford/Territory,368,suv,suv,suv:5,100.0,1.0,False,False
+Ford/Torino,370,coupe,coupe,coupe:4|sedan:1,80.0,0.9,False,False
+Ford/Tourneo,371,van,van,van:5,100.0,1.0,False,False
+Ford/Tourneo Connect,372,van,van,van:4|hatchback:1,80.0,0.9358,False,False
+Ford/Tourneo Courier,373,van,van,van:3|suv:2,60.0,0.9704,False,False
+Ford/Tourneo Custom,374,van,van,van:5,100.0,1.0,False,False
+Ford/Transit,375,van,van,van:4|pickup:1,80.0,1.0,False,False
+Ford/Transit Connect,376,van,van,van:5,100.0,1.0,False,False
+Ford/Transit Courier,377,van,van,van:5,100.0,1.0,False,False
+Ford/Transit Custom,378,van,van,van:5,100.0,0.9905,False,False
+Ford/Vedette,380,sedan,sedan,sedan:4|coupe:1,80.0,0.9985,False,False
+Ford/Windstar,381,van,van,van:5,100.0,1.0,False,False
+Ford/Zephyr,382,sedan,sedan,sedan:3|convertible:1|coupe:1,60.0,0.9968,False,False
+Ford/Zodiac,383,sedan,sedan,sedan:5,100.0,0.9046,False,False
+GMC/Acadia,384,suv,suv,suv:5,100.0,1.0,False,False
+GMC/Blue Chip Series,385,pickup,pickup,pickup:5,100.0,1.0,False,False
+GMC/CCKW,386,pickup,pickup,pickup:5,100.0,0.9999,False,False
+GMC/C_K-Series,387,pickup,pickup,pickup:5,100.0,1.0,False,False
+GMC/Canyon,388,pickup,pickup,pickup:4|suv:1,80.0,0.9704,False,False
+GMC/Chevy Van,389,van,van,van:5,100.0,1.0,False,False
+GMC/Envoy,390,suv,suv,suv:5,100.0,1.0,False,False
+GMC/Hummer EV,391,suv,suv,suv:3|pickup:2,60.0,1.0,False,False
+GMC/Jimmy,392,suv,suv,suv:5,100.0,0.9635,False,False
+GMC/New Design,393,pickup,pickup,pickup:5,100.0,1.0,False,False
+GMC/Safari,394,van,van,van:5,100.0,1.0,False,False
+GMC/Savana,395,van,van,van:5,100.0,0.9994,False,False
+GMC/Sierra,396,pickup,pickup,pickup:5,100.0,1.0,False,False
+GMC/Sierra EV,397,pickup,pickup,pickup:5,100.0,1.0,False,False
+GMC/Sonoma,398,pickup,pickup,pickup:3|suv:2,60.0,1.0,False,False
+GMC/Suburban,399,suv,suv,suv:5,100.0,1.0,False,False
+GMC/Terrain,400,suv,suv,suv:5,100.0,1.0,False,False
+GMC/Top Kick,401,pickup,pickup,pickup:4|van:1,80.0,0.9753,False,False
+GMC/Typhoon,402,suv,suv,suv:4|wagon:1,80.0,0.9607,False,False
+GMC/Vandura,403,van,van,van:5,100.0,1.0,False,False
+GMC/Yukon,404,suv,suv,suv:5,100.0,1.0,False,False
+Honda/ADV,405,motorcycle,motorcycle,motorcycle:4|sedan:1,80.0,1.0,False,False
+Honda/Accord,406,sedan,sedan,sedan:5,100.0,0.9978,False,False
+Honda/Activa,408,motorcycle,motorcycle,motorcycle:4|hatchback:1,80.0,0.9656,False,False
+Honda/Acty,409,pickup,pickup,pickup:3|van:2,60.0,1.0,False,False
+Honda/AirBlade,410,motorcycle,motorcycle,motorcycle:3|suv:1|van:1,60.0,0.9462,False,False
+Honda/Ascot,412,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Ascot Innova,413,sedan,sedan,sedan:5,100.0,0.9978,False,False
+Honda/Astrea,414,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/BR-V,416,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Beat,417,convertible,convertible,convertible:3|coupe:1|motorcycle:1,60.0,0.9809,False,False
+Honda/Blade,418,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,1.0,False,False
+Honda/Breeze,419,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Brio,420,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Honda/Bros,421,motorcycle,motorcycle,motorcycle:5,100.0,0.9986,False,False
+Honda/CB Series,422,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/CBF Series,423,motorcycle,motorcycle,motorcycle:4|hatchback:1,80.0,0.9113,False,False
+Honda/CBR Series,424,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,1.0,False,False
+Honda/CBX Series,425,motorcycle,motorcycle,motorcycle:4|hatchback:1,80.0,0.9633,False,False
+Honda/CG Series,426,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,1.0,False,False
+Honda/CL Series,427,motorcycle,motorcycle,motorcycle:4|van:1,80.0,1.0,False,False
+Honda/CM Series,428,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/CMX Series (Rebel),429,motorcycle,motorcycle,motorcycle:3|coupe:1|sedan:1,60.0,0.9954,False,False
+Honda/CN250 _ Fusion _ Helix _ Spazio,430,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/CR-V,431,suv,suv,suv:5,100.0,1.0,False,False
+Honda/CR-Z,432,coupe,coupe,coupe:3|hatchback:1|sedan:1,60.0,0.9551,False,False
+Honda/CRF Series,433,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/CRX,434,coupe,coupe,coupe:4|sedan:1,80.0,0.9869,False,False
+Honda/CTX Series,435,motorcycle,motorcycle,motorcycle:4|van:1,80.0,0.9957,False,False
+Honda/CX Series,436,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Capa,437,van,van,van:5,100.0,1.0,False,False
+Honda/Civic,439,sedan,sedan,sedan:4|hatchback:1,80.0,1.0,False,False
+Honda/Clarity,440,sedan,sedan,sedan:4|coupe:1,80.0,0.9167,False,False
+Honda/Click,441,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Concerto,442,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Crider,443,sedan,sedan,sedan:4|van:1,80.0,0.9999,False,False
+Honda/Crossroad,444,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Cub_Super Cub,445,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/DN-01,446,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Dio,447,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,0.9999,False,False
+Honda/Domani,448,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Dream,449,motorcycle,motorcycle,motorcycle:4|sedan:1,80.0,1.0,False,False
+Honda/Dylan,450,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Edix,451,van,van,van:3|hatchback:2,60.0,0.8724,False,False
+Honda/Element,452,suv,suv,suv:4|van:1,80.0,0.9938,False,False
+Honda/Elysion,453,van,van,van:5,100.0,1.0,False,False
+Honda/Fit,455,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Honda/Foresight,456,motorcycle,motorcycle,motorcycle:5,100.0,0.9925,False,False
+Honda/Forza,457,motorcycle,motorcycle,motorcycle:4|hatchback:1,80.0,1.0,False,False
+Honda/Freed,458,van,van,van:5,100.0,1.0,False,False
+Honda/Future,459,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Giorno,460,motorcycle,motorcycle,motorcycle:4|van:1,80.0,0.9563,False,False
+Honda/Gold Wing,461,motorcycle,motorcycle,motorcycle:4|pickup:1,80.0,0.9039,False,False
+Honda/Grace,462,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Gyro,463,motorcycle,motorcycle,motorcycle:3|van:1|pickup:1,60.0,0.7965,False,False
+Honda/HR-V,464,suv,suv,suv:4|hatchback:1,80.0,0.9358,False,False
+Honda/Innova,465,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Insight,466,sedan,sedan,sedan:3|van:1|hatchback:1,60.0,0.9492,False,False
+Honda/Inspire,467,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Integra SJ,469,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Jazz,471,hatchback,hatchback,hatchback:5,100.0,0.9999,False,False
+Honda/Joker _ SRX,472,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,1.0,False,False
+Honda/Lead,473,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Legend,474,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Logo,476,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Honda/M-NV,477,suv,suv,suv:5,100.0,1.0,False,False
+Honda/MSX,478,motorcycle,motorcycle,motorcycle:5,100.0,0.9997,False,False
+Honda/Mobilio,479,van,van,van:4|wagon:1,80.0,0.9123,False,False
+Honda/Monkey,480,motorcycle,motorcycle,motorcycle:4|sedan:1,80.0,1.0,False,False
+Honda/N BOX,481,van,van,van:5,100.0,0.9999,False,False
+Honda/N-ONE,482,hatchback,hatchback,hatchback:5,100.0,0.9923,False,False
+Honda/N-Van,484,van,van,van:5,100.0,1.0,False,False
+Honda/N-WGN,485,van,van,van:4|suv:1,80.0,0.9456,False,False
+Honda/NC Series,486,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/NSR Series,487,motorcycle,motorcycle,motorcycle:4|van:1,80.0,1.0,False,False
+Honda/NSX,488,coupe,coupe,coupe:5,100.0,1.0,False,False
+Honda/NT Series,489,motorcycle,motorcycle,motorcycle:3|hatchback:1|coupe:1,60.0,0.9057,False,False
+Honda/NTV 650,490,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,1.0,False,False
+Honda/NV Series,491,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/NX Series,492,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Odyssey,493,van,van,van:5,100.0,1.0,False,False
+Honda/Orthia,494,wagon,wagon,wagon:5,100.0,1.0,False,False
+Honda/PCX Series,495,motorcycle,motorcycle,motorcycle:4|sedan:1,80.0,0.9999,False,False
+Honda/PS Series,496,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Pacific Coast,497,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Pantheon,498,motorcycle,motorcycle,motorcycle:4|van:1,80.0,0.9972,False,False
+Honda/Passport,499,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Pilot,500,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Prelude,501,coupe,coupe,coupe:5,100.0,0.9243,False,False
+Honda/Prologue,502,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Rafaga,503,sedan,sedan,sedan:5,100.0,1.0,False,False
+Honda/Ridgeline,504,pickup,pickup,pickup:4|suv:1,80.0,1.0,False,False
+Honda/S-MX,505,van,van,van:5,100.0,0.9983,False,False
+Honda/S2000,506,convertible,convertible,convertible:4|coupe:1,80.0,0.9809,False,False
+Honda/S660,507,convertible,convertible,convertible:4|coupe:1,80.0,0.9995,False,False
+Honda/S800,508,coupe,coupe,coupe:3|convertible:2,60.0,1.0,False,False
+Honda/SH Series,509,motorcycle,motorcycle,motorcycle:5,100.0,0.9996,False,False
+Honda/SJ Series,510,motorcycle,motorcycle,motorcycle:3|van:1|hatchback:1,60.0,0.9718,False,False
+Honda/ST Series,511,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Saber,512,sedan,sedan,sedan:3|coupe:2,60.0,0.9548,False,False
+Honda/Scoopy,513,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Silver Wing,515,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Spacy,516,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Steed,517,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,0.9998,False,False
+Honda/Stepwgn,518,van,van,van:5,100.0,1.0,False,False
+Honda/Street,520,van,van,van:5,100.0,0.9994,False,False
+Honda/Supra,521,motorcycle,motorcycle,motorcycle:4|van:1,80.0,1.0,False,False
+Honda/Tact,522,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/That's,523,van,van,van:5,100.0,0.9986,False,False
+Honda/Today,524,hatchback,hatchback,hatchback:4|sedan:1,80.0,0.9124,False,False
+Honda/Today (AF Series),525,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Torneo,526,sedan,sedan,sedan:4|pickup:1,80.0,1.0,False,False
+Honda/UR-V,527,suv,suv,suv:5,100.0,1.0,False,False
+Honda/VF Series,528,motorcycle,motorcycle,motorcycle:5,100.0,0.9461,False,False
+Honda/VFR Series,529,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/VRX400 Roadster,530,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/VT Series,531,motorcycle,motorcycle,motorcycle:4|suv:1,80.0,0.9576,False,False
+Honda/VTR Series,532,motorcycle,motorcycle,motorcycle:3|suv:2,60.0,0.946,False,False
+Honda/VTX Series,533,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Valkyrie,534,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Vamos,535,van,van,van:5,100.0,1.0,False,False
+Honda/Vario,536,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Vezel,537,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Vigor,538,sedan,sedan,sedan:3|coupe:2,60.0,0.9982,False,False
+Honda/Vision,539,motorcycle,motorcycle,motorcycle:3|sedan:2,60.0,0.9904,False,False
+Honda/WR-V,540,suv,suv,suv:5,100.0,1.0,False,False
+Honda/Wave,541,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Win,542,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/Winner,543,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/X-ADV,544,motorcycle,motorcycle,motorcycle:4|sedan:1,80.0,0.8744,False,False
+Honda/XR-V,545,suv,suv,suv:5,100.0,1.0,False,False
+Honda/XR_XL Series,546,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/ZR-V,548,suv,suv,suv:4|hatchback:1,80.0,0.9244,False,False
+Honda/Zoomer,550,motorcycle,motorcycle,motorcycle:5,100.0,1.0,False,False
+Honda/e,551,hatchback,hatchback,hatchback:5,100.0,0.9991,False,False
+Honda/e_NP1,552,suv,suv,suv:5,100.0,1.0,False,False
+Honda/e_NS1,554,suv,suv,suv:5,100.0,1.0,False,False
+Honda/e_Ny1,555,suv,suv,suv:5,100.0,1.0,False,False
+Hyundai/Accent,556,sedan,sedan,sedan:4|hatchback:1,80.0,1.0,False,False
+Hyundai/Aero City,557,van,van,van:5,100.0,1.0,False,False
+Hyundai/Aero Space,558,van,van,van:5,100.0,1.0,False,False
+Hyundai/Aero Town,559,van,van,van:5,100.0,1.0,False,False
+Hyundai/Atos,560,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Hyundai/Atoz,561,hatchback,hatchback,hatchback:4|van:1,80.0,0.9935,False,False
+Hyundai/Avante,562,sedan,sedan,sedan:5,100.0,0.9936,False,False
+Hyundai/Azera,563,sedan,sedan,sedan:5,100.0,1.0,False,False
+Hyundai/Bayon,564,suv,suv,suv:3|hatchback:2,60.0,0.9998,False,False
+Hyundai/County,565,van,van,van:5,100.0,1.0,False,False
+Hyundai/Coupé,566,coupe,coupe,coupe:5,100.0,1.0,False,False
+Hyundai/Creta,567,suv,suv,suv:5,100.0,1.0,False,False
+Hyundai/Elantra,568,sedan,sedan,sedan:5,100.0,1.0,False,False
+Hyundai/Entourage,569,van,van,van:3|suv:2,60.0,0.9977,False,False
+Hyundai/Equus,570,sedan,sedan,sedan:5,100.0,1.0,False,False
+Hyundai/Galloper,572,suv,suv,suv:5,100.0,1.0,False,False
+Hyundai/Genesis,573,sedan,sedan,sedan:4|coupe:1,80.0,0.9925,False,False
+Hyundai/Genesis Coupe,574,coupe,coupe,coupe:5,100.0,1.0,False,False
+Hyundai/Getz,575,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Hyundai/Grace,576,van,van,van:5,100.0,1.0,False,False
+Hyundai/Grand Starex,577,van,van,van:5,100.0,1.0,False,False
+Hyundai/Grandeur,578,sedan,sedan,sedan:5,100.0,0.8999,False,False
+Hyundai/H-1,579,van,van,van:4|suv:1,80.0,0.9941,False,False
+Hyundai/Santa Fe,580,suv,suv,suv:5,100.0,1.0,False,False
+Hyundai/Tucson,582,suv,suv,suv:5,100.0,1.0,False,False
+Infiniti/I-Series,583,sedan,sedan,sedan:5,100.0,1.0,False,False
+Infiniti/J30,584,sedan,sedan,sedan:3|coupe:2,60.0,0.9987,False,False
+Infiniti/Q40_Q50_Q60_G-Series,586,sedan,sedan,sedan:3|convertible:1|coupe:1,60.0,1.0,False,False
+Infiniti/Q45,587,sedan,sedan,sedan:5,100.0,1.0,False,False
+Infiniti/Q70_M-Series,588,sedan,sedan,sedan:5,100.0,1.0,False,False
+Infiniti/QX30,589,suv,suv,suv:3|sedan:2,60.0,0.9848,False,False
+Infiniti/QX4,590,suv,suv,suv:5,100.0,1.0,False,False
+Infiniti/QX50_EX-Series,591,suv,suv,suv:5,100.0,1.0,False,False
+Infiniti/QX55,592,suv,suv,suv:5,100.0,0.9999,False,False
+Infiniti/QX60_JX-Series,593,suv,suv,suv:5,100.0,0.9995,False,False
+Infiniti/QX70_FX-Series,594,suv,suv,suv:5,100.0,0.9978,False,False
+Infiniti/QX80_QX56,595,suv,suv,suv:5,100.0,1.0,False,False
+Isuzu/810,596,pickup,pickup,pickup:5,100.0,0.9808,False,False
+Isuzu/Amigo,597,suv,suv,suv:3|pickup:2,60.0,0.9999,False,False
+Isuzu/Ascender,598,suv,suv,suv:5,100.0,1.0,False,False
+Isuzu/Axiom,599,suv,suv,suv:4|van:1,80.0,0.9925,False,False
+Isuzu/Bighorn,600,suv,suv,suv:5,100.0,1.0,False,False
+Isuzu/C_E-Series,601,pickup,pickup,pickup:5,100.0,0.9445,False,False
+Isuzu/Citibus,602,van,van,van:5,100.0,1.0,False,False
+Isuzu/Citiport,603,van,van,van:5,100.0,1.0,False,False
+Isuzu/D-Max,604,pickup,pickup,pickup:5,100.0,0.9635,False,False
+Isuzu/Elf,605,pickup,pickup,pickup:4|van:1,80.0,0.9658,False,False
+Isuzu/F-Series,606,pickup,pickup,pickup:3|coupe:1|van:1,60.0,0.9613,False,False
+Isuzu/Forward,607,pickup,pickup,pickup:4|suv:1,80.0,0.995,False,False
+Isuzu/Gemini,608,sedan,sedan,sedan:5,100.0,1.0,False,False
+Isuzu/Giga,609,pickup,pickup,pickup:5,100.0,1.0,False,False
+Isuzu/KB,610,pickup,pickup,pickup:5,100.0,0.9997,False,False
+Isuzu/MU-X,611,suv,suv,suv:4|pickup:1,80.0,1.0,False,False
+Isuzu/Midi,612,van,van,van:5,100.0,1.0,False,False
+Isuzu/N-Series,613,pickup,pickup,pickup:5,100.0,0.9933,False,False
+Jeep/Avenger,614,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/CJ-Series,615,suv,suv,suv:4|pickup:1,80.0,0.9997,False,False
+Jeep/Cherokee,616,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/Comanche,617,pickup,pickup,pickup:5,100.0,0.9992,False,False
+Jeep/Commander,618,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/Compass,619,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/Gladiator,620,pickup,pickup,pickup:5,100.0,1.0,False,False
+Jeep/Grand Cherokee,621,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/Grand Wagoneer,622,suv,suv,suv:4|wagon:1,80.0,0.9905,False,False
+Jeep/J-Series,623,pickup,pickup,pickup:3|wagon:1|suv:1,60.0,0.9971,False,False
+Jeep/Liberty,624,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/Patriot,625,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/Renegade,626,suv,suv,suv:5,100.0,1.0,False,False
+Jeep/Wagoneer,627,suv,suv,suv:4|wagon:1,80.0,0.9978,False,False
+Jeep/Wrangler,628,suv,suv,suv:5,100.0,1.0,False,False
+Kia/AM818 Cosmos,629,van,van,van:5,100.0,1.0,False,False
+Kia/Amanti,630,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Avella,631,sedan,sedan,sedan:3|hatchback:2,60.0,0.946,False,False
+Kia/Besta,632,van,van,van:5,100.0,1.0,False,False
+Kia/Bongo,633,pickup,pickup,pickup:4|van:1,80.0,0.8978,False,False
+Kia/Borrego,634,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Cadenza,635,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Capital,636,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Carnival,638,van,van,van:3|suv:2,60.0,0.9124,False,False
+Kia/Ceed,639,hatchback,hatchback,hatchback:3|suv:1|wagon:1,60.0,0.9877,False,False
+Kia/Cerato,640,sedan,sedan,sedan:5,100.0,0.9998,False,False
+Kia/Ceres,642,pickup,pickup,pickup:4|van:1,80.0,0.9991,False,False
+Kia/Clarus,643,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Combi,644,van,van,van:5,100.0,1.0,False,False
+Kia/Credos,645,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/EV3,646,suv,suv,suv:5,100.0,1.0,False,False
+Kia/EV5,648,suv,suv,suv:5,100.0,1.0,False,False
+Kia/EV6,649,suv,suv,suv:4|coupe:1,80.0,0.9181,False,False
+Kia/EV9,650,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Forte,651,sedan,sedan,sedan:3|coupe:1|hatchback:1,60.0,1.0,False,False
+Kia/Granbird,652,van,van,van:5,100.0,1.0,False,False
+Kia/Granto,653,pickup,pickup,pickup:5,100.0,0.9995,False,False
+Kia/K2,656,sedan,sedan,sedan:4|hatchback:1,80.0,1.0,False,False
+Kia/K3,657,sedan,sedan,sedan:4|hatchback:1,80.0,0.984,False,False
+Kia/K4,658,sedan,sedan,sedan:3|suv:2,60.0,0.9981,False,False
+Kia/K5,659,sedan,sedan,sedan:5,100.0,0.9961,False,False
+Kia/K7,660,sedan,sedan,sedan:5,100.0,0.9358,False,False
+Kia/K8,661,sedan,sedan,sedan:4|suv:1,80.0,0.8994,False,False
+Kia/K9,662,sedan,sedan,sedan:4|coupe:1,80.0,0.9356,False,False
+Kia/K900,663,sedan,sedan,sedan:4|wagon:1,80.0,0.9998,False,False
+Kia/KX1,664,suv,suv,suv:5,100.0,1.0,False,False
+Kia/KX3,665,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Magentis,666,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Mohave,667,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Morning,668,hatchback,hatchback,hatchback:3|sedan:2,60.0,1.0,False,False
+Kia/New Cosmos,669,van,van,van:5,100.0,1.0,False,False
+Kia/Niro,670,suv,suv,suv:4|hatchback:1,80.0,0.9959,False,False
+Kia/Opirus,671,sedan,sedan,sedan:4|wagon:1,80.0,0.9983,False,False
+Kia/Optima,672,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/PV5,673,van,van,van:5,100.0,1.0,False,False
+Kia/Pegas,674,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Picanto,675,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Kia/Pregio,676,van,van,van:5,100.0,1.0,False,False
+Kia/Qianlima,678,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Quoris,679,sedan,sedan,sedan:3|suv:1|wagon:1,60.0,0.9998,False,False
+Kia/Ray,680,hatchback,hatchback,hatchback:5,100.0,0.9991,False,False
+Kia/Retona,681,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Rhino,682,pickup,pickup,pickup:4|van:1,80.0,0.9456,False,False
+Kia/Rio,683,hatchback,hatchback,hatchback:3|sedan:2,60.0,0.988,False,False
+Kia/Sedona,685,van,van,van:5,100.0,0.9995,False,False
+Kia/Seltos,686,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Sephia,687,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Shuma,688,sedan,sedan,sedan:3|coupe:1|convertible:1,60.0,0.9941,False,False
+Kia/Soluto,689,sedan,sedan,sedan:5,100.0,1.0,False,False
+Kia/Sonet,690,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Sorento,691,suv,suv,suv:5,100.0,0.9987,False,False
+Kia/Soul,692,suv,suv,suv:4|hatchback:1,80.0,1.0,False,False
+Kia/Spectra,693,sedan,sedan,sedan:5,100.0,0.9982,False,False
+Kia/Sportage,694,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Stonic,696,suv,suv,suv:4|hatchback:1,80.0,1.0,False,False
+Kia/Telluride,697,suv,suv,suv:5,100.0,1.0,False,False
+Kia/Venga,698,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Kia/Visto,699,hatchback,hatchback,hatchback:5,100.0,0.9998,False,False
+Land Rover/Range Rover,700,suv,suv,suv:5,100.0,1.0,False,False
+Land Rover/Range Rover Sport,701,suv,suv,suv:4|coupe:1,80.0,0.9998,False,False
+Lexus/ES,703,sedan,sedan,sedan:5,100.0,1.0,False,False
+Lexus/GS,704,sedan,sedan,sedan:5,100.0,1.0,False,False
+Lexus/GX,705,suv,suv,suv:5,100.0,1.0,False,False
+Lexus/HS,706,sedan,sedan,sedan:5,100.0,1.0,False,False
+Lexus/IS,707,sedan,sedan,sedan:4|coupe:1,80.0,0.9462,False,False
+Lexus/LBX,708,suv,suv,suv:5,100.0,1.0,False,False
+Lexus/LC,709,coupe,coupe,coupe:5,100.0,1.0,False,False
+Lexus/LFA,710,coupe,coupe,coupe:5,100.0,1.0,False,False
+Lexus/LM,711,van,van,van:5,100.0,0.9978,False,False
+Lexus/LS,712,sedan,sedan,sedan:3|van:2,60.0,0.9999,False,False
+Lexus/LX,713,suv,suv,suv:5,100.0,0.9992,False,False
+Lexus/NX,714,suv,suv,suv:5,100.0,1.0,False,False
+Lexus/RC,715,coupe,coupe,coupe:5,100.0,1.0,False,False
+Lexus/RX,716,suv,suv,suv:4|van:1,80.0,1.0,False,False
+Lexus/RZ,717,suv,suv,suv:4|wagon:1,80.0,0.8465,False,False
+Lexus/SC,718,coupe,coupe,coupe:4|convertible:1,80.0,0.9523,False,False
+Lexus/TX,719,suv,suv,suv:5,100.0,1.0,False,False
+Lexus/UX,720,suv,suv,suv:5,100.0,1.0,False,False
+Lincoln/Aviator,721,suv,suv,suv:5,100.0,1.0,False,False
+Lincoln/MKX,722,suv,suv,suv:5,100.0,1.0,False,False
+Lincoln/Town Car,723,sedan,sedan,sedan:4|wagon:1,80.0,0.9058,False,False
+MINI/Countryman,724,suv,suv,suv:4|hatchback:1,80.0,0.9357,False,False
+MINI/Hatch,725,hatchback,hatchback,hatchback:5,100.0,0.9228,False,False
+Mazda/121,727,sedan,sedan,sedan:3|hatchback:2,60.0,0.9992,False,False
+Mazda/2,728,hatchback,hatchback,hatchback:5,100.0,0.9996,False,False
+Mazda/323,730,sedan,sedan,sedan:4|hatchback:1,80.0,1.0,False,False
+Mazda/5,731,van,van,van:4|hatchback:1,80.0,0.9548,False,False
+Mazda/6,732,sedan,sedan,sedan:5,100.0,0.8996,False,False
+Mazda/626,733,sedan,sedan,sedan:4|wagon:1,80.0,1.0,False,False
+Mazda/8,734,van,van,van:4|sedan:1,80.0,0.976,False,False
+Mazda/818,735,sedan,sedan,sedan:3|coupe:2,60.0,0.9999,False,False
+Mazda/929,736,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mazda/Atenza,738,sedan,sedan,sedan:4|wagon:1,80.0,0.9998,False,False
+Mazda/Axela,739,hatchback,hatchback,hatchback:4|sedan:1,80.0,0.9994,False,False
+Mazda/B-Series,740,pickup,pickup,pickup:5,100.0,0.9932,False,False
+Mazda/Biante,742,van,van,van:5,100.0,1.0,False,False
+Mazda/Bongo,743,van,van,van:4|pickup:1,80.0,0.9809,False,False
+Mazda/Bongo Friendee,744,van,van,van:5,100.0,1.0,False,False
+Mazda/CX-3,745,suv,suv,suv:3|coupe:1|sedan:1,60.0,0.9467,False,False
+Mazda/CX-30,746,suv,suv,suv:5,100.0,0.942,False,False
+Mazda/CX-4,747,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/CX-5,748,suv,suv,suv:4|hatchback:1,80.0,0.9834,False,False
+Mazda/CX-50,749,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/CX-60,750,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/CX-7,751,suv,suv,suv:4|wagon:1,80.0,0.9964,False,False
+Mazda/CX-8,752,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/CX-80,753,suv,suv,suv:4|wagon:1,80.0,0.9995,False,False
+Mazda/CX-9,754,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/CX-90,755,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/Carol,757,hatchback,hatchback,hatchback:5,100.0,0.9996,False,False
+Mazda/Cosmo,758,sedan,sedan,sedan:4|coupe:1,80.0,0.8996,False,False
+Mazda/Cronos,759,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mazda/Demio,760,hatchback,hatchback,hatchback:4|wagon:1,80.0,0.9553,False,False
+Mazda/E-Series,761,van,van,van:5,100.0,1.0,False,False
+Mazda/EZ-6,762,sedan,sedan,sedan:3|coupe:1|suv:1,60.0,0.9807,False,False
+Mazda/EZ-60,763,suv,suv,suv:5,100.0,0.9995,False,False
+Mazda/Familia,764,sedan,sedan,sedan:4|pickup:1,80.0,1.0,False,False
+Mazda/Flair Crossover,767,suv,suv,suv:5,100.0,0.9998,False,False
+Mazda/Lantis,768,sedan,sedan,sedan:5,100.0,0.9807,False,False
+Mazda/Luce,769,sedan,sedan,sedan:5,100.0,0.9986,False,False
+Mazda/MPV,770,van,van,van:5,100.0,1.0,False,False
+Mazda/MX-3,771,coupe,coupe,coupe:5,100.0,1.0,False,False
+Mazda/MX-30,772,suv,suv,suv:5,100.0,0.9999,False,False
+Mazda/MX-5_Miata,773,convertible,convertible,convertible:3|coupe:2,60.0,0.9995,False,False
+Mazda/MX-6,774,coupe,coupe,coupe:5,100.0,1.0,False,False
+Mazda/Millenia,775,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mazda/Persona,776,sedan,sedan,sedan:4|coupe:1,80.0,0.9999,False,False
+Mazda/Premacy,777,van,van,van:4|sedan:1,80.0,0.8149,False,False
+Mazda/Proceed,778,pickup,pickup,pickup:4|sedan:1,80.0,0.9023,False,False
+Mazda/Proceed Levante,779,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/Proceed Marvie,780,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/Protegé,781,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mazda/RX-7,782,coupe,coupe,coupe:4|convertible:1,80.0,0.9665,False,False
+Mazda/RX-8,783,coupe,coupe,coupe:5,100.0,1.0,False,False
+Mazda/Revue,784,sedan,sedan,sedan:5,100.0,0.9244,False,False
+Mazda/Roadster,785,convertible,convertible,convertible:4|coupe:1,80.0,0.9998,False,False
+Mazda/Scrum,786,van,van,van:5,100.0,1.0,False,False
+Mazda/Sentia,787,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mazda/Titan,788,pickup,pickup,pickup:3|van:2,60.0,0.8888,False,False
+Mazda/Tribute,789,suv,suv,suv:5,100.0,1.0,False,False
+Mazda/Verisa,790,hatchback,hatchback,hatchback:4|suv:1,80.0,0.9166,False,False
+Mazda/Xedos 6,791,sedan,sedan,sedan:5,100.0,0.9998,False,False
+Mazda/Xedos 9,792,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mitsubishi/ASX,793,suv,suv,suv:5,100.0,1.0,False,False
+Mitsubishi/Canter,794,pickup,pickup,pickup:3|van:2,60.0,0.9942,False,False
+Mitsubishi/Carisma,795,sedan,sedan,sedan:4|coupe:1,80.0,0.9048,False,False
+Mitsubishi/Colt,796,hatchback,hatchback,hatchback:5,100.0,0.9859,False,False
+Mitsubishi/Delica,797,van,van,van:4|pickup:1,80.0,1.0,False,False
+Mitsubishi/Galant,798,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mitsubishi/L200,799,pickup,pickup,pickup:3|suv:2,60.0,1.0,False,False
+Mitsubishi/Lancer,800,sedan,sedan,sedan:5,100.0,1.0,False,False
+Mitsubishi/Lancer Evolution,801,sedan,sedan,sedan:4|coupe:1,80.0,0.9992,False,False
+Mitsubishi/Legnum,802,wagon,wagon,wagon:5,100.0,1.0,False,False
+Mitsubishi/Outlander,804,suv,suv,suv:5,100.0,1.0,False,False
+Mitsubishi/Pajero,805,suv,suv,suv:5,100.0,1.0,False,False
+Mitsubishi/Pajero Sport,806,suv,suv,suv:5,100.0,1.0,False,False
+Mitsubishi/Triton,809,pickup,pickup,pickup:4|suv:1,80.0,1.0,False,False
+Nissan/100NX,810,coupe,coupe,coupe:3|hatchback:2,60.0,0.9316,False,False
+Nissan/180SX,811,coupe,coupe,coupe:5,100.0,0.9635,False,False
+Nissan/200SX,812,coupe,coupe,coupe:4|sedan:1,80.0,0.9998,False,False
+Nissan/240SX,813,coupe,coupe,coupe:5,100.0,1.0,False,False
+Nissan/300ZX,814,coupe,coupe,coupe:5,100.0,1.0,False,False
+Nissan/370Z,816,coupe,coupe,coupe:5,100.0,1.0,False,False
+Nissan/Almera,818,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Altima,820,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Ariya,821,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Armada,822,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Atlas,823,pickup,pickup,pickup:4|van:1,80.0,0.9807,False,False
+Nissan/Atleon,824,pickup,pickup,pickup:3|van:2,60.0,0.9997,False,False
+Nissan/Auster,825,sedan,sedan,sedan:4|suv:1,80.0,0.9916,False,False
+Nissan/Avenir,826,wagon,wagon,wagon:5,100.0,1.0,False,False
+Nissan/Bassara,827,van,van,van:4|wagon:1,80.0,0.9088,False,False
+Nissan/Bluebird Sylphy,829,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Cabstar,830,pickup,pickup,pickup:4|van:1,80.0,0.9999,False,False
+Nissan/Caravan,831,van,van,van:5,100.0,1.0,False,False
+Nissan/Cedric,832,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Cefiro,833,sedan,sedan,sedan:4|wagon:1,80.0,1.0,False,False
+Nissan/Cherry Vanette,835,van,van,van:5,100.0,1.0,False,False
+Nissan/Cima,836,sedan,sedan,sedan:4|wagon:1,80.0,0.9848,False,False
+Nissan/Civilian,837,van,van,van:5,100.0,1.0,False,False
+Nissan/Clipper,838,van,van,van:3|pickup:2,60.0,1.0,False,False
+Nissan/DAYZ,840,hatchback,hatchback,hatchback:4|van:1,80.0,0.9997,False,False
+Nissan/Datsun,842,pickup,pickup,pickup:4|suv:1,80.0,1.0,False,False
+Nissan/Datsun Vanette,843,van,van,van:5,100.0,1.0,False,False
+Nissan/Diesel Big Thumb,844,pickup,pickup,pickup:5,100.0,1.0,False,False
+Nissan/Diesel C-Series,845,pickup,pickup,pickup:4|van:1,80.0,0.9999,False,False
+Nissan/Diesel Condor,846,pickup,pickup,pickup:5,100.0,0.9124,False,False
+Nissan/Dualis,847,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Eco,848,pickup,pickup,pickup:3|van:2,60.0,0.9335,False,False
+Nissan/Elgrand,849,van,van,van:5,100.0,1.0,False,False
+Nissan/Evalia,850,van,van,van:5,100.0,1.0,False,False
+Nissan/Fairlady Z,852,coupe,coupe,coupe:5,100.0,1.0,False,False
+Nissan/Figaro,853,convertible,convertible,convertible:3|coupe:2,60.0,0.984,False,False
+Nissan/Frontier,854,pickup,pickup,pickup:5,100.0,1.0,False,False
+Nissan/Fuga,855,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/GT-R,856,coupe,coupe,coupe:5,100.0,1.0,False,False
+Nissan/Gloria,857,sedan,sedan,sedan:4|wagon:1,80.0,1.0,False,False
+Nissan/Homy,858,van,van,van:5,100.0,1.0,False,False
+Nissan/Interstar,859,van,van,van:5,100.0,1.0,False,False
+Nissan/Juke,860,suv,suv,suv:4|coupe:1,80.0,0.9934,False,False
+Nissan/Kicks,861,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Kix,862,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Kubistar,863,van,van,van:5,100.0,1.0,False,False
+Nissan/Lafesta,864,van,van,van:5,100.0,1.0,False,False
+Nissan/Langley,865,sedan,sedan,sedan:5,100.0,0.9999,False,False
+Nissan/Lannia,866,sedan,sedan,sedan:4|coupe:1,80.0,0.9982,False,False
+Nissan/Largo,867,van,van,van:5,100.0,0.9998,False,False
+Nissan/Latio,868,sedan,sedan,sedan:5,100.0,0.9972,False,False
+Nissan/Laurel,869,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Laurel Altima,870,sedan,sedan,sedan:5,100.0,0.9995,False,False
+Nissan/Laurel Spirit,871,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Leaf,872,hatchback,hatchback,hatchback:5,100.0,0.9996,False,False
+Nissan/Leopard,873,sedan,sedan,sedan:4|coupe:1,80.0,0.9996,False,False
+Nissan/Liberta Villa,874,sedan,sedan,sedan:4|hatchback:1,80.0,0.9357,False,False
+Nissan/Liberty,875,van,van,van:4|hatchback:1,80.0,0.9988,False,False
+Nissan/Livina,876,van,van,van:3|suv:1|wagon:1,60.0,0.924,False,False
+Nissan/Magnite,878,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/March,879,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Nissan/Maxima,880,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Micra,881,hatchback,hatchback,hatchback:5,100.0,0.9999,False,False
+Nissan/Mistral,882,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Moco,883,hatchback,hatchback,hatchback:4|van:1,80.0,0.9631,False,False
+Nissan/Murano,884,suv,suv,suv:5,100.0,0.9,False,False
+Nissan/NP300,885,pickup,pickup,pickup:5,100.0,0.9925,False,False
+Nissan/NT300_400,886,pickup,pickup,pickup:3|van:2,60.0,0.872,False,False
+Nissan/NV Cargo,888,van,van,van:5,100.0,0.9972,False,False
+Nissan/NV Passenger,889,van,van,van:5,100.0,1.0,False,False
+Nissan/NV100 Clipper,890,van,van,van:5,100.0,1.0,False,False
+Nissan/NV200,891,van,van,van:5,100.0,1.0,False,False
+Nissan/NV250,892,van,van,van:5,100.0,0.9995,False,False
+Nissan/NV300,893,van,van,van:5,100.0,1.0,False,False
+Nissan/NV400,894,van,van,van:5,100.0,1.0,False,False
+Nissan/NX Coupé,895,coupe,coupe,coupe:5,100.0,1.0,False,False
+Nissan/Navara,896,pickup,pickup,pickup:3|suv:2,60.0,1.0,False,False
+Nissan/Note,897,hatchback,hatchback,hatchback:3|van:2,60.0,0.9118,False,False
+Nissan/Otti,898,van,van,van:4|suv:1,80.0,0.9836,False,False
+Nissan/Pathfinder,900,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Patrol,901,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Pickup,902,pickup,pickup,pickup:4|suv:1,80.0,1.0,False,False
+Nissan/Pixo,904,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Nissan/Platina,905,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Prairie,906,van,van,van:5,100.0,0.9666,False,False
+Nissan/Presage,907,van,van,van:5,100.0,1.0,False,False
+Nissan/Presea,908,sedan,sedan,sedan:4|coupe:1,80.0,1.0,False,False
+Nissan/President,909,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Primastar,910,van,van,van:5,100.0,1.0,False,False
+Nissan/Primera,911,sedan,sedan,sedan:4|wagon:1,80.0,0.9914,False,False
+Nissan/Pulsar,913,hatchback,hatchback,hatchback:4|coupe:1,80.0,0.9116,False,False
+Nissan/Qashqai,914,suv,suv,suv:5,100.0,0.9871,False,False
+Nissan/Quest,915,van,van,van:4|suv:1,80.0,0.9978,False,False
+Nissan/Rasheen,917,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Rogue,918,suv,suv,suv:4|hatchback:1,80.0,0.9925,False,False
+Nissan/Rogue Sport,919,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/S-Cargo,921,van,van,van:4|hatchback:1,80.0,0.9694,False,False
+Nissan/Safari,922,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Sentra,923,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Serena,924,van,van,van:5,100.0,1.0,False,False
+Nissan/Silvia,925,coupe,coupe,coupe:5,100.0,1.0,False,False
+Nissan/Skystar,927,pickup,pickup,pickup:4|suv:1,80.0,1.0,False,False
+Nissan/Stagea,928,wagon,wagon,wagon:5,100.0,1.0,False,False
+Nissan/Stanza,929,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Sunny,930,sedan,sedan,sedan:4|hatchback:1,80.0,1.0,False,False
+Nissan/Sunny California,931,wagon,wagon,wagon:5,100.0,0.9999,False,False
+Nissan/Sunny Truck,932,pickup,pickup,pickup:5,100.0,1.0,False,False
+Nissan/Sunny Van,933,van,van,van:5,100.0,0.9846,False,False
+Nissan/Sunny Vanette,934,van,van,van:4|pickup:1,80.0,1.0,False,False
+Nissan/Sylphy,935,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Teana,936,sedan,sedan,sedan:4|hatchback:1,80.0,0.9996,False,False
+Nissan/Terra,937,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Terrano,938,suv,suv,suv:5,100.0,0.9999,False,False
+Nissan/Terrano II,939,suv,suv,suv:5,100.0,0.9634,False,False
+Nissan/Tiida,940,hatchback,hatchback,hatchback:3|sedan:2,60.0,0.9165,False,False
+Nissan/Titan,942,pickup,pickup,pickup:5,100.0,1.0,False,False
+Nissan/Townstar,943,van,van,van:5,100.0,0.9978,False,False
+Nissan/Trade,944,pickup,pickup,pickup:4|van:1,80.0,0.9756,False,False
+Nissan/Tsuru,945,sedan,sedan,sedan:5,100.0,1.0,False,False
+Nissan/Urvan,946,van,van,van:5,100.0,1.0,False,False
+Nissan/Vanette,947,van,van,van:5,100.0,1.0,False,False
+Nissan/Vanette Largo,948,van,van,van:5,100.0,1.0,False,False
+Nissan/Vanette Serena,949,van,van,van:5,100.0,1.0,False,False
+Nissan/Versa,950,sedan,sedan,sedan:3|hatchback:2,60.0,1.0,False,False
+Nissan/Wingroad,951,wagon,wagon,wagon:4|suv:1,80.0,0.9941,False,False
+Nissan/X-Trail,952,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Xterra,953,suv,suv,suv:5,100.0,1.0,False,False
+Nissan/Z,954,coupe,coupe,coupe:5,100.0,1.0,False,False
+Peugeot/308,956,hatchback,hatchback,hatchback:3|sedan:1|wagon:1,60.0,0.9941,False,False
+Porsche/911,957,coupe,coupe,coupe:5,100.0,1.0,False,False
+Porsche/Cayenne,958,suv,suv,suv:5,100.0,0.9999,False,False
+Renault/Clio,959,hatchback,hatchback,hatchback:5,100.0,0.9775,False,False
+Renault/Duster,960,suv,suv,suv:5,100.0,0.9983,False,False
+Renault/Logan,961,sedan,sedan,sedan:4|suv:1,80.0,0.9986,False,False
+Renault/Mégane,962,hatchback,hatchback,hatchback:3|wagon:2,60.0,0.9966,False,False
+Skoda/Octavia,963,sedan,sedan,sedan:4|wagon:1,80.0,0.9994,False,False
+Subaru/Alcyone,964,coupe,coupe,coupe:5,100.0,0.9962,False,False
+Subaru/Ascent,965,suv,suv,suv:5,100.0,1.0,False,False
+Subaru/BRAT _ 284 _ Brumby,966,pickup,pickup,pickup:5,100.0,1.0,False,False
+Subaru/BRZ,967,coupe,coupe,coupe:5,100.0,0.9999,False,False
+Subaru/Baja,968,pickup,pickup,pickup:4|suv:1,80.0,0.9889,False,False
+Subaru/Crosstrek,969,suv,suv,suv:5,100.0,1.0,False,False
+Subaru/Domingo,970,van,van,van:5,100.0,1.0,False,False
+Subaru/E10_E12,971,van,van,van:5,100.0,1.0,False,False
+Subaru/Exiga,972,wagon,wagon,wagon:5,100.0,0.9985,False,False
+Subaru/Forester,973,suv,suv,suv:5,100.0,1.0,False,False
+Subaru/Impreza Outback,975,wagon,wagon,wagon:4|coupe:1,80.0,0.9632,False,False
+Subaru/Impreza XV,976,suv,suv,suv:5,100.0,0.9664,False,False
+Subaru/Justy,977,hatchback,hatchback,hatchback:5,100.0,0.9998,False,False
+Subaru/Legacy,978,sedan,sedan,sedan:4|wagon:1,80.0,0.9999,False,False
+Subaru/Leone,979,sedan,sedan,sedan:3|wagon:2,60.0,0.9358,False,False
+Subaru/Levorg,980,wagon,wagon,wagon:3|sedan:1|suv:1,60.0,1.0,False,False
+Subaru/Libero,981,van,van,van:5,100.0,1.0,False,False
+Subaru/R1,984,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Subaru/R2,985,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Subaru/Rex,986,hatchback,hatchback,hatchback:5,100.0,0.9732,False,False
+Subaru/SVX,987,coupe,coupe,coupe:5,100.0,0.9988,False,False
+Subaru/Solterra,989,suv,suv,suv:5,100.0,0.976,False,False
+Subaru/Stella,990,van,van,van:4|hatchback:1,80.0,0.7765,False,False
+Subaru/Traviq,991,van,van,van:5,100.0,0.9812,False,False
+Subaru/Trezia,992,hatchback,hatchback,hatchback:5,100.0,0.9756,False,False
+Subaru/Tribeca,993,suv,suv,suv:5,100.0,1.0,False,False
+Subaru/Vivio,994,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Subaru/XT,996,coupe,coupe,coupe:4|sedan:1,80.0,0.9954,False,False
+Subaru/XV,997,suv,suv,suv:5,100.0,0.9118,False,False
+Suzuki/Celerio,998,hatchback,hatchback,hatchback:5,100.0,0.9877,False,False
+Suzuki/Ertiga,999,van,van,van:5,100.0,0.9954,False,False
+Suzuki/Every,1000,van,van,van:5,100.0,0.9999,False,False
+Suzuki/Grand Vitara,1001,suv,suv,suv:5,100.0,1.0,False,False
+Suzuki/Jimny,1003,suv,suv,suv:5,100.0,1.0,False,False
+Suzuki/Jimny Sierra,1004,suv,suv,suv:5,100.0,1.0,False,False
+Suzuki/Kizashi,1005,sedan,sedan,sedan:5,100.0,0.9995,False,False
+Suzuki/SV Series,1006,motorcycle,motorcycle,motorcycle:4|sedan:1,80.0,0.9999,False,False
+Suzuki/SX4_S-Cross,1007,suv,suv,suv:3|sedan:2,60.0,0.9809,False,False
+Suzuki/Swace,1008,wagon,wagon,wagon:4|hatchback:1,80.0,0.9999,False,False
+Suzuki/Swift,1009,hatchback,hatchback,hatchback:5,100.0,0.9938,False,False
+Suzuki/Vitara,1010,suv,suv,suv:5,100.0,1.0,False,False
+Suzuki/XL7,1011,suv,suv,suv:4|van:1,80.0,0.9992,False,False
+Toyota/4Runner,1012,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/86,1013,coupe,coupe,coupe:5,100.0,0.9999,False,False
+Toyota/Allex,1014,hatchback,hatchback,hatchback:3|sedan:1|wagon:1,60.0,0.9703,False,False
+Toyota/Allion,1015,sedan,sedan,sedan:4|van:1,80.0,1.0,False,False
+Toyota/Alphard,1016,van,van,van:5,100.0,1.0,False,False
+Toyota/Altezza,1017,sedan,sedan,sedan:4|wagon:1,80.0,0.9997,False,False
+Toyota/Aqua,1018,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Toyota/Aristo,1019,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Auris,1020,hatchback,hatchback,hatchback:4|sedan:1,80.0,0.9875,False,False
+Toyota/Avalon,1021,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Avanza,1022,van,van,van:5,100.0,0.9555,False,False
+Toyota/Avensis Verso,1024,van,van,van:4|wagon:1,80.0,0.9993,False,False
+Toyota/Aygo,1025,hatchback,hatchback,hatchback:5,100.0,0.9054,False,False
+Toyota/Belta,1026,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/C-HR,1027,suv,suv,suv:3|hatchback:1|coupe:1,60.0,0.8784,False,False
+Toyota/Caldina,1028,wagon,wagon,wagon:5,100.0,0.9998,False,False
+Toyota/Cami,1029,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Camry,1030,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Camry Gracia,1031,sedan,sedan,sedan:3|wagon:2,60.0,1.0,False,False
+Toyota/Carina,1033,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Carina E,1034,sedan,sedan,sedan:5,100.0,0.9995,False,False
+Toyota/Carina ED,1035,sedan,sedan,sedan:4|coupe:1,80.0,1.0,False,False
+Toyota/Carina II,1036,sedan,sedan,sedan:4|wagon:1,80.0,0.9848,False,False
+Toyota/Celica,1037,coupe,coupe,coupe:3|sedan:2,60.0,0.9988,False,False
+Toyota/Chaser,1038,sedan,sedan,sedan:3|coupe:2,60.0,1.0,False,False
+Toyota/Coaster,1039,van,van,van:5,100.0,1.0,False,False
+Toyota/Commuter,1040,van,van,van:5,100.0,1.0,False,False
+Toyota/Corolla,1041,sedan,sedan,sedan:4|hatchback:1,80.0,1.0,False,False
+Toyota/Corolla Axio,1042,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Corolla Ceres,1043,sedan,sedan,sedan:4|coupe:1,80.0,0.9946,False,False
+Toyota/Corolla Cross,1044,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Corolla Fielder,1045,wagon,wagon,wagon:4|suv:1,80.0,0.9905,False,False
+Toyota/Corolla Levin,1047,coupe,coupe,coupe:5,100.0,1.0,False,False
+Toyota/Corolla Spacio,1048,van,van,van:4|suv:1,80.0,0.9839,False,False
+Toyota/Corolla Verso,1049,van,van,van:3|hatchback:2,60.0,0.9256,False,False
+Toyota/Corona,1050,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Corona Mark II,1052,sedan,sedan,sedan:3|coupe:2,60.0,1.0,False,False
+Toyota/Cresta,1054,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Crown,1055,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Crown Majesta,1056,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Cynos,1057,coupe,coupe,coupe:5,100.0,1.0,False,False
+Toyota/Duet,1058,hatchback,hatchback,hatchback:5,100.0,0.9809,False,False
+Toyota/Dyna,1059,pickup,pickup,pickup:4|van:1,80.0,0.9877,False,False
+Toyota/Echo,1060,sedan,sedan,sedan:4|hatchback:1,80.0,1.0,False,False
+Toyota/Esquire,1061,van,van,van:5,100.0,1.0,False,False
+Toyota/Estima,1062,van,van,van:5,100.0,1.0,False,False
+Toyota/FJ Cruiser,1063,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Fortuner,1064,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Gaia,1066,van,van,van:4|wagon:1,80.0,0.9412,False,False
+Toyota/Granvia,1067,van,van,van:5,100.0,1.0,False,False
+Toyota/Harrier,1068,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/HiAce,1069,van,van,van:5,100.0,1.0,False,False
+Toyota/Highlander,1070,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Hilux,1071,pickup,pickup,pickup:5,100.0,1.0,False,False
+Toyota/Hilux Surf,1072,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Innova,1073,van,van,van:3|suv:2,60.0,0.9124,False,False
+Toyota/Ipsum,1074,van,van,van:5,100.0,0.9142,False,False
+Toyota/Isis,1075,van,van,van:5,100.0,1.0,False,False
+Toyota/Ist,1076,hatchback,hatchback,hatchback:3|suv:1|van:1,60.0,0.9914,False,False
+Toyota/Kluger,1077,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Land Cruiser,1078,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Land Cruiser Cygnus,1079,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Land Cruiser Prado,1080,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/LiteAce,1081,van,van,van:5,100.0,1.0,False,False
+Toyota/MR-S,1082,convertible,convertible,convertible:5,100.0,0.9798,False,False
+Toyota/MR2,1083,coupe,coupe,coupe:3|convertible:2,60.0,0.9088,False,False
+Toyota/Mark II,1084,sedan,sedan,sedan:4|wagon:1,80.0,0.9999,False,False
+Toyota/Mark X,1085,sedan,sedan,sedan:4|coupe:1,80.0,0.9848,False,False
+Toyota/Nadia,1087,van,van,van:3|wagon:1|hatchback:1,60.0,0.8828,False,False
+Toyota/Noah,1088,van,van,van:5,100.0,1.0,False,False
+Toyota/Opa,1089,van,van,van:3|hatchback:2,60.0,0.7882,False,False
+Toyota/Passo,1090,hatchback,hatchback,hatchback:5,100.0,0.9274,False,False
+Toyota/Platz,1092,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Porte,1093,hatchback,hatchback,hatchback:3|van:2,60.0,0.8606,False,False
+Toyota/Premio,1094,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Previa,1095,van,van,van:5,100.0,0.9999,False,False
+Toyota/Prius,1096,sedan,sedan,sedan:3|hatchback:2,60.0,0.8812,False,False
+Toyota/ProAce,1097,van,van,van:5,100.0,1.0,False,False
+Toyota/ProAce City,1098,van,van,van:5,100.0,1.0,False,False
+Toyota/Progres,1100,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/RAV4,1101,suv,suv,suv:4|hatchback:1,80.0,0.9998,False,False
+Toyota/Raize,1103,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Raum,1104,van,van,van:5,100.0,0.9925,False,False
+Toyota/Roomy,1105,van,van,van:5,100.0,0.9996,False,False
+Toyota/Rush,1106,suv,suv,suv:5,100.0,0.9941,False,False
+Toyota/Sequoia,1107,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Sienna,1108,van,van,van:5,100.0,1.0,False,False
+Toyota/Sienta,1109,van,van,van:3|hatchback:2,60.0,0.9322,False,False
+Toyota/Soarer,1110,coupe,coupe,coupe:4|convertible:1,80.0,1.0,False,False
+Toyota/Sprinter,1111,sedan,sedan,sedan:4|suv:1,80.0,1.0,False,False
+Toyota/Sprinter Carib,1112,wagon,wagon,wagon:4|suv:1,80.0,0.9987,False,False
+Toyota/Sprinter Marino,1113,sedan,sedan,sedan:4|coupe:1,80.0,0.9977,False,False
+Toyota/Sprinter Trueno,1114,coupe,coupe,coupe:4|sedan:1,80.0,0.9222,False,False
+Toyota/Starlet,1115,hatchback,hatchback,hatchback:5,100.0,0.9961,False,False
+Toyota/Succeed,1116,van,van,van:4|suv:1,80.0,0.9358,False,False
+Toyota/Supra,1117,coupe,coupe,coupe:5,100.0,1.0,False,False
+Toyota/Tacoma,1118,pickup,pickup,pickup:4|suv:1,80.0,1.0,False,False
+Toyota/Tank,1119,van,van,van:5,100.0,0.999,False,False
+Toyota/Tercel,1120,sedan,sedan,sedan:3|hatchback:1|wagon:1,60.0,0.9977,False,False
+Toyota/TownAce,1121,van,van,van:4|suv:1,80.0,0.9848,False,False
+Toyota/Tundra,1123,pickup,pickup,pickup:5,100.0,1.0,False,False
+Toyota/Urban Cruiser,1124,suv,suv,suv:5,100.0,0.9996,False,False
+Toyota/Vellfire,1125,van,van,van:5,100.0,1.0,False,False
+Toyota/Veloz,1126,suv,suv,suv:4|van:1,80.0,0.8752,False,False
+Toyota/Venza,1127,suv,suv,suv:4|wagon:1,80.0,1.0,False,False
+Toyota/Verossa,1128,sedan,sedan,sedan:5,100.0,1.0,False,False
+Toyota/Vista,1131,sedan,sedan,sedan:5,100.0,0.9,False,False
+Toyota/Vitz,1132,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Toyota/Voxy,1133,van,van,van:5,100.0,0.9995,False,False
+Toyota/Will Cypha,1134,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Toyota/Will VS,1135,hatchback,hatchback,hatchback:4|sedan:1,80.0,0.9525,False,False
+Toyota/Windom,1136,sedan,sedan,sedan:4|coupe:1,80.0,0.9848,False,False
+Toyota/Wish,1137,van,van,van:5,100.0,0.9842,False,False
+Toyota/Yaris,1138,hatchback,hatchback,hatchback:4|sedan:1,80.0,0.9999,False,False
+Toyota/Yaris Cross,1139,suv,suv,suv:5,100.0,1.0,False,False
+Toyota/Yaris Verso,1140,hatchback,hatchback,hatchback:3|van:2,60.0,0.9808,False,False
+Toyota/bZ4X,1142,suv,suv,suv:5,100.0,0.9999,False,False
+Toyota/iQ,1143,hatchback,hatchback,hatchback:5,100.0,0.9978,False,False
+Volkswagen/Amarok,1144,pickup,pickup,pickup:3|suv:2,60.0,0.8884,False,False
+Volkswagen/Atlas,1146,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Bora,1148,sedan,sedan,sedan:5,100.0,0.9996,False,False
+Volkswagen/Buggy,1150,convertible,convertible,convertible:5,100.0,0.999,False,False
+Volkswagen/Bus,1151,van,van,van:5,100.0,1.0,False,False
+Volkswagen/Caddy,1153,van,van,van:4|pickup:1,80.0,1.0,False,False
+Volkswagen/California,1154,van,van,van:5,100.0,1.0,False,False
+Volkswagen/Caravelle,1155,van,van,van:5,100.0,1.0,False,False
+Volkswagen/Clasico,1156,sedan,sedan,sedan:5,100.0,1.0,False,False
+Volkswagen/Constellation,1157,pickup,pickup,pickup:5,100.0,0.9987,False,False
+Volkswagen/Corrado,1158,coupe,coupe,coupe:5,100.0,0.8863,False,False
+Volkswagen/Crafter,1159,van,van,van:5,100.0,1.0,False,False
+Volkswagen/CrossCaddy,1160,van,van,van:5,100.0,0.9956,False,False
+Volkswagen/Delivery,1162,pickup,pickup,pickup:3|van:2,60.0,0.9027,False,False
+Volkswagen/EuroVan,1165,van,van,van:5,100.0,1.0,False,False
+Volkswagen/Fox,1166,hatchback,hatchback,hatchback:5,100.0,0.9986,False,False
+Volkswagen/Gol,1167,hatchback,hatchback,hatchback:3|sedan:1|wagon:1,60.0,0.9703,False,False
+Volkswagen/Golf,1168,hatchback,hatchback,hatchback:3|wagon:1|coupe:1,60.0,0.9985,False,False
+Volkswagen/Golf Plus,1169,hatchback,hatchback,hatchback:3|coupe:1|suv:1,60.0,0.7949,False,False
+Volkswagen/Golf Touran,1171,van,van,van:5,100.0,0.9975,False,False
+Volkswagen/Grand California,1172,van,van,van:5,100.0,1.0,False,False
+Volkswagen/ID.3,1173,hatchback,hatchback,hatchback:5,100.0,0.9992,False,False
+Volkswagen/ID.4,1174,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/ID.5,1175,suv,suv,suv:4|sedan:1,80.0,0.9783,False,False
+Volkswagen/ID.6,1176,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/ID.Buzz,1178,van,van,van:5,100.0,1.0,False,False
+Volkswagen/ID.Unyx 06,1179,suv,suv,suv:4|sedan:1,80.0,0.8651,False,False
+Volkswagen/Iltis,1180,suv,suv,suv:3|pickup:2,60.0,0.8338,False,False
+Volkswagen/Jetta,1181,sedan,sedan,sedan:4|hatchback:1,80.0,0.9735,False,False
+Volkswagen/K70,1182,sedan,sedan,sedan:5,100.0,0.9999,False,False
+Volkswagen/Karmann-Ghia,1183,coupe,coupe,coupe:3|convertible:2,60.0,0.9998,False,False
+Volkswagen/Kombi,1184,van,van,van:5,100.0,1.0,False,False
+Volkswagen/LT,1186,van,van,van:4|pickup:1,80.0,0.9124,False,False
+Volkswagen/Lamando,1187,sedan,sedan,sedan:3|coupe:2,60.0,0.8885,False,False
+Volkswagen/Lavida,1188,sedan,sedan,sedan:4|suv:1,80.0,0.9996,False,False
+Volkswagen/Lupo,1189,hatchback,hatchback,hatchback:4|sedan:1,80.0,0.9013,False,False
+Volkswagen/Magotan,1190,sedan,sedan,sedan:4|coupe:1,80.0,0.9987,False,False
+Volkswagen/Multivan,1191,van,van,van:5,100.0,1.0,False,False
+Volkswagen/Nivus,1192,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Parati,1193,wagon,wagon,wagon:5,100.0,0.9872,False,False
+Volkswagen/Passat,1194,sedan,sedan,sedan:4|wagon:1,80.0,0.9998,False,False
+Volkswagen/Passat CC,1195,sedan,sedan,sedan:3|coupe:2,60.0,0.9917,False,False
+Volkswagen/Phaeton,1196,sedan,sedan,sedan:4|wagon:1,80.0,0.9964,False,False
+Volkswagen/Pointer,1197,sedan,sedan,sedan:3|hatchback:2,60.0,0.9993,False,False
+Volkswagen/Polo,1198,hatchback,hatchback,hatchback:3|sedan:2,60.0,1.0,False,False
+Volkswagen/R36,1199,wagon,wagon,wagon:4|sedan:1,80.0,1.0,False,False
+Volkswagen/Rabbit,1200,hatchback,hatchback,hatchback:3|convertible:1|sedan:1,60.0,0.9778,False,False
+Volkswagen/Routan,1201,van,van,van:5,100.0,1.0,False,False
+Volkswagen/Sagitar,1202,sedan,sedan,sedan:3|hatchback:2,60.0,0.9546,False,False
+Volkswagen/Santana,1203,sedan,sedan,sedan:5,100.0,1.0,False,False
+Volkswagen/Saveiro,1204,pickup,pickup,pickup:4|suv:1,80.0,0.9357,False,False
+Volkswagen/Scirocco,1205,hatchback,hatchback,hatchback:3|coupe:2,60.0,0.9994,False,False
+Volkswagen/Sharan,1206,van,van,van:5,100.0,0.9183,False,False
+Volkswagen/T-Cross,1208,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/T-Roc,1209,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Tacqua,1210,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Taigo,1211,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Talagon,1212,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Taos,1213,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Taro,1214,pickup,pickup,pickup:5,100.0,1.0,False,False
+Volkswagen/Tavendor,1215,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Tayron,1216,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Teramont,1217,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Tharu,1218,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Tiguan,1219,suv,suv,suv:4|sedan:1,80.0,1.0,False,False
+Volkswagen/Touareg,1220,suv,suv,suv:5,100.0,1.0,False,False
+Volkswagen/Touran,1221,van,van,van:4|suv:1,80.0,0.9702,False,False
+Volkswagen/Transporter,1222,van,van,van:5,100.0,1.0,False,False
+Volkswagen/Vanagon,1227,van,van,van:5,100.0,0.988,False,False
+Volkswagen/Vento,1228,sedan,sedan,sedan:4|wagon:1,80.0,0.9954,False,False
+Volkswagen/Viloran,1229,van,van,van:3|suv:2,60.0,0.9265,False,False
+Volkswagen/Virtus,1230,sedan,sedan,sedan:5,100.0,1.0,False,False
+Volkswagen/Voyage,1231,sedan,sedan,sedan:4|wagon:1,80.0,0.9681,False,False
+Volkswagen/XL1,1232,coupe,coupe,coupe:5,100.0,1.0,False,False
+Volkswagen/up!,1233,hatchback,hatchback,hatchback:5,100.0,1.0,False,False
+Volvo/FH,1234,pickup,pickup,pickup:3|van:2,60.0,0.8052,False,False
