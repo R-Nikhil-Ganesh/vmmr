@@ -354,7 +354,7 @@ def _collect_colour_dataset(ds_root: Path, split: str) -> List[dict]:
 
 def main():
     parser = argparse.ArgumentParser(description="MobileNetV2 Layer Selection Probing for Color Distillation")
-    parser.add_argument("--annotations", default=str(Path(paths.ANNOT_OUT_DIR) / "annotation_run2" / "annotations.csv"))
+    parser.add_argument("--annotations", default=str(MOBILENET_DIR / "run3_letters_annotations.csv"))
     parser.add_argument("--colour-dataset", default=paths.COLOUR_DATASET_DIR,
                         help="Optional vCorR colour_dataset root (used automatically when --num-colors 10)")
     parser.add_argument("--label-map-path", default="")

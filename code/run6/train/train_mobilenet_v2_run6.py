@@ -185,7 +185,7 @@ def parse_args():
     parser.add_argument("--color-tap-idx", type=int, default=None, help="Backbone block index k to fork color_tail (e.g. 10 or 13)")
     parser.add_argument("--tap-layer-json", default=None, help="JSON from layer_probe.py --out-best-layer-json")
     parser.add_argument("--color-loss-weight", type=float, default=0.5)
-    parser.add_argument("--annotations", default=str(Path(paths.ANNOT_OUT_DIR) / "annotation_run2" / "annotations.csv"))
+    parser.add_argument("--annotations", default=str(ROOT_MOBILENET_DIR / "run3_letters_annotations.csv"))
     parser.add_argument("--colour-dataset", default=paths.COLOUR_DATASET_DIR)
     parser.add_argument("--warm-start-pt", default=str(Path(paths.ANNOT_OUT_DIR) / "run5" / "output_run5" / "models" / "mobilenet_v2_best.pt"))
     parser.add_argument("--warm-start-label-map", default=str(ROOT_MOBILENET_DIR / "run5" / "output_run5" / "models" / "label_map.json"))

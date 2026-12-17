@@ -11,6 +11,7 @@ PROBE_DIR="${MOBILENET_DIR}/run6/output_run6/color_probe"
 STAGE3_DIR="${MOBILENET_DIR}/run6/output_run6/stage3_multitask"
 LABEL_MAP_1235="${MOBILENET_DIR}/run5/output_run5/models/label_map.json"
 BODY_MAP_1235="${MOBILENET_DIR}/body_type/data/body_type_map_1235.json"
+ANNOTATIONS_CSV="${MOBILENET_DIR}/run3_letters_annotations.csv"
 
 # Stage 0: Ensure 1,235-class body type map exists
 if [[ ! -f "${BODY_MAP_1235}" ]]; then
@@ -39,6 +40,7 @@ fi
 
 # Stage 2: Probe Stage 1's unlocked Run 6 ONNX (10-class colors) to pick the optimal tap block k
 "${PYTHON_BIN}" "${MOBILENET_DIR}/color_distillation/layer_probe.py" \
+  --annotations "${ANNOTATIONS_CSV}" \
   --model-path "${STAGE1_DIR}/models/mobilenet_v2_best.onnx" \
   --num-colors 10 \
   --out-dir "${PROBE_DIR}" \
@@ -55,6 +57,7 @@ fi
   --make-loss-weight 0.3 \
   --body-loss-weight 0.3 \
   --color-loss-weight 0.5 \
+  --annotations "${ANNOTATIONS_CSV}" \
   --tap-layer-json "${PROBE_DIR}/best_color_layer.json" \
   --warm-start-pt "${STAGE1_DIR}/models/mobilenet_v2_best.pt" \
   --warm-start-label-map "${LABEL_MAP_1235}" \
@@ -72,5 +75,6 @@ fi
   --onnx-path "${STAGE3_DIR}/models/mobilenet_v2_best.onnx" \
   --base-onnx-path "${STAGE1_DIR}/models/mobilenet_v2_best.onnx" \
   --label-map "${STAGE3_DIR}/models/label_map.json" \
+  --annotations "${ANNOTATIONS_CSV}" \
   --num-colors 10 \
   --expect-body-type

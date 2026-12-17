@@ -1,8 +1,0 @@
-{
-  "layer_id": "L13",
-  "onnx_output": "/features/features.13/Add_output_0",
-  "channels": 96,
-  "mlp_macro_f1": 63.318891221076626,
-  "mlp_top1": 63.87786259541984,
-  "num_colors": 10
-}
