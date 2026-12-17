@@ -28,8 +28,8 @@ test_predictions.txt
 *plotly.min.js
 **/annotation_runs*/**/*.npy
 **/annotation_runs*/**/color_cache.csv
-code/current/mobilenet/annotation_runs/run*/
-code/current/mobilenet/color_distillation/cache/
+code/annotation_runs/run*/
+code/color_distillation/cache/
 code/anno_test.csv
 code/anno_train.csv
 

@@ -1,0 +1,3 @@
+output_run6/**/*.pt
+output_run6/**/*.onnx
+__pycache__/
