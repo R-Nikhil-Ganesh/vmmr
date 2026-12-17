@@ -37,3 +37,6 @@ code/anno_train.csv
 CLAUDE.md
 /archive.zip
 *graphify-out/
+
+review_sheets/
+*.npy

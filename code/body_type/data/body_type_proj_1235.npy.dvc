@@ -1,0 +1,5 @@
+outs:
+- md5: dd649678c64f5d9572425cba0c2e4e9a
+  size: 44588
+  hash: md5
+  path: body_type_proj_1235.npy
