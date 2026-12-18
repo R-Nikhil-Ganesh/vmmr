@@ -1,0 +1,560 @@
+class_name,n,top1_acc
+Hyundai/H-1,1,0.0
+Nissan/Terrano,1,0.0
+Alfa Romeo/147,1,0.0
+Ford/Tempo,1,0.0
+Ford/Transit Custom,2,0.0
+Ford/Puma,1,0.0
+Kia/Magentis,1,0.0
+Mazda/Bongo,1,0.0
+Nissan/Stanza,1,0.0
+Dodge/Caravan,7,0.0
+Dodge/Daytona,1,0.0
+Ford/Anglia,1,0.0
+Ford/Courier,2,0.0
+Nissan/Cima,2,0.0
+Chrysler/Intrepid,2,0.0
+Chevrolet/210,5,0.0
+Ford/Pinto,1,0.0
+Volkswagen/Crafter,2,0.0
+Volkswagen/California,1,0.0
+Toyota/Starlet,1,0.0
+Ford/Granada,1,0.0
+Ford/Grand C-Max,7,0.0
+Jeep/Wagoneer,2,0.0
+Volkswagen/Lupo,1,0.0
+Alfa Romeo/TZ,3,0.0
+Jeep/Grand Wagoneer,1,0.0
+Honda/Vezel,18,5.56
+Chrysler/Voyager,18,11.11
+Ford/F-250,6,16.67
+Suzuki/Vitara,6,16.67
+Dodge/Coronet,4,25.0
+Jeep/Comanche,4,25.0
+Mazda/323,4,25.0
+Ford/Transit Connect,4,25.0
+Hyundai/Getz,7,28.57
+Nissan/Almera,3,33.33
+Cadillac/Fleetwood,9,33.33
+Buick/Electra,3,33.33
+Ford/Ranchero,7,42.86
+Chrysler/LHS,11,45.45
+Ford/Tourneo Custom,4,50.0
+Kia/K9,8,50.0
+Ford/Super Deluxe,2,50.0
+Chrysler/Newport,2,50.0
+Nissan/NV Passenger,6,50.0
+Chrysler/Imperial,2,50.0
+Infiniti/QX30,2,50.0
+Buick/Skylark,10,50.0
+Cadillac/Brougham,6,50.0
+Buick/GS,2,50.0
+Buick/Special,4,50.0
+Audi/RS6,26,50.0
+Volkswagen/EuroVan,2,50.0
+Alfa Romeo/Brera,2,50.0
+Nissan/Almera Tino,2,50.0
+Nissan/Primera,2,50.0
+Honda/Legend,2,50.0
+Kia/Carnival,23,52.17
+Subaru/WRX,53,56.6
+Volkswagen/R36,8,62.5
+Toyota/Harrier,22,63.64
+Honda/NSX,14,64.29
+Honda/Jazz,6,66.67
+Mitsubishi/Delica,3,66.67
+Ford/F-450,6,66.67
+Alfa Romeo/156,3,66.67
+Isuzu/Amigo,6,66.67
+Acura/EL,3,66.67
+Volkswagen/Caravelle,18,66.67
+Hyundai/Genesis Coupe,22,68.18
+Toyota/Tercel,22,68.18
+Ford/Fairlane,10,70.0
+Ford/Maverick,7,71.43
+Nissan/200SX,7,71.43
+Chrysler/LeBaron,7,71.43
+Volkswagen/Bus,7,71.43
+Cadillac/STS,53,71.7
+Nissan/240SX,32,71.88
+Toyota/Granvia,22,72.73
+Ford/Galaxie,15,73.33
+Audi/RS4,38,73.68
+Ford/Probe,4,75.0
+Hyundai/Grandeur,37,75.68
+BMW/M6,21,76.19
+Isuzu/Ascender,13,76.92
+Honda/CRX,13,76.92
+Cadillac/Seville,57,77.19
+Volkswagen/Multivan,22,77.27
+GMC/Jimmy,54,77.78
+Kia/Shuma,18,77.78
+Jeep/Cherokee,197,79.7
+Acura/NSX,15,80.0
+Alfa Romeo/Spider,5,80.0
+Toyota/Wish,5,80.0
+Chevrolet/Apache,5,80.0
+Jeep/Gladiator,21,80.95
+Kia/Forte,58,81.03
+Buick/Riviera,22,81.82
+Audi/A2,17,82.35
+Ford/Mondeo,80,83.75
+Honda/HR-V,139,84.17
+Toyota/Hilux,26,84.62
+Nissan/Terra,26,84.62
+Chevrolet/Bel Air,26,84.62
+Ford/GT,7,85.71
+Hyundai/Avante,42,85.71
+Subaru/Levorg,7,85.71
+GMC/Safari,14,85.71
+BMW/M3,123,86.18
+Volkswagen/Caddy,22,86.36
+Volkswagen/Magotan,118,86.44
+Toyota/Land Cruiser,15,86.67
+Suzuki/XL7,16,87.5
+Opel/Astra,40,87.5
+Infiniti/Q45,16,87.5
+Ford/F-650,8,87.5
+Renault/Clio,32,87.5
+Volkswagen/up!,8,87.5
+Ford/Tourneo,24,87.5
+Honda/Freed,16,87.5
+Suzuki/Kizashi,8,87.5
+Chrysler/Town&Country,218,88.07
+Nissan/Frontier,77,88.31
+Audi/Q8,26,88.46
+Chevrolet/150,26,88.46
+Volkswagen/Sagitar,123,88.62
+Suzuki/Swift,62,88.71
+Toyota/86,18,88.89
+Acura/Integra,108,88.89
+Kia/K5,45,88.89
+Audi/A5,82,89.02
+Volkswagen/Polo,37,89.19
+GMC/Sonoma,47,89.36
+Ford/Transit,85,89.41
+Chrysler/Grand Voyager,19,89.47
+Acura/TSX,57,89.47
+Alfa Romeo/4C,48,89.58
+Subaru/Outback,292,89.73
+Toyota/Camry Solara,10,90.0
+Kia/Cerato,100,90.0
+Hyundai/Genesis,105,90.48
+Volkswagen/Lavida,32,90.62
+Audi/e-tron GT,22,90.91
+Nissan/Sylphy,44,90.91
+Kia/Niro,22,90.91
+Buick/Terraza,11,90.91
+Volkswagen/Transporter,22,90.91
+Audi/A8,70,91.43
+Volkswagen/Rabbit,47,91.49
+MINI/Paceman,24,91.67
+Buick/LeSabre,60,91.67
+Buick/Roadmaster,12,91.67
+Toyota/Supra,49,91.84
+Dodge/Dart,50,92.0
+Kia/Seltos,50,92.0
+BMW/M4,63,92.06
+Ford/Galaxy,26,92.31
+Subaru/Legacy,158,92.41
+Volkswagen/Teramont,106,92.45
+Honda/Inspire,27,92.59
+Honda/Avancier,27,92.59
+Volkswagen/Taos,27,92.59
+BMW/M8,27,92.59
+BMW/i4,27,92.59
+Chrysler/Concorde,27,92.59
+Kia/Picanto,27,92.59
+Volkswagen/Bora,139,92.81
+Infiniti/Q30,14,92.86
+Ford/Bronco,130,93.08
+Kia/Amanti,15,93.33
+Ford/B-Max,15,93.33
+Buick/Regal,136,93.38
+Subaru/Impreza,107,93.46
+Kia/Spectra,94,93.62
+Mitsubishi/Lancer,143,93.71
+Kia/Sephia,16,93.75
+Alfa Romeo/Tonale,16,93.75
+Volkswagen/Gol,64,93.75
+Renault/Mégane,65,93.85
+Hyundai/Santa Fe,83,93.98
+Ford/Windstar,67,94.03
+Buick/Enclave,84,94.05
+Audi/RS5,51,94.12
+Nissan/Micra,17,94.12
+Ford/Escort,68,94.12
+Buick/Verano,35,94.29
+Alfa Romeo/Giulia,36,94.44
+Toyota/Venza,108,94.44
+BMW/i7,18,94.44
+GMC/Sierra,36,94.44
+Cadillac/DeVille,144,94.44
+Nissan/X-Trail,92,94.57
+Chevrolet/Astro,38,94.74
+Volkswagen/Fox,20,95.0
+Volkswagen/Sharan,61,95.08
+Volkswagen/Golf,269,95.17
+Buick/Century,83,95.18
+Honda/Prelude,63,95.24
+Infiniti/Q40_Q50_Q60_G-Series,63,95.24
+Ford/Excursion,42,95.24
+Nissan/Tiida,131,95.42
+Honda/ZR-V,22,95.45
+Cadillac/ATS,22,95.45
+Kia/Sportage,181,95.58
+Volkswagen/Touran,91,95.6
+Ford/Falcon,23,95.65
+MINI/Countryman,46,95.65
+Audi/A6,161,95.65
+Volkswagen/Santana,46,95.65
+Toyota/Vios,69,95.65
+Acura/RDX,70,95.71
+Toyota/Previa,47,95.74
+BMW/M2,47,95.74
+Ford/Thunderbird,71,95.77
+Audi/Q7,120,95.83
+Hyundai/Azera,24,95.83
+Nissan/Patrol,48,95.83
+Honda/CR-Z,24,95.83
+Dodge/Grand Caravan,450,96.0
+Volkswagen/Lamando,25,96.0
+Mazda/6,240,96.25
+Toyota/Highlander,267,96.25
+Ford/Contour,27,96.3
+Lincoln/MKX,54,96.3
+Ford/Ka,27,96.3
+Kia/Venga,27,96.3
+Isuzu/MU-X,27,96.3
+Alfa Romeo/Stelvio,27,96.3
+Toyota/Corolla,719,96.38
+Volkswagen/Passat,472,96.4
+Volkswagen/Tiguan,144,96.53
+Acura/RL,88,96.59
+Mazda/626,61,96.72
+Ford/Kuga,61,96.72
+Toyota/Celica,61,96.72
+Lexus/LX,61,96.72
+Subaru/XV,93,96.77
+Nissan/370Z,32,96.88
+Toyota/Avensis,32,96.88
+Dodge/Charger,198,96.97
+Hyundai/Elantra,332,96.99
+Honda/Insight,34,97.06
+Nissan/Rogue,68,97.06
+Volkswagen/Jetta,784,97.07
+Toyota/Auris,35,97.14
+Cadillac/Eldorado,35,97.14
+Nissan/Teana,179,97.21
+Toyota/FJ Cruiser,36,97.22
+Toyota/MR2,36,97.22
+BMW/1 Series,109,97.25
+Toyota/Tacoma,255,97.25
+Ford/Ranger,363,97.25
+Buick/Encore,37,97.3
+Volkswagen/T-Roc,37,97.3
+Ford/C-Max,111,97.3
+BMW/i8,37,97.3
+GMC/Envoy,149,97.32
+Acura/TL,337,97.33
+Audi/A3,151,97.35
+Nissan/Pathfinder,226,97.35
+Mazda/Tribute,76,97.37
+Lexus/ES,38,97.37
+Nissan/Armada,39,97.44
+Land Rover/Range Rover Sport,40,97.5
+Lexus/RX,80,97.5
+BMW/7 Series,121,97.52
+Toyota/Crown,81,97.53
+GMC/Canyon,41,97.56
+Nissan/Versa,165,97.58
+Audi/R8,42,97.62
+Volkswagen/Touareg,252,97.62
+Kia/Rio,169,97.63
+Nissan/Altima,805,97.64
+Jeep/Grand Cherokee,595,97.65
+Ford/Fusion,213,97.65
+Ford/S-Max,85,97.65
+Honda/Elysion,44,97.73
+Hyundai/Tucson,134,97.76
+Ford/Escape,312,97.76
+Audi/A4,320,97.81
+Chrysler/PT Cruiser,92,97.83
+Cadillac/CTS,184,97.83
+BMW/3 Series,140,97.86
+Nissan/Qashqai,141,97.87
+Nissan/Maxima,477,97.9
+Honda/Accord,1159,97.93
+Dodge/Challenger,97,97.94
+Audi/A7,97,97.94
+Ford/Focus,832,97.96
+Toyota/Alphard,101,98.02
+Subaru/Tribeca,51,98.04
+Volkswagen/CC,102,98.04
+Honda/Element,51,98.04
+Kia/Ceed,52,98.08
+Dodge/Intrepid,52,98.08
+Ford/Crown Victoria,104,98.08
+Dodge/Dakota,157,98.09
+Honda/Civic,1209,98.1
+Honda/S2000,53,98.11
+Toyota/RAV4,318,98.11
+Ford/Freestar,53,98.11
+Dodge/Durango,384,98.18
+Acura/RSX,57,98.25
+Suzuki/Grand Vitara,58,98.28
+Nissan/Sentra,368,98.37
+Toyota/Camry,987,98.38
+Mazda/Atenza,62,98.39
+Nissan/Quest,252,98.41
+Volkswagen/Scirocco,63,98.41
+Kia/Sorento,254,98.43
+Volkswagen/Beetle,257,98.44
+Dodge/Journey,64,98.44
+Mitsubishi/Galant,193,98.45
+Lexus/GS,65,98.46
+Dodge/Caliber,130,98.46
+Kia/Sedona,134,98.51
+Mazda/MPV,71,98.59
+Lexus/LS,73,98.63
+Skoda/Octavia,223,98.65
+BMW/2 Series,74,98.65
+Buick/LaCrosse,74,98.65
+Hyundai/Accent,233,98.71
+Jeep/Renegade,84,98.81
+Suzuki/Jimny,87,98.85
+BMW/X1,175,98.86
+Nissan/NV200,92,98.91
+Dodge/Avenger,93,98.92
+Mazda/2,93,98.92
+Nissan/350Z,96,98.96
+Ford/Explorer,781,98.98
+Jeep/Wrangler,308,99.03
+Ford/Mustang,935,99.04
+Honda/Fit,209,99.04
+Toyota/Yaris,208,99.04
+Jeep/Patriot,106,99.06
+Peugeot/308,108,99.07
+Jeep/Liberty,234,99.15
+Toyota/Tundra,119,99.16
+Audi/Q5,241,99.17
+Toyota/Sequoia,131,99.24
+Mitsubishi/Outlander,135,99.26
+Honda/Odyssey,582,99.31
+Honda/Pilot,144,99.31
+Toyota/Sienna,300,99.33
+BMW/5 Series,149,99.33
+Kia/Optima,151,99.34
+Jeep/Compass,154,99.35
+Ford/Fiesta,322,99.38
+Ford/Taurus,512,99.41
+Land Rover/Range Rover,169,99.41
+Toyota/Avalon,176,99.43
+Chevrolet/Aveo,179,99.44
+Audi/Q3,187,99.47
+Mazda/3,210,99.52
+Nissan/Murano,213,99.53
+Chrysler/Sebring,219,99.54
+Subaru/Forester,264,99.62
+Toyota/4Runner,287,99.65
+Ford/Expedition,437,99.77
+Audi/RS Q8,21,100.0
+Audi/RS3,32,100.0
+Acura/RLX,18,100.0
+Volkswagen/Vanagon,6,100.0
+Volkswagen/Viloran,28,100.0
+Volkswagen/XL1,18,100.0
+Acura/ILX,40,100.0
+BMW/Isetta,6,100.0
+Audi/e-tron,18,100.0
+Audi/Quattro,23,100.0
+Audi/RS Q3,21,100.0
+Toyota/Mark X,23,100.0
+Toyota/Matrix,68,100.0
+BMW/M5,76,100.0
+BMW/i3,52,100.0
+BMW/4 Series,4,100.0
+BMW/6 Series,33,100.0
+Toyota/Verso,34,100.0
+Toyota/Prius,272,100.0
+Toyota/ProAce,1,100.0
+Toyota/Land Cruiser Prado,20,100.0
+Honda/Ridgeline,28,100.0
+Honda/S660,26,100.0
+Honda/Jade,28,100.0
+Honda/N BOX,18,100.0
+Honda/N-WGN,6,100.0
+Honda/Crider,30,100.0
+Alfa Romeo/Giulietta,67,100.0
+Alfa Romeo/MiTo,66,100.0
+Acura/TLX,18,100.0
+Acura/ZDX,47,100.0
+Alfa Romeo/159,17,100.0
+Honda/Passport,22,100.0
+Audi/Cabriolet,1,100.0
+Audi/Q2,10,100.0
+Audi/80,1,100.0
+Audi/90,1,100.0
+Audi/A1,125,100.0
+Alfa Romeo/8C,22,100.0
+Alfa Romeo/GT,1,100.0
+Acura/CL,25,100.0
+Volkswagen/Routan,10,100.0
+Volkswagen/Golf Plus,4,100.0
+Volkswagen/Corrado,1,100.0
+Volkswagen/Eos,36,100.0
+Mitsubishi/Pajero Sport,18,100.0
+Nissan/300ZX,32,100.0
+Nissan/AD,10,100.0
+Mitsubishi/Carisma,1,100.0
+Mitsubishi/Colt,16,100.0
+Mitsubishi/L200,8,100.0
+Lexus/GX,70,100.0
+Lexus/HS,18,100.0
+Lexus/IS,45,100.0
+Kia/Soul,92,100.0
+Kia/Stinger,3,100.0
+Mazda/5,80,100.0
+Lexus/NX,18,100.0
+Lexus/RC,18,100.0
+Lexus/UX,21,100.0
+Lincoln/Aviator,53,100.0
+Lincoln/Town Car,6,100.0
+Lexus/CT,49,100.0
+Ford/Edge,125,100.0
+Ford/F-150,31,100.0
+MINI/Hatch,20,100.0
+Ford/Freestyle,8,100.0
+Ford/F-350,8,100.0
+Ford/Festiva,2,100.0
+Ford/Five Hundred,36,100.0
+Ford/Mustang Mach-E,13,100.0
+Ford/Flex,30,100.0
+Kia/K3,46,100.0
+Kia/K4,18,100.0
+Kia/Morning,27,100.0
+Kia/Borrego,28,100.0
+Kia/Cadenza,10,100.0
+Kia/Carens,8,100.0
+Ford/Tourneo Courier,1,100.0
+Kia/Rondo,15,100.0
+Kia/EV6,25,100.0
+Chrysler/Prowler,9,100.0
+Chrysler/Windsor,1,100.0
+Chrysler/Ypsilon,13,100.0
+Dodge/Aspen,1,100.0
+Ford/Deluxe,1,100.0
+Ford/E-Series,6,100.0
+Ford/EcoSport,107,100.0
+Ford/Aerostar,5,100.0
+Ford/Aspire,3,100.0
+Mitsubishi/ASX,60,100.0
+Mazda/8,81,100.0
+Mazda/929,1,100.0
+Mazda/BT-50,1,100.0
+Mazda/CX-3,43,100.0
+Mazda/CX-5,138,100.0
+Mitsubishi/Pajero,60,100.0
+Mazda/CX-7,30,100.0
+Mazda/CX-8,18,100.0
+Mazda/CX-9,18,100.0
+Mazda/Millenia,20,100.0
+Mazda/RX-8,7,100.0
+Chrysler/Pacifica,133,100.0
+Chrysler/Aspen,16,100.0
+Chrysler/Cirrus,13,100.0
+Chrysler/Cordoba,2,100.0
+Chrysler/Crossfire,32,100.0
+Chrysler/Delta,9,100.0
+Chrysler/Fifth Avenue,1,100.0
+Chevrolet/Avalanche,95,100.0
+Nissan/Ariya,21,100.0
+Nissan/Bluebird,30,100.0
+Nissan/Cube,42,100.0
+Nissan/Elgrand,1,100.0
+Chrysler/New Yorker,6,100.0
+Nissan/Navara,21,100.0
+Nissan/Note,9,100.0
+Nissan/Pixo,3,100.0
+Nissan/GT-R,22,100.0
+Nissan/Juke,309,100.0
+Nissan/Kicks,27,100.0
+Nissan/Leaf,77,100.0
+Nissan/Livina,18,100.0
+Nissan/Pulsar,22,100.0
+Nissan/Skyline,2,100.0
+Cadillac/Catera,19,100.0
+Cadillac/ELR,18,100.0
+Cadillac/Escalade,175,100.0
+Buick/Super,1,100.0
+Buick/Wildcat,2,100.0
+Cadillac/Allante,8,100.0
+Buick/Lucerne,18,100.0
+Subaru/Justy,1,100.0
+Nissan/Xterra,138,100.0
+Porsche/911,174,100.0
+Porsche/Cayenne,126,100.0
+Nissan/Titan,59,100.0
+Cadillac/BLS,5,100.0
+Subaru/Trezia,2,100.0
+Suzuki/Celerio,1,100.0
+Subaru/BRZ,41,100.0
+Subaru/Baja,8,100.0
+Subaru/Crosstrek,20,100.0
+Chevrolet/Monte Carlo,7,100.0
+Chrysler/200,49,100.0
+Chrysler/300_300C,20,100.0
+Cadillac/SRX,103,100.0
+Cadillac/XLR,2,100.0
+Cadillac/XTS,51,100.0
+Subaru/SVX,1,100.0
+Toyota/Yaris Verso,1,100.0
+Toyota/bZ4X,43,100.0
+Toyota/iQ,22,100.0
+Volkswagen/Amarok,7,100.0
+Volkswagen/Arteon,27,100.0
+Toyota/Urban Cruiser,8,100.0
+Toyota/Aristo,1,100.0
+Toyota/Aygo,26,100.0
+Suzuki/Ignis,2,100.0
+Suzuki/SX4_S-Cross,17,100.0
+Toyota/Fortuner,1,100.0
+Toyota/HiAce,1,100.0
+Toyota/C-HR,39,100.0
+Toyota/Coaster,31,100.0
+Toyota/Corolla Cross,25,100.0
+Toyota/Corolla Verso,3,100.0
+Toyota/Allion,27,100.0
+Buick/Park Avenue,10,100.0
+Buick/Rainier,19,100.0
+Buick/Rendezvous,45,100.0
+BMW/iX,22,100.0
+Buick/Envision,27,100.0
+Toyota/Echo,17,100.0
+Toyota/Estima,3,100.0
+GMC/Terrain,56,100.0
+GMC/Vandura,2,100.0
+GMC/Yukon,42,100.0
+Honda/Accord Crosstour,5,100.0
+GMC/Acadia,78,100.0
+Ford/Territory,44,100.0
+Ford/Tourneo Connect,1,100.0
+Infiniti/QX70_FX-Series,18,100.0
+Infiniti/QX80_QX56,25,100.0
+Infiniti/J30,4,100.0
+Hyundai/Entourage,8,100.0
+Hyundai/Equus,19,100.0
+GMC/Savana,54,100.0
+Isuzu/Axiom,5,100.0
+Isuzu/D-Max,64,100.0
+Jeep/Commander,36,100.0
+Infiniti/Q70_M-Series,19,100.0
+Infiniti/QX4,32,100.0
+Infiniti/QX50_EX-Series,17,100.0
+Infiniti/QX60_JX-Series,18,100.0
+Honda/FR-V,1,100.0
+Honda/Beat,1,100.0
+Honda/Brio,1,100.0
+Honda/CR-V,444,100.0
+Honda/City,108,100.0
+Volkswagen/Phaeton,35,100.0

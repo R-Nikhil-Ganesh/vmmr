@@ -71,7 +71,8 @@ def _gaussian_blur_per_sample(x: torch.Tensor, sigma: torch.Tensor, k: int = 9) 
     return xx.view(B, C, H, W)
 
 
-def augment_batch(imgs: torch.Tensor, strength: str = "base", color_safe: bool = False) -> torch.Tensor:
+def augment_batch(imgs: torch.Tensor, strength: str = "base", color_safe: bool = False,
+                  color_jitter: bool = True) -> torch.Tensor:
     """Vectorized GPU augmentation: uint8 (B,3,H,W) -> normalized float32 (B,3,H,W).
 
     Every image gets its own random draw, with only a handful of batched kernels.
@@ -84,6 +85,7 @@ def augment_batch(imgs: torch.Tensor, strength: str = "base", color_safe: bool =
                       random grayscale (p=0.05), Gaussian blur (p=0.3, sigma 0.4-1.6), Gaussian noise (p=0.4, std<=0.04),
                       one random erasing rectangle (p=0.25, 4-16% of the area).
     color_safe=True   preserves paint hue/saturation (skips saturation jitter, per-channel gain, and random grayscale).
+    color_jitter=False disables all brightness/contrast/saturation jitter, per-channel gain, and random grayscale.
     """
     if strength not in ("base", "strong"):
         raise ValueError(f"unknown aug strength: {strength}")
@@ -118,21 +120,22 @@ def augment_batch(imgs: torch.Tensor, strength: str = "base", color_safe: bool =
     x = F.grid_sample(x, grid, mode="bilinear", padding_mode=pad_mode, align_corners=False)
 
     # Colour jitter (brightness, contrast, saturation), per-image factors, random op order per batch
-    j = 0.15 if color_safe else (0.40 if strong else 0.15)
-    ops = [0, 1] if color_safe else torch.randperm(3).tolist()
-    for op in ops:
-        f = (1.0 - j + torch.rand(B, 1, 1, 1, device=dev) * 2 * j)
-        if op == 0:
-            x = (x * f).clamp_(0.0, 1.0)
-        elif op == 1:
-            m = _gray(x).mean(dim=(1, 2, 3), keepdim=True)
-            x = ((x - m) * f + m).clamp_(0.0, 1.0)
-        else:
-            g = _gray(x)
-            x = ((x - g) * f + g).clamp_(0.0, 1.0)
+    if color_jitter:
+        j = 0.15 if color_safe else (0.40 if strong else 0.15)
+        ops = [0, 1] if color_safe else torch.randperm(3).tolist()
+        for op in ops:
+            f = (1.0 - j + torch.rand(B, 1, 1, 1, device=dev) * 2 * j)
+            if op == 0:
+                x = (x * f).clamp_(0.0, 1.0)
+            elif op == 1:
+                m = _gray(x).mean(dim=(1, 2, 3), keepdim=True)
+                x = ((x - m) * f + m).clamp_(0.0, 1.0)
+            else:
+                g = _gray(x)
+                x = ((x - g) * f + g).clamp_(0.0, 1.0)
 
     if strong:
-        if not color_safe:
+        if color_jitter and not color_safe:
             # per-channel gain (white balance / lighting colour)
             x = (x * (1.0 + (torch.rand(B, 3, 1, 1, device=dev) * 2 - 1) * 0.08)).clamp_(0.0, 1.0)
             # random grayscale

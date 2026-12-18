@@ -39,6 +39,13 @@ sys.path.insert(0, str(Path(paths.ARCHIVE_DIR) / "mobilenet_archive" / "annotati
 from common import load_crop, load_label_map
 
 COLORS = ["white", "black", "silver", "gray", "red", "blue", "green", "yellow", "orange", "brown", "beige", "gold", "other"]
+COLORS_10 = ["Black", "White", "Red", "Yellow", "Blue", "Green", "Purple", "Brown", "Champagne", "Silver/Grey"]
+QWEN13_TO_COLOR10 = {
+    "black": "Black", "white": "White", "red": "Red", "yellow": "Yellow",
+    "orange": "Yellow", "blue": "Blue", "green": "Green", "other": "Purple",
+    "brown": "Brown", "beige": "Champagne", "gold": "Champagne",
+    "silver": "Silver/Grey", "gray": "Silver/Grey",
+}
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 3, 1, 1)
 IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32).reshape(1, 3, 1, 1)
 
@@ -251,15 +258,17 @@ def main():
                 pred_m_conf = float(m_probs[pred_m_idx])
                 pred_model = idx2class.get(pred_m_idx, str(pred_m_idx))
 
+                color_names = COLORS_10 if args.num_colors == 10 else COLORS
                 c_logits = out_dict["color_predictions"][0]
                 c_probs = np.exp(c_logits - np.max(c_logits))
                 c_probs /= c_probs.sum()
                 pred_c_idx = int(np.argmax(c_probs))
                 pred_c_conf = float(c_probs[pred_c_idx])
-                pred_color = COLORS[pred_c_idx]
+                pred_color = color_names[pred_c_idx]
 
                 gt_model = str(row["gt_class"])
-                gt_color = str(row["color"])
+                raw_gt_color = str(row["color"]).strip().lower()
+                gt_color = QWEN13_TO_COLOR10.get(raw_gt_color, raw_gt_color) if args.num_colors == 10 else raw_gt_color
 
                 correct_m = (pred_model == gt_model)
                 correct_c = (pred_color == gt_color)
@@ -269,8 +278,8 @@ def main():
 
                 if i < 10:
                     m_str = f"{pred_model[:22]} ({pred_m_conf*100:.1f}%)"
-                    c_str = f"{pred_color:7s} ({pred_c_conf*100:.1f}%)"
-                    print(f"{i:3d} | {gt_model[:25]:25s} | {m_str:30s} | {gt_color:10s} | {c_str:18s}")
+                    c_str = f"{pred_color:11s} ({pred_c_conf*100:.1f}%)"
+                    print(f"{i:3d} | {gt_model[:25]:25s} | {m_str:30s} | {gt_color:11s} | {c_str:18s}")
 
             except Exception:
                 continue

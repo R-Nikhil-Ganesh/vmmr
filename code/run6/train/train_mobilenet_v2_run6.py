@@ -58,6 +58,17 @@ from train_common import (
     set_train_mode,
 )
 
+COLOR_13_LIST = [
+    "white", "black", "silver", "gray", "red", "blue", "green",
+    "yellow", "orange", "brown", "beige", "gold", "other",
+]
+COLOR_13_TO_IDX = {c: i for i, c in enumerate(COLOR_13_LIST)}
+
+FOLDER_TO_COLOR13 = {
+    **{c: c for c in COLOR_13_LIST if c != "gray"},
+    "grey": "gray", "tan": "beige", "pink": "red", "purple": "other",
+}
+
 COLOR_10_LIST = [
     "Black", "White", "Red", "Yellow", "Blue",
     "Green", "Purple", "Brown", "Champagne", "Silver/Grey",
@@ -120,17 +131,19 @@ def _attach_qwen_colors(df: pd.DataFrame, qwen_lut: dict[str, int]) -> pd.DataFr
     return df
 
 
-def _collect_colour_folder(split_dir: Path) -> list[tuple[Path, int]]:
+def _collect_colour_folder(split_dir: Path, color_classes: int = 10) -> list[tuple[Path, int]]:
     samples = []
     if not split_dir.is_dir():
         return samples
+    folder_map = FOLDER_TO_COLOR13 if color_classes == 13 else FOLDER_TO_COLOR10
+    c2i = COLOR_13_TO_IDX if color_classes == 13 else COLOR_10_TO_IDX
     for folder in sorted(split_dir.iterdir()):
         if not folder.is_dir():
             continue
-        canon = FOLDER_TO_COLOR10.get(folder.name.lower())
+        canon = folder_map.get(folder.name.lower())
         if canon is None:
             continue
-        lbl = COLOR_10_TO_IDX[canon]
+        lbl = c2i[canon]
         for p in sorted(folder.iterdir()):
             if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
                 samples.append((p, lbl))
@@ -185,6 +198,8 @@ def parse_args():
     parser.add_argument("--color-tap-idx", type=int, default=None, help="Backbone block index k to fork color_tail (e.g. 10 or 13)")
     parser.add_argument("--tap-layer-json", default=None, help="JSON from layer_probe.py --out-best-layer-json")
     parser.add_argument("--color-loss-weight", type=float, default=0.5)
+    parser.add_argument("--color-classes", type=int, choices=[10, 13], default=13)
+    parser.add_argument("--no-color-jitter", action="store_true", help="Disable brightness/contrast/saturation jitter")
     parser.add_argument("--annotations", default=str(ROOT_MOBILENET_DIR / "run3_letters_annotations.csv"))
     parser.add_argument("--colour-dataset", default=paths.COLOUR_DATASET_DIR)
     parser.add_argument("--warm-start-pt", default=str(Path(paths.ANNOT_OUT_DIR) / "run5" / "output_run5" / "models" / "mobilenet_v2_best.pt"))
@@ -239,10 +254,12 @@ def main():
         "idx_to_class": {str(v): k for k, v in class_to_idx.items()},
         "num_classes": num_classes,
     }
+    color_list = COLOR_13_LIST if args.color_classes == 13 else COLOR_10_LIST
+    color_to_idx = COLOR_13_TO_IDX if args.color_classes == 13 else COLOR_10_TO_IDX
     if use_color:
-        lm_out["color_to_idx"] = COLOR_10_TO_IDX
-        lm_out["idx_to_color"] = {str(v): k for k, v in COLOR_10_TO_IDX.items()}
-        lm_out["num_color_classes"] = len(COLOR_10_LIST)
+        lm_out["color_to_idx"] = color_to_idx
+        lm_out["idx_to_color"] = {str(v): k for k, v in color_to_idx.items()}
+        lm_out["num_color_classes"] = len(color_list)
     with open(models_dir / "label_map.json", "w", encoding="utf-8") as f:
         json.dump(lm_out, f, indent=2, ensure_ascii=False)
 
@@ -257,12 +274,17 @@ def main():
     qwen_lut = {}
     if use_color and args.annotations and Path(args.annotations).exists():
         ann = pd.read_csv(args.annotations)
-        ann = ann[ann["color"].isin(QWEN13_TO_COLOR10) & (ann["color_conf"] >= 0.75)]
-        for p, c in zip(ann["path"].astype(str), ann["color"].map(QWEN13_TO_COLOR10)):
-            ci = COLOR_10_TO_IDX[c]
+        if args.color_classes == 13:
+            ann = ann[ann["color"].isin(COLOR_13_TO_IDX) & (ann["color_conf"] >= 0.75)]
+            mapped_colors = ann["color"]
+        else:
+            ann = ann[ann["color"].isin(QWEN13_TO_COLOR10) & (ann["color_conf"] >= 0.75)]
+            mapped_colors = ann["color"].map(QWEN13_TO_COLOR10)
+        for p, c in zip(ann["path"].astype(str), mapped_colors):
+            ci = color_to_idx[c]
             qwen_lut[p] = ci
             qwen_lut[Path(p).name] = ci
-        print(f"[ColorBranch] Loaded {len(ann):,} Qwen 10-class color annotations")
+        print(f"[ColorBranch] Loaded {len(ann):,} Qwen {args.color_classes}-class color annotations")
 
     if args.no_pm:
         pm = {s: pd.DataFrame(columns=["image_path", "label", "color_label"]) for s in ("train", "val", "test")}
@@ -311,8 +333,8 @@ def main():
         return ExternalMergedDataset(ex[split], args.img_size, args.ext_crop_bottom_pct, crop_jitter=jitter,
                                      return_color=use_color)
 
-    cd_train = _collect_colour_folder(Path(args.colour_dataset) / "train") if use_color else []
-    cd_val = _collect_colour_folder(Path(args.colour_dataset) / "val") if use_color else []
+    cd_train = _collect_colour_folder(Path(args.colour_dataset) / "train", args.color_classes) if use_color else []
+    cd_val = _collect_colour_folder(Path(args.colour_dataset) / "val", args.color_classes) if use_color else []
 
     n_pm, n_ex, n_cd = len(pm["train"]), len(ex["train"]), len(cd_train)
     if args.no_pm:
@@ -355,7 +377,7 @@ def main():
         body_head=True,
         num_body_types=NUM_BODY_TYPES,
         color_tap_idx=color_tap_idx,
-        num_colors=len(COLOR_10_LIST),
+        num_colors=len(color_list),
     ).to(device)
 
     if args.warm_start_pt and Path(args.warm_start_pt).exists():
@@ -408,7 +430,8 @@ def main():
             has_color = color_labels is not None and bool((color_labels != IGNORE_INDEX).any())
             if n_valid == 0 and not has_color:
                 continue
-            imgs = augment_batch(imgs, args.aug_strength, color_safe=use_color)
+            imgs = augment_batch(imgs, args.aug_strength, color_safe=use_color,
+                                 color_jitter=not args.no_color_jitter)
             optimizer.zero_grad()
             with torch.amp.autocast(device_type=device.type, enabled=use_amp):
                 if use_color:

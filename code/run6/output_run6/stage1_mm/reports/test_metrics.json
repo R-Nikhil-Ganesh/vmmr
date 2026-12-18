@@ -1,0 +1,9 @@
+{
+  "best_val_loss_mean": 0.2854925213215624,
+  "test_loss_platesmania": 0.3271500428808396,
+  "test_acc_platesmania": 0.9320559721968172,
+  "test_make_acc_platesmania": 0.9885403329065301,
+  "test_loss_external": 0.23892736971952236,
+  "test_acc_external": 0.9609582760201743,
+  "test_make_acc_external": 0.9864282439248051
+}
