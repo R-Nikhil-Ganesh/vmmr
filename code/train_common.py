@@ -40,6 +40,8 @@ IGNORE_INDEX = -100
 def resize_uint8(img: torch.Tensor, size: int) -> torch.Tensor:
     """Antialiased bilinear resize of a (3,H,W) uint8 tensor to (3,size,size).
     Runs directly on uint8 (much cheaper than a float round-trip); falls back to float if unsupported by this torch build."""
+    if img.shape[-2:] == (size, size):
+        return img
     try:
         return F.interpolate(img.unsqueeze(0), size=(size, size), mode="bilinear",
                              align_corners=False, antialias=True).squeeze(0)
@@ -265,26 +267,26 @@ class TrainObjective:
             loss = -(target * F.log_softmax(logits.float(), dim=-1)).sum(1)
             loss = (loss * valid).sum() / valid.sum().clamp_min(1)
         else:
-            loss = self.ce(logits, labels)
+            ce_sum = F.cross_entropy(logits.float(), labels, ignore_index=IGNORE_INDEX,
+                                     label_smoothing=self.ce.label_smoothing, reduction="sum")
+            loss = ce_sum / (labels != IGNORE_INDEX).sum().clamp_min(1)
         if self.make_loss_weight > 0:
             p_make = torch.softmax(logits.float(), dim=-1) @ self.make_proj
             make_labels = torch.where(labels == IGNORE_INDEX, torch.full_like(labels, IGNORE_INDEX),
                                       self.class_to_make[labels.clamp_min(0)])
-            loss = loss + self.make_loss_weight * F.nll_loss(torch.log(p_make.clamp_min(1e-8)), make_labels,
-                                                             ignore_index=IGNORE_INDEX)
+            make_sum = F.nll_loss(torch.log(p_make.clamp_min(1e-8)), make_labels,
+                                  ignore_index=IGNORE_INDEX, reduction="sum")
+            loss = loss + self.make_loss_weight * (make_sum / (make_labels != IGNORE_INDEX).sum().clamp_min(1))
         if self.body_loss_weight > 0 and body_logits is not None:
             if body_labels is None and self.class_to_body is not None:
                 body_labels = torch.where(labels == IGNORE_INDEX, torch.full_like(labels, IGNORE_INDEX),
                                           self.class_to_body[labels.clamp_min(0)])
             if body_labels is not None:
-                loss = loss + self.body_loss_weight * F.cross_entropy(
-                    body_logits.float(), body_labels, ignore_index=IGNORE_INDEX
-                )
+                ce_body = F.cross_entropy(body_logits.float(), body_labels, ignore_index=IGNORE_INDEX, reduction="sum")
+                loss = loss + self.body_loss_weight * (ce_body / (body_labels != IGNORE_INDEX).sum().clamp_min(1))
         if self.color_loss_weight > 0 and color_logits is not None and color_labels is not None:
-            if bool((color_labels != IGNORE_INDEX).any()):
-                loss = loss + self.color_loss_weight * F.cross_entropy(
-                    color_logits.float(), color_labels, ignore_index=IGNORE_INDEX
-                )
+            ce_color = F.cross_entropy(color_logits.float(), color_labels, ignore_index=IGNORE_INDEX, reduction="sum")
+            loss = loss + self.color_loss_weight * (ce_color / (color_labels != IGNORE_INDEX).sum().clamp_min(1))
         return loss
 
 
@@ -317,7 +319,7 @@ class ModelEMA:
 class PlatesManiaDataset(Dataset):
     def __init__(self, df: pd.DataFrame, base_img_dir: Path, img_size: int = 512,
                  crop_top_pct: float = 0.15, crop_bottom_pct: float = 0.0, crop_jitter: float = 0.0,
-                 return_color: bool = False):
+                 return_color: bool = False, return_body: bool = False):
         col = "image_path" if "image_path" in df.columns else "image_rel_path"
         base_str = str(base_img_dir)
         strip_images = bool(base_str) and not os.path.isdir(os.path.join(base_str, "images"))
@@ -336,9 +338,15 @@ class PlatesManiaDataset(Dataset):
         self.paths = paths
         self.labels = df["label"].values.astype(np.int64)
         self.return_color = return_color
+        self.return_body = return_body
         self.color_labels = (
             df["color_label"].values.astype(np.int64)
             if "color_label" in df.columns
+            else np.full(len(df), IGNORE_INDEX, dtype=np.int64)
+        )
+        self.body_labels = (
+            df["body_label"].values.astype(np.int64)
+            if "body_label" in df.columns
             else np.full(len(df), IGNORE_INDEX, dtype=np.int64)
         )
         self.img_size = img_size
@@ -358,20 +366,26 @@ class PlatesManiaDataset(Dataset):
             bottom = max(top + 10, int(h * (1.0 - jitter_fraction(self.crop_bottom_pct, self.crop_jitter))))
             cropped = img[:, top:bottom, :]
             out_img = resize_uint8(cropped, self.img_size)
+            if self.return_body and self.return_color:
+                return out_img, self.labels[idx], self.body_labels[idx], self.color_labels[idx]
+            if self.return_body:
+                return out_img, self.labels[idx], self.body_labels[idx]
             if self.return_color:
                 return out_img, self.labels[idx], self.color_labels[idx]
             return out_img, self.labels[idx]
         except Exception as e:
             print(f"[WARN] Failed to load image {path}: {e}", file=sys.stderr, flush=True)
             z = torch.zeros((3, self.img_size, self.img_size), dtype=torch.uint8)
-            if self.return_color:
+            if self.return_body and self.return_color:
+                return z, IGNORE_INDEX, IGNORE_INDEX, IGNORE_INDEX
+            if self.return_body or self.return_color:
                 return z, IGNORE_INDEX, IGNORE_INDEX
             return z, IGNORE_INDEX
 
 
 class ExternalMergedDataset(Dataset):
     def __init__(self, df: pd.DataFrame, img_size: int = 512, crop_bottom_pct: float = 0.0, crop_jitter: float = 0.0,
-                 base_img_dir: Optional[Path] = None, return_color: bool = False):
+                 base_img_dir: Optional[Path] = None, return_color: bool = False, return_body: bool = False):
         if base_img_dir is None:
             try:
                 import paths as _paths
@@ -393,9 +407,15 @@ class ExternalMergedDataset(Dataset):
         self.paths = np.array(resolved_paths)
         self.labels = df["label"].values.astype(np.int64)
         self.return_color = return_color
+        self.return_body = return_body
         self.color_labels = (
             df["color_label"].values.astype(np.int64)
             if "color_label" in df.columns
+            else np.full(len(df), IGNORE_INDEX, dtype=np.int64)
+        )
+        self.body_labels = (
+            df["body_label"].values.astype(np.int64)
+            if "body_label" in df.columns
             else np.full(len(df), IGNORE_INDEX, dtype=np.int64)
         )
         self.img_size = img_size
@@ -425,13 +445,19 @@ class ExternalMergedDataset(Dataset):
                 bottom_h = max(20, int(h * (1.0 - jitter_fraction(self.crop_bottom_pct, self.crop_jitter))))
                 cropped = img[:, :bottom_h, :]
             out_img = resize_uint8(cropped, self.img_size)
+            if self.return_body and self.return_color:
+                return out_img, self.labels[idx], self.body_labels[idx], self.color_labels[idx]
+            if self.return_body:
+                return out_img, self.labels[idx], self.body_labels[idx]
             if self.return_color:
                 return out_img, self.labels[idx], self.color_labels[idx]
             return out_img, self.labels[idx]
         except Exception as e:
             print(f"[WARN] Failed to load image {path}: {e}", file=sys.stderr, flush=True)
             z = torch.zeros((3, self.img_size, self.img_size), dtype=torch.uint8)
-            if self.return_color:
+            if self.return_body and self.return_color:
+                return z, IGNORE_INDEX, IGNORE_INDEX, IGNORE_INDEX
+            if self.return_body or self.return_color:
                 return z, IGNORE_INDEX, IGNORE_INDEX
             return z, IGNORE_INDEX
 
@@ -472,11 +498,15 @@ class VMMRNet(nn.Module):
 
     def __init__(self, backbone: nn.Module, pool: str = "gap", make_gating: str = "none",
                  make_proj: Optional[torch.Tensor] = None, body_head: bool = False, num_body_types: int = 8,
-                 color_tap_idx: Optional[int] = None, num_colors: int = 10):
+                 color_tap_idx: Optional[int] = None, num_colors: int = 10,
+                 body_tap_idx: Optional[int] = None, body_pool: str = "gap", body_cosine_scale: float = 0.0):
         super().__init__()
         self.features, self.classifier = backbone.features, backbone.classifier
         self.pool, self.make_gating, self.body_head = pool, make_gating, body_head
         self.color_tap_idx, self.num_colors = color_tap_idx, num_colors
+        self.body_tap_idx = body_tap_idx if body_head else None
+        self.body_pool = body_pool
+        self.body_cosine_scale = float(body_cosine_scale)
         n_cls, dim = self.classifier[1].weight.shape
         if pool == "gem":
             self.gem_p = nn.Parameter(torch.tensor(3.0))
@@ -488,6 +518,14 @@ class VMMRNet(nn.Module):
             self.register_buffer("make_proj", make_proj.float().clone())
         if body_head:
             self.body_fc = nn.Linear(dim, num_body_types)
+            if self.body_tap_idx is not None:
+                if not (0 <= self.body_tap_idx < len(self.features) - 1):
+                    raise ValueError(f"body_tap_idx must be in [0, {len(self.features) - 2}], got {self.body_tap_idx}")
+                self.body_tail = copy.deepcopy(self.features[self.body_tap_idx + 1 :])
+                for prm in self.body_tail.parameters():
+                    prm.requires_grad = True
+                if self.body_pool == "gem":
+                    self.body_gem_p = nn.Parameter(torch.tensor(3.0))
         if color_tap_idx is not None:
             if not (0 <= color_tap_idx < len(self.features) - 1):
                 raise ValueError(f"color_tap_idx must be in [0, {len(self.features) - 2}], got {color_tap_idx}")
@@ -515,24 +553,73 @@ class VMMRNet(nn.Module):
             logits = logits + (self.beta * log_pm).to(logits.dtype)
         return logits, make_logits
 
+    def _pool_body(self, f: torch.Tensor) -> torch.Tensor:
+        if self.body_pool == "gem":
+            p = self.body_gem_p.clamp(1.0, 8.0)
+            g = F.adaptive_avg_pool2d(f.float().clamp_min(1e-6).pow(p), (1, 1)).pow(1.0 / p)
+            return torch.flatten(g, 1).to(f.dtype)
+        return torch.flatten(F.adaptive_avg_pool2d(f, (1, 1)), 1)
+
+    def _body_logits(self, e_body: torch.Tensor) -> torch.Tensor:
+        if self.body_cosine_scale > 0.0:
+            en = F.normalize(e_body.float(), p=2, dim=-1)
+            wn = F.normalize(self.body_fc.weight.float(), p=2, dim=-1)
+            return self.body_cosine_scale * F.linear(en, wn)
+        return self.body_fc(e_body)
+
+    def _forward_features_all(self, x: torch.Tensor):
+        c_tap = self.color_tap_idx
+        b_tap = self.body_tap_idx
+        if c_tap is None and b_tap is None:
+            return self.features(x), None, None
+        taps = [t for t in (c_tap, b_tap) if t is not None]
+        max_tap = max(taps)
+        tap_c = tap_b = None
+        h = x
+        for idx in range(max_tap + 1):
+            h = self.features[idx](h)
+            if idx == c_tap:
+                tap_c = h
+            if idx == b_tap:
+                tap_b = h
+        f_main = self.features[max_tap + 1 :](h)
+        color_logits = None
+        if tap_c is not None:
+            f_color = self.color_tail(tap_c)
+            c_emb = torch.flatten(F.adaptive_avg_pool2d(f_color, (1, 1)), 1)
+            color_logits = self.color_fc(c_emb)
+        f_body = self.body_tail(tap_b) if tap_b is not None else None
+        return f_main, color_logits, f_body
+
     def _forward_features(self, x: torch.Tensor):
-        if self.color_tap_idx is None:
-            return self.features(x), None
-        tap = self.features[: self.color_tap_idx + 1](x)
-        f_main = self.features[self.color_tap_idx + 1 :](tap)
-        f_color = self.color_tail(tap)
-        c_emb = torch.flatten(F.adaptive_avg_pool2d(f_color, (1, 1)), 1)
-        return f_main, self.color_fc(c_emb)
+        f_main, color_logits, _ = self._forward_features_all(x)
+        return f_main, color_logits
+
+    def forward_body_train(self, x: torch.Tensor) -> torch.Tensor:
+        """Fast frozen-stub forward: runs frozen stem under no_grad, then trainable body branch only."""
+        if not self.body_head:
+            raise RuntimeError("forward_body_train requires body_head=True")
+        if self.body_tap_idx is None:
+            with torch.no_grad():
+                f_main = self.features(x)
+                e = self._pool(f_main)
+            return self._body_logits(e)
+        with torch.no_grad():
+            tap_b = self.features[: self.body_tap_idx + 1](x)
+        f_body = self.body_tail(tap_b)
+        e_body = self._pool_body(f_body)
+        return self._body_logits(e_body)
 
     def forward_train(self, x: torch.Tensor):
         """Returns (logits, make_logits[, body_logits][, color_logits]) depending on enabled heads."""
-        f_main, color_logits = self._forward_features(x)
+        f_main, color_logits, f_body = self._forward_features_all(x)
         e = self._pool(f_main)
         logits, make_logits = self._heads(e)
-        if self.body_head and self.color_tap_idx is not None:
-            return logits, make_logits, self.body_fc(e), color_logits
         if self.body_head:
-            return logits, make_logits, self.body_fc(e)
+            body_logits = self._body_logits(self._pool_body(f_body) if f_body is not None else e)
+            if self.color_tap_idx is not None:
+                return logits, make_logits, body_logits, color_logits
+            return logits, make_logits, body_logits
         if self.color_tap_idx is not None:
             return logits, make_logits, color_logits
         return logits, make_logits
@@ -541,14 +628,15 @@ class VMMRNet(nn.Module):
         return self.forward_train(x)[0]
 
     def forward_export(self, x: torch.Tensor):
-        features, color_logits = self._forward_features(x)
+        features, color_logits, f_body = self._forward_features_all(x)
         e = self._pool(features)
         logits, _ = self._heads(e)
         class_maps = F.conv2d(features, self.classifier[1].weight[:, :, None, None])
-        if self.body_head and self.color_tap_idx is not None:
-            return logits, self.body_fc(e), color_logits, e, class_maps
         if self.body_head:
-            return logits, self.body_fc(e), e, class_maps
+            body_logits = self._body_logits(self._pool_body(f_body) if f_body is not None else e)
+            if self.color_tap_idx is not None:
+                return logits, body_logits, color_logits, e, class_maps
+            return logits, body_logits, e, class_maps
         if self.color_tap_idx is not None:
             return logits, color_logits, e, class_maps
         return logits, e, class_maps
@@ -557,17 +645,36 @@ class VMMRNet(nn.Module):
 def create_vmmr_model(num_classes: int, dropout: float = 0.25, unfreeze_layers: int = 5, pool: str = "gap",
                       make_gating: str = "none", class_to_idx: Optional[Dict[str, int]] = None,
                       body_head: bool = False, num_body_types: int = 8,
-                      color_tap_idx: Optional[int] = None, num_colors: int = 10) -> VMMRNet:
+                      color_tap_idx: Optional[int] = None, num_colors: int = 10,
+                      body_tap_idx: Optional[int] = None, body_pool: str = "gap",
+                      body_cosine_scale: float = 0.0) -> VMMRNet:
     backbone = create_model(num_classes, dropout, unfreeze_layers)
     make_proj = build_make_proj(class_to_idx) if (make_gating != "none" and class_to_idx) else None
     model = VMMRNet(backbone, pool, make_gating, make_proj, body_head=body_head, num_body_types=num_body_types,
-                    color_tap_idx=color_tap_idx, num_colors=num_colors)
-    for name in ("gem_p", "make_fc", "beta", "body_fc", "color_tail", "color_fc"):
+                    color_tap_idx=color_tap_idx, num_colors=num_colors,
+                    body_tap_idx=body_tap_idx, body_pool=body_pool, body_cosine_scale=body_cosine_scale)
+    for name in ("gem_p", "make_fc", "beta", "body_fc", "body_tail", "body_gem_p", "color_tail", "color_fc"):
         mod = getattr(model, name, None)
         if mod is not None:
             for prm in (mod.parameters() if isinstance(mod, nn.Module) else [mod]):
                 prm.requires_grad = True
     return model
+
+
+def freeze_all_except_body_branch(model: VMMRNet) -> None:
+    """Freeze entire backbone/MM/color stub; keep only body_tail (if any), body_gem_p (if any), and body_fc trainable."""
+    for p in model.parameters():
+        p.requires_grad = False
+    for name in ("body_tail", "body_gem_p", "body_fc"):
+        mod = getattr(model, name, None)
+        if mod is not None:
+            for prm in (mod.parameters() if isinstance(mod, nn.Module) else [mod]):
+                prm.requires_grad = True
+    model.eval()
+    for name in ("body_tail", "body_fc"):
+        mod = getattr(model, name, None)
+        if mod is not None:
+            mod.train()
 
 
 def model_cfg_of(model: VMMRNet, img_size: int, dropout: float, unfreeze_layers: int) -> dict:
@@ -577,7 +684,10 @@ def model_cfg_of(model: VMMRNet, img_size: int, dropout: float, unfreeze_layers:
             "body_head": model.body_head,
             "num_body_types": (model.body_fc.out_features if model.body_head else 0),
             "color_tap_idx": model.color_tap_idx,
-            "num_colors": (model.num_colors if model.color_tap_idx is not None else 0)}
+            "num_colors": (model.num_colors if model.color_tap_idx is not None else 0),
+            "body_tap_idx": model.body_tap_idx,
+            "body_pool": model.body_pool,
+            "body_cosine_scale": model.body_cosine_scale}
 
 
 def load_vmmr_from_pt(path, device="cpu") -> VMMRNet:
@@ -588,7 +698,9 @@ def load_vmmr_from_pt(path, device="cpu") -> VMMRNet:
     proj = torch.zeros(cfg["num_classes"], cfg["num_makes"]) if cfg.get("make_gating", "none") != "none" else None
     model = VMMRNet(backbone, cfg.get("pool", "gap"), cfg.get("make_gating", "none"), proj,
                     body_head=cfg.get("body_head", False), num_body_types=cfg.get("num_body_types", 8),
-                    color_tap_idx=cfg.get("color_tap_idx", None), num_colors=cfg.get("num_colors", 10))
+                    color_tap_idx=cfg.get("color_tap_idx", None), num_colors=cfg.get("num_colors", 10),
+                    body_tap_idx=cfg.get("body_tap_idx", None), body_pool=cfg.get("body_pool", "gap"),
+                    body_cosine_scale=cfg.get("body_cosine_scale", 0.0))
     model.load_state_dict(ck["state_dict"])
     return model.to(device).eval()
 
@@ -620,17 +732,18 @@ def load_warm_start_weights(
     if "gem_p" in src_sd and "gem_p" in dst_sd:
         dst_sd["gem_p"].copy_(src_sd["gem_p"])
 
-    # Initialize branched color_tail from source features[color_tap_idx + 1:] if not already in src_sd
-    if getattr(model, "color_tap_idx", None) is not None:
-        prefix = f"features."
-        tap_start = model.color_tap_idx + 1
-        for k, v in dst_sd.items():
-            if k.startswith("color_tail.") and k not in src_sd:
-                parts = k.split(".", 2)
-                if len(parts) == 3 and parts[1].isdigit():
-                    src_feat_k = f"{prefix}{tap_start + int(parts[1])}.{parts[2]}"
-                    if src_feat_k in src_sd and src_sd[src_feat_k].shape == v.shape:
-                        v.copy_(src_sd[src_feat_k])
+    # Initialize branched color_tail / body_tail from source features[tap + 1:] if not already in src_sd
+    for tail_name, tap_attr in (("color_tail", "color_tap_idx"), ("body_tail", "body_tap_idx")):
+        tap_idx = getattr(model, tap_attr, None)
+        if tap_idx is not None:
+            tap_start = tap_idx + 1
+            for k, v in dst_sd.items():
+                if k.startswith(f"{tail_name}.") and k not in src_sd:
+                    parts = k.split(".", 2)
+                    if len(parts) == 3 and parts[1].isdigit():
+                        src_feat_k = f"features.{tap_start + int(parts[1])}.{parts[2]}"
+                        if src_feat_k in src_sd and src_sd[src_feat_k].shape == v.shape:
+                            v.copy_(src_sd[src_feat_k])
 
     matched_cls = 0
     if "classifier.1.weight" in src_sd and "classifier.1.weight" in dst_sd:
@@ -672,25 +785,29 @@ def load_warm_start_weights(
 
 def build_param_groups(model: VMMRNet, backbone_lr: float, head_lr: float, layer_lr_decay: float = 1.0):
     """AdamW param groups. layer_lr_decay=1 -> one backbone group (the original behaviour); otherwise block i of
-    features (and color_tail if present) gets backbone_lr * decay**(n_blocks-1-i), so shallow blocks move less."""
+    features (and color_tail / body_tail if present) gets backbone_lr * decay**(n_blocks-1-i), so shallow blocks move less."""
     head = [p for n, p in model.named_parameters()
-            if not n.startswith(("features.", "color_tail.")) and p.requires_grad]
+            if not n.startswith(("features.", "color_tail.", "body_tail.")) and p.requires_grad]
     if layer_lr_decay == 1.0:
         bb_params = [p for p in model.features.parameters() if p.requires_grad]
-        if getattr(model, "color_tail", None) is not None:
-            bb_params += [p for p in model.color_tail.parameters() if p.requires_grad]
-        groups = [{"params": bb_params, "lr": backbone_lr}]
+        for tail_name in ("color_tail", "body_tail"):
+            tail_mod = getattr(model, tail_name, None)
+            if tail_mod is not None:
+                bb_params += [p for p in tail_mod.parameters() if p.requires_grad]
+        groups = [{"params": bb_params, "lr": backbone_lr}] if bb_params else []
     else:
         n = len(model.features)
         groups = [{"params": [p for p in blk.parameters() if p.requires_grad],
                    "lr": backbone_lr * layer_lr_decay ** (n - 1 - i)} for i, blk in enumerate(model.features)]
-        if getattr(model, "color_tail", None) is not None:
-            tap_start = model.color_tap_idx + 1
-            groups += [{"params": [p for p in blk.parameters() if p.requires_grad],
-                        "lr": backbone_lr * layer_lr_decay ** (n - 1 - (tap_start + j))}
-                       for j, blk in enumerate(model.color_tail)]
+        for tail_name, tap_attr in (("color_tail", "color_tap_idx"), ("body_tail", "body_tap_idx")):
+            tail_mod = getattr(model, tail_name, None)
+            if tail_mod is not None:
+                tap_start = getattr(model, tap_attr) + 1
+                groups += [{"params": [p for p in blk.parameters() if p.requires_grad],
+                            "lr": backbone_lr * layer_lr_decay ** (n - 1 - (tap_start + j))}
+                           for j, blk in enumerate(tail_mod)]
         groups = [g for g in groups if g["params"]]
-    return groups + [{"params": head, "lr": head_lr}]
+    return groups + ([{"params": head, "lr": head_lr}] if head else [])
 
 
 def build_val_transform():
