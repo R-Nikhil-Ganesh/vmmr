@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-MOBILENET_DIR = SCRIPT_DIR.parent
+MOBILENET_DIR = SCRIPT_DIR.parent.parent.parent
 sys.path.insert(0, str(MOBILENET_DIR))
 sys.path.insert(0, str(SCRIPT_DIR))
 

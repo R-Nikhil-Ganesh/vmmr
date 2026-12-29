@@ -19,7 +19,7 @@ from taxonomy import BODY_TYPE_TO_IDX, BODY_TYPES, NUM_BODY_TYPES, normalize_bod
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-MOBILENET_DIR = SCRIPT_DIR.parent
+MOBILENET_DIR = SCRIPT_DIR.parent.parent.parent
 DEFAULT_LABEL_MAP = MOBILENET_DIR / "run6" / "label_map_final.json"
 DEFAULT_OUT_DIR = SCRIPT_DIR / "data"
 

@@ -17,7 +17,7 @@ import numpy as np
 import torch
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-MOBILENET_DIR = SCRIPT_DIR.parent
+MOBILENET_DIR = SCRIPT_DIR.parent.parent.parent
 COLOR_DIR = MOBILENET_DIR / "color_distillation"
 if str(COLOR_DIR) not in sys.path:
     sys.path.insert(0, str(COLOR_DIR))
