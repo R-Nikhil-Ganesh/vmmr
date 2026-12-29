@@ -39,7 +39,7 @@ sys.path.insert(0, str(MOBILENET_DIR))
 sys.path.insert(0, str(MOBILENET_DIR / "run6" / "train"))
 
 import paths
-from body_type.taxonomy import BODY_TYPES, BODY_TYPE_TO_IDX
+from annotations.body_type.class_wise.taxonomy import BODY_TYPES, BODY_TYPE_TO_IDX
 from train_mobilenet_v2_run6 import COLOR_10_LIST, COLOR_10_TO_IDX, QWEN13_TO_COLOR10, _collect_colour_folder
 
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32).reshape(1, 3, 1, 1)
@@ -291,6 +291,7 @@ def main():
     parser = argparse.ArgumentParser(description="Full test suite for Run 6 Improved vs MMC_MNv2_1235")
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--num-workers", type=int, default=10)
+    parser.add_argument("--color-only", action="store_true", help="Skip Make/Model/Body evals and reuse existing JSON results")
     args = parser.parse_args()
 
     out_dir = MOBILENET_DIR / "run6" / "output_run6" / "stage3_multitask"
@@ -304,7 +305,7 @@ def main():
     mmc_onnx = mmc_dir / "OUTPUTS" / "mmc_mnv2_1235.onnx"
 
     lmap = json.loads((MOBILENET_DIR / "label_map_1235.json").read_text())
-    bmap = json.loads((MOBILENET_DIR / "body_type" / "data" / "body_type_map_1235.json").read_text())["class_to_body_type"]
+    bmap = json.loads((MOBILENET_DIR / "annotations" / "body_type" / "class_wise" / "data" / "body_type_map_1235.json").read_text())["class_to_body_type"]
     mmc_lmap = json.loads((mmc_dir / "REPORTS" / "label_map_1235.json").read_text())
     assert lmap["class_to_idx"] == mmc_lmap["class_to_idx"]
 
@@ -313,14 +314,18 @@ def main():
     s3_lmap = json.loads((out_dir / "models" / "label_map.json").read_text())
     s3_proj_13_to_10 = build_color_projection(s3_lmap["idx_to_color"]) if s3_lmap.get("num_color_classes") == 13 else None
 
-    results = {
-        "latency": {
-            "run6_improved_stage3": benchmark_latency(s3_onnx),
-            "mmc_mnv2_1235": benchmark_latency(mmc_onnx),
-        },
-        "make_model_body": {},
-        "color": {},
-    }
+    if args.color_only and out_json.is_file():
+        results = json.loads(out_json.read_text(encoding="utf-8"))
+        results.setdefault("color", {})
+    else:
+        results = {
+            "latency": {
+                "run6_improved_stage3": benchmark_latency(s3_onnx),
+                "mmc_mnv2_1235": benchmark_latency(mmc_onnx),
+            },
+            "make_model_body": {},
+            "color": {},
+        }
 
     def _save():
         out_json.write_text(json.dumps(results, indent=2), encoding="utf-8")
@@ -330,86 +335,89 @@ def main():
     pm_root = Path(paths.PM_IMG_DIR)
     ext_root = Path(paths.EXT_DATASETS_DIR)
     arch_ext_root = Path(paths.ECON_ROOT) / "data_archive" / "external"
+    if not arch_ext_root.is_dir():
+        arch_ext_root = Path("/mnt/HDD_Backup/data_archive/external")
     ext_file_map = {f: os.path.join(r, f) for r, _, fs in os.walk(ext_root) for f in fs if f.endswith((".jpg", ".jpeg", ".png"))}
 
-    # 1. PlatesMania Test (109,340)
-    print("\n=== [1/6] PlatesMania Test (109,340) ===")
-    pm_df = pd.read_csv(paths.PM_MANIFEST_CSV)
-    pm_test = pm_df[pm_df["split"] == "test"].reset_index(drop=True)
-    pm_items_r6, pm_items_mmc = [], []
-    for rel, lbl in zip(pm_test["image_rel_path"], pm_test["label"]):
-        p = str(pm_root / str(rel).removeprefix("images/"))
-        pm_items_r6.append((p, int(lbl), 0.15, 0.0))
-        pm_items_mmc.append((p, int(lbl), 0.0, 0.0))
+    if not args.color_only:
+        # 1. PlatesMania Test (109,340)
+        print("\n=== [1/6] PlatesMania Test (109,340) ===")
+        pm_df = pd.read_csv(paths.PM_MANIFEST_CSV)
+        pm_test = pm_df[pm_df["split"] == "test"].reset_index(drop=True)
+        pm_items_r6, pm_items_mmc = [], []
+        for rel, lbl in zip(pm_test["image_rel_path"], pm_test["label"]):
+            p = str(pm_root / str(rel).removeprefix("images/"))
+            pm_items_r6.append((p, int(lbl), 0.15, 0.0))
+            pm_items_mmc.append((p, int(lbl), 0.0, 0.0))
 
-    r_s1_pm, _, _, _ = eval_mm_body_model(s1_onnx, pm_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)
-    r_s3_pm, _, _, _ = eval_mm_body_model(s3_onnx, pm_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)
-    r_mmc_pm, _, _, _ = eval_mm_body_model(mmc_onnx, pm_items_mmc, "mmc", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)
-    results["make_model_body"]["platesmania_test"] = {
-        "run6_improved_stage1": r_s1_pm,
-        "run6_improved_stage3": r_s3_pm,
-        "mmc_mnv2_1235": r_mmc_pm,
-    }
-    _save()
-    print(f"  Stage1: Model={r_s1_pm['model_top1_acc']:.2f}% Make={r_s1_pm['make_acc']:.2f}% Body={r_s1_pm['body_acc']:.2f}%")
-    print(f"  Stage3: Model={r_s3_pm['model_top1_acc']:.2f}% Make={r_s3_pm['make_acc']:.2f}% Body={r_s3_pm['body_acc']:.2f}%")
-    print(f"  MMC   : Model={r_mmc_pm['model_top1_acc']:.2f}% Make={r_mmc_pm['make_acc']:.2f}%")
-
-    # 2. Run 6 Improved External Test (43,620 across 7 sources)
-    print("\n=== [2/6] Run 6 Improved External Test (43,620) ===")
-    ext_df = pd.read_csv(MOBILENET_DIR / "run6" / "splits_1235models" / "test.csv")
-    ext_items_r6, ext_items_mmc, ext_sources = [], [], []
-    for rel, lbl, bx1, src in zip(ext_df["image_path"], ext_df["label"], ext_df["bbox_x1"], ext_df["source"]):
-        abs_p = str(ext_root / str(rel).lstrip("/"))
-        bot = 0.05 if int(bx1) < 0 else 0.0
-        ext_items_r6.append((abs_p, int(lbl), 0.0, bot))
-        ext_items_mmc.append((abs_p, int(lbl), 0.0, 0.0))
-        ext_sources.append(str(src))
-
-    r_s1_ext, _, _, _ = eval_mm_body_model(s1_onnx, ext_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers, sources=ext_sources)
-    r_s3_ext, yt_ext, p1_ext, mk_ext = eval_mm_body_model(s3_onnx, ext_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers, sources=ext_sources)
-    r_mmc_ext, _, _, _ = eval_mm_body_model(mmc_onnx, ext_items_mmc, "mmc", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers, sources=ext_sources)
-    results["make_model_body"]["external_test_43k"] = {
-        "run6_improved_stage1": r_s1_ext,
-        "run6_improved_stage3": r_s3_ext,
-        "mmc_mnv2_1235": r_mmc_ext,
-    }
-    _save()
-    print(f"  Stage1: Model={r_s1_ext['model_top1_acc']:.2f}% Make={r_s1_ext['make_acc']:.2f}% Body={r_s1_ext['body_acc']:.2f}%")
-    print(f"  Stage3: Model={r_s3_ext['model_top1_acc']:.2f}% Make={r_s3_ext['make_acc']:.2f}% Body={r_s3_ext['body_acc']:.2f}%")
-    print(f"  MMC   : Model={r_mmc_ext['model_top1_acc']:.2f}% Make={r_mmc_ext['make_acc']:.2f}%")
-
-    # Save classwise make & model CSVs on External Test
-    idx_to_class = {v: k for k, v in lmap["class_to_idx"].items()}
-    mk_true_ext = class_to_make[yt_ext]
-    make_rows = []
-    for mi, mname in enumerate(makes):
-        m = mk_true_ext == mi
-        if m.any():
-            make_rows.append({"make": mname, "n": int(m.sum()), "make_acc": round(float((mk_ext[m] == mi).mean() * 100.0), 2), "model_top1": round(float((p1_ext[m] == yt_ext[m]).mean() * 100.0), 2)})
-    pd.DataFrame(make_rows).sort_values("make_acc").to_csv(reports_dir / "classwise_make_acc_external.csv", index=False)
-
-    cls_rows = []
-    for ci in range(len(idx_to_class)):
-        m = yt_ext == ci
-        if m.any():
-            cls_rows.append({"class_name": idx_to_class[ci], "n": int(m.sum()), "top1_acc": round(float((p1_ext[m] == ci).mean() * 100.0), 2)})
-    pd.DataFrame(cls_rows).sort_values("top1_acc").to_csv(reports_dir / "classwise_model_acc_external.csv", index=False)
-
-    # 3. MMC PlatesMania & External Test Splits
-    print("\n=== [3/6] MMC_MNv2_1235 Test Splits (164,585 PM + 43,489 EXT) ===")
-    mmc_df = pd.read_csv(mmc_dir / "splits" / "test.csv")
-    for dom in ("platesmania", "external"):
-        sub = mmc_df[mmc_df["domain"] == dom]
-        top_p = 0.15 if dom == "platesmania" else 0.0
-        bot_p = 0.05 if dom == "external" else 0.0
-        it_r6 = [(str(p), int(lbl), top_p, bot_p) for p, lbl in zip(sub["image_path"], sub["model_label"])]
-        it_mmc = [(str(p), int(lbl), 0.0, 0.0) for p, lbl in zip(sub["image_path"], sub["model_label"])]
-        r_s3 = eval_mm_body_model(s3_onnx, it_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)[0]
-        r_mm = eval_mm_body_model(mmc_onnx, it_mmc, "mmc", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)[0]
-        results["make_model_body"][f"mmc_{dom}_test"] = {"run6_improved_stage3": r_s3, "mmc_mnv2_1235": r_mm}
+        r_s1_pm, _, _, _ = eval_mm_body_model(s1_onnx, pm_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)
+        r_s3_pm, _, _, _ = eval_mm_body_model(s3_onnx, pm_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)
+        r_mmc_pm, _, _, _ = eval_mm_body_model(mmc_onnx, pm_items_mmc, "mmc", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)
+        results["make_model_body"]["platesmania_test"] = {
+            "run6_improved_stage1": r_s1_pm,
+            "run6_improved_stage3": r_s3_pm,
+            "mmc_mnv2_1235": r_mmc_pm,
+        }
         _save()
-        print(f"  MMC {dom:11s} -> Run6 Improved: Model={r_s3['model_top1_acc']:.2f}% Make={r_s3['make_acc']:.2f}% Body={r_s3['body_acc']:.2f}% | MMC: Model={r_mm['model_top1_acc']:.2f}% Make={r_mm['make_acc']:.2f}%")
+        print(f"  Stage1: Model={r_s1_pm['model_top1_acc']:.2f}% Make={r_s1_pm['make_acc']:.2f}% Body={r_s1_pm['body_acc']:.2f}%")
+        print(f"  Stage3: Model={r_s3_pm['model_top1_acc']:.2f}% Make={r_s3_pm['make_acc']:.2f}% Body={r_s3_pm['body_acc']:.2f}%")
+        print(f"  MMC   : Model={r_mmc_pm['model_top1_acc']:.2f}% Make={r_mmc_pm['make_acc']:.2f}%")
+
+        # 2. Run 6 Improved External Test (43,620 across 7 sources)
+        print("\n=== [2/6] Run 6 Improved External Test (43,620) ===")
+        ext_df = pd.read_csv(MOBILENET_DIR / "run6" / "splits_1235models" / "test.csv")
+        ext_items_r6, ext_items_mmc, ext_sources = [], [], []
+        for rel, lbl, bx1, src in zip(ext_df["image_path"], ext_df["label"], ext_df["bbox_x1"], ext_df["source"]):
+            abs_p = str(ext_root / str(rel).lstrip("/"))
+            bot = 0.05 if int(bx1) < 0 else 0.0
+            ext_items_r6.append((abs_p, int(lbl), 0.0, bot))
+            ext_items_mmc.append((abs_p, int(lbl), 0.0, 0.0))
+            ext_sources.append(str(src))
+
+        r_s1_ext, _, _, _ = eval_mm_body_model(s1_onnx, ext_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers, sources=ext_sources)
+        r_s3_ext, yt_ext, p1_ext, mk_ext = eval_mm_body_model(s3_onnx, ext_items_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers, sources=ext_sources)
+        r_mmc_ext, _, _, _ = eval_mm_body_model(mmc_onnx, ext_items_mmc, "mmc", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers, sources=ext_sources)
+        results["make_model_body"]["external_test_43k"] = {
+            "run6_improved_stage1": r_s1_ext,
+            "run6_improved_stage3": r_s3_ext,
+            "mmc_mnv2_1235": r_mmc_ext,
+        }
+        _save()
+        print(f"  Stage1: Model={r_s1_ext['model_top1_acc']:.2f}% Make={r_s1_ext['make_acc']:.2f}% Body={r_s1_ext['body_acc']:.2f}%")
+        print(f"  Stage3: Model={r_s3_ext['model_top1_acc']:.2f}% Make={r_s3_ext['make_acc']:.2f}% Body={r_s3_ext['body_acc']:.2f}%")
+        print(f"  MMC   : Model={r_mmc_ext['model_top1_acc']:.2f}% Make={r_mmc_ext['make_acc']:.2f}%")
+
+        # Save classwise make & model CSVs on External Test
+        idx_to_class = {v: k for k, v in lmap["class_to_idx"].items()}
+        mk_true_ext = class_to_make[yt_ext]
+        make_rows = []
+        for mi, mname in enumerate(makes):
+            m = mk_true_ext == mi
+            if m.any():
+                make_rows.append({"make": mname, "n": int(m.sum()), "make_acc": round(float((mk_ext[m] == mi).mean() * 100.0), 2), "model_top1": round(float((p1_ext[m] == yt_ext[m]).mean() * 100.0), 2)})
+        pd.DataFrame(make_rows).sort_values("make_acc").to_csv(reports_dir / "classwise_make_acc_external.csv", index=False)
+
+        cls_rows = []
+        for ci in range(len(idx_to_class)):
+            m = yt_ext == ci
+            if m.any():
+                cls_rows.append({"class_name": idx_to_class[ci], "n": int(m.sum()), "top1_acc": round(float((p1_ext[m] == ci).mean() * 100.0), 2)})
+        pd.DataFrame(cls_rows).sort_values("top1_acc").to_csv(reports_dir / "classwise_model_acc_external.csv", index=False)
+
+        # 3. MMC PlatesMania & External Test Splits
+        print("\n=== [3/6] MMC_MNv2_1235 Test Splits (164,585 PM + 43,489 EXT) ===")
+        mmc_df = pd.read_csv(mmc_dir / "splits" / "test.csv")
+        for dom in ("platesmania", "external"):
+            sub = mmc_df[mmc_df["domain"] == dom]
+            top_p = 0.15 if dom == "platesmania" else 0.0
+            bot_p = 0.05 if dom == "external" else 0.0
+            it_r6 = [(str(p), int(lbl), top_p, bot_p) for p, lbl in zip(sub["image_path"], sub["model_label"])]
+            it_mmc = [(str(p), int(lbl), 0.0, 0.0) for p, lbl in zip(sub["image_path"], sub["model_label"])]
+            r_s3 = eval_mm_body_model(s3_onnx, it_r6, "run6", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)[0]
+            r_mm = eval_mm_body_model(mmc_onnx, it_mmc, "mmc", makes, class_to_make, M_make, class_to_body, args.batch_size, args.num_workers)[0]
+            results["make_model_body"][f"mmc_{dom}_test"] = {"run6_improved_stage3": r_s3, "mmc_mnv2_1235": r_mm}
+            _save()
+            print(f"  MMC {dom:11s} -> Run6 Improved: Model={r_s3['model_top1_acc']:.2f}% Make={r_s3['make_acc']:.2f}% Body={r_s3['body_acc']:.2f}% | MMC: Model={r_mm['model_top1_acc']:.2f}% Make={r_mm['make_acc']:.2f}%")
 
     # 4. Color Benchmark A: CompCars CCTV Human GT (33,310)
     print("\n=== [4/6] CompCars CCTV Human GT (33,310) ===")

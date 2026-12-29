@@ -13,6 +13,7 @@ supporting both:
 import argparse
 import copy
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -34,7 +35,7 @@ if str(ROOT_MOBILENET_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_MOBILENET_DIR))
 
 import paths
-from body_type.taxonomy import BODY_TYPE_TO_IDX, NUM_BODY_TYPES
+from annotations.body_type.class_wise.taxonomy import BODY_TYPE_TO_IDX, NUM_BODY_TYPES
 from train_common import (
     IGNORE_INDEX,
     ColorFolderDataset,
@@ -154,13 +155,15 @@ def _collect_colour_folder(split_dir: Path, color_classes: int = 10) -> list[tup
 def _eval_color(model: nn.Module, loader: DataLoader, tf, device: torch.device) -> tuple[float, float]:
     model.eval()
     total_loss, correct, total = 0.0, 0, 0
+    use_amp = device.type == "cuda"
     for imgs, _, c_labels in loader:
         imgs = tf(imgs.to(device, non_blocking=True))
         c_labels = c_labels.to(device, non_blocking=True)
         valid = c_labels != IGNORE_INDEX
         if not bool(valid.any()):
             continue
-        _, color_logits = model._forward_features(imgs)
+        with torch.amp.autocast(device_type=device.type, enabled=use_amp):
+            _, color_logits = model._forward_features(imgs)
         loss = nn.functional.cross_entropy(color_logits.float(), c_labels, ignore_index=IGNORE_INDEX, reduction="sum")
         total_loss += float(loss.item())
         correct += int(((color_logits.argmax(1) == c_labels) & valid).sum().item())
@@ -176,7 +179,7 @@ def parse_args():
     parser.add_argument("--ext-splits-dir", default=str(RUN6_DIR / "splits_1235models"))
     parser.add_argument("--extra-splits-dir", default="", help="Optional extra folder splits (empty = exact 1,235 Run 5 split)")
     parser.add_argument("--label-map-path", default=str(ROOT_MOBILENET_DIR / "run5" / "output_run5" / "models" / "label_map.json"))
-    parser.add_argument("--body-type-map", default=str(ROOT_MOBILENET_DIR / "body_type" / "data" / "body_type_map_1235.json"))
+    parser.add_argument("--body-type-map", default=str(ROOT_MOBILENET_DIR / "annotations" / "body_type" / "class_wise" / "data" / "body_type_map_1235.json"))
     parser.add_argument("--output-dir", default=str(RUN6_DIR / "output_run6" / "stage1_mm"))
     parser.add_argument("--ext-fraction", type=float, default=0.2)
     parser.add_argument("--pm-crop-top-pct", type=float, default=0.15)
@@ -200,10 +203,12 @@ def parse_args():
     parser.add_argument("--color-loss-weight", type=float, default=0.5)
     parser.add_argument("--color-classes", type=int, choices=[10, 13], default=13)
     parser.add_argument("--no-color-jitter", action="store_true", help="Disable brightness/contrast/saturation jitter")
-    parser.add_argument("--annotations", default=str(ROOT_MOBILENET_DIR / "run3_letters_annotations.csv"))
+    parser.add_argument("--annotations", default=str(Path(paths.ANNOT_OUT_DIR) / "annotation_run3_updated" / "annotations.csv"))
     parser.add_argument("--colour-dataset", default=paths.COLOUR_DATASET_DIR)
     parser.add_argument("--warm-start-pt", default=str(Path(paths.ANNOT_OUT_DIR) / "run5" / "output_run5" / "models" / "mobilenet_v2_best.pt"))
     parser.add_argument("--warm-start-label-map", default=str(ROOT_MOBILENET_DIR / "run5" / "output_run5" / "models" / "label_map.json"))
+    parser.add_argument("--resume", default=None, help="Path to last_checkpoint.pt for exact mid-run resume")
+    parser.add_argument("--resume-auto", action="store_true", help="Auto-resume from output_dir/models/last_checkpoint.pt if present")
     parser.add_argument("--kd-ls-matrix", default=None)
     parser.add_argument("--kd-ls-alpha", type=float, default=0.1)
     parser.add_argument("--num-workers", type=int, default=8)
@@ -380,10 +385,6 @@ def main():
         num_colors=len(color_list),
     ).to(device)
 
-    if args.warm_start_pt and Path(args.warm_start_pt).exists():
-        src_map = _load_class_map(Path(args.warm_start_label_map)) if args.warm_start_label_map and Path(args.warm_start_label_map).exists() else None
-        load_warm_start_weights(model, Path(args.warm_start_pt), src_map, class_to_idx)
-
     param_groups = build_param_groups(model, args.backbone_lr, args.lr, args.layer_lr_decay)
     optimizer = torch.optim.AdamW(param_groups, weight_decay=1e-4, fused=(device.type == "cuda"))
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs, eta_min=1e-6)
@@ -407,11 +408,31 @@ def main():
     use_amp = device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
-    best_val, best_state, history = float("inf"), None, []
-    best_onnx_path = models_dir / "mobilenet_v2_best.onnx"
-    eval_model = model
+    start_epoch, best_val, best_state, history = 0, float("inf"), None, []
+    last_ckpt_path = models_dir / "last_checkpoint.pt"
+    resume_path = Path(args.resume) if args.resume else (last_ckpt_path if args.resume_auto and last_ckpt_path.is_file() else None)
+    if resume_path is not None and resume_path.is_file():
+        ck = torch.load(str(resume_path), map_location=device, weights_only=False)
+        model.load_state_dict(ck["model_state_dict"])
+        if ema is not None and ck.get("ema_state_dict") is not None:
+            ema.module.load_state_dict(ck["ema_state_dict"])
+            ema.updates = int(ck.get("ema_updates", 0))
+        optimizer.load_state_dict(ck["optimizer_state_dict"])
+        scheduler.load_state_dict(ck["scheduler_state_dict"])
+        if ck.get("scaler_state_dict") is not None:
+            scaler.load_state_dict(ck["scaler_state_dict"])
+        start_epoch = int(ck["epoch"]) + 1
+        best_val = float(ck.get("best_val", float("inf")))
+        history = list(ck.get("history", []))
+        print(f"[Resume] Loaded {resume_path} -> resuming at epoch {start_epoch + 1}/{args.epochs} (best_val={best_val:.4f})")
+    elif args.warm_start_pt and Path(args.warm_start_pt).exists():
+        src_map = _load_class_map(Path(args.warm_start_label_map)) if args.warm_start_label_map and Path(args.warm_start_label_map).exists() else None
+        load_warm_start_weights(model, Path(args.warm_start_pt), src_map, class_to_idx)
 
-    for epoch in range(args.epochs):
+    best_onnx_path = models_dir / "mobilenet_v2_best.onnx"
+    eval_model = ema.module if ema is not None else model
+
+    for epoch in range(start_epoch, args.epochs):
         set_train_mode(model, args.unfreeze_layers, args.freeze_bn_blocks)
         run_loss, correct, total = 0.0, 0, 0
         pbar = tqdm(train_loader, desc=f"Epoch {epoch + 1}/{args.epochs}")
@@ -472,8 +493,9 @@ def main():
                     v = b_lbls != IGNORE_INDEX
                     if not bool(v.any()):
                         continue
-                    out = eval_model(b_imgs)
-                    tl += float(criterion(out, b_lbls).item()) * int(v.sum().item())
+                    with torch.amp.autocast(device_type=device.type, enabled=use_amp):
+                        out = eval_model(b_imgs)
+                    tl += float(criterion(out.float(), b_lbls).item()) * int(v.sum().item())
                     cor += int(((out.argmax(1) == b_lbls) & v).sum().item())
                     tot += int(v.sum().item())
             return tl / max(1, tot), cor / max(1, tot)
@@ -510,8 +532,29 @@ def main():
             if args.save_pt:
                 save_pt_checkpoint(eval_model, models_dir / "mobilenet_v2_best.pt", model_cfg)
 
+        pd.DataFrame(history).to_csv(reports_dir / "training_history.csv", index=False)
+        tmp_ckpt = models_dir / "last_checkpoint.pt.tmp"
+        torch.save({
+            "epoch": epoch,
+            "model_state_dict": model.state_dict(),
+            "ema_state_dict": (ema.module.state_dict() if ema is not None else None),
+            "ema_updates": (ema.updates if ema is not None else 0),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "scheduler_state_dict": scheduler.state_dict(),
+            "scaler_state_dict": scaler.state_dict(),
+            "best_val": best_val,
+            "history": history,
+        }, str(tmp_ckpt))
+        os.replace(tmp_ckpt, last_ckpt_path)
+
+    best_pt_path = models_dir / "mobilenet_v2_best.pt"
     if best_state is not None:
         eval_model.load_state_dict(best_state)
+    elif best_pt_path.is_file():
+        ck_best = torch.load(str(best_pt_path), map_location=device, weights_only=False)
+        eval_model.load_state_dict(ck_best["state_dict"])
+
+    if best_val < float("inf"):
         metrics = {"best_val_loss_mean": best_val}
         if not use_color:
             for key, name in [("pm", "platesmania"), ("ext", "external")]:

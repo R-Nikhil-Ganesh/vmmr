@@ -10,14 +10,14 @@ STAGE1_DIR="${MOBILENET_DIR}/run6/output_run6/stage1_mm"
 PROBE_DIR="${MOBILENET_DIR}/run6/output_run6/color_probe"
 STAGE3_DIR="${MOBILENET_DIR}/run6/output_run6/stage3_multitask"
 LABEL_MAP_1235="${MOBILENET_DIR}/run5/output_run5/models/label_map.json"
-BODY_MAP_1235="${MOBILENET_DIR}/body_type/data/body_type_map_1235.json"
-ANNOTATIONS_CSV="${MOBILENET_DIR}/run3_letters_annotations.csv"
+BODY_MAP_1235="${MOBILENET_DIR}/annotations/body_type/class_wise/data/body_type_map_1235.json"
+ANNOTATIONS_CSV="${ANNOT_OUT_DIR}/annotation_run3_updated/annotations.csv"
 STAGE1_EPOCHS="${STAGE1_EPOCHS:-15}"
 STAGE3_EPOCHS="${STAGE3_EPOCHS:-15}"
 
 # Stage 0: Ensure 1,235-class body type map exists
 if [[ ! -f "${BODY_MAP_1235}" ]]; then
-  "${PYTHON_BIN}" "${MOBILENET_DIR}/body_type/build_body_type_map.py" --label-map "${LABEL_MAP_1235}"
+  "${PYTHON_BIN}" "${MOBILENET_DIR}/annotations/body_type/class_wise/build_body_type_map.py" --label-map "${LABEL_MAP_1235}"
 fi
 
 # Stage 1: Train Run 6 MM + Body Type on the exact 1,235-class split (comparable to Run 5)
@@ -72,6 +72,7 @@ fi
   --lr 2e-4 \
   --epochs "${STAGE3_EPOCHS}" \
   --save-pt \
+  --resume-auto \
   --output-dir "${STAGE3_DIR}"
 
 # Stage 4: Verify native 5-output ONNX

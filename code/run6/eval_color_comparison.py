@@ -14,6 +14,7 @@ Benchmarks:
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -112,13 +113,28 @@ def main():
     }
 
     # 1. CompCars CCTV Human GT
-    meta = pd.read_csv(Path(paths.EXT_DATASETS_DIR) / "external_metadata_51make.csv")
+    arch_ext_root = Path(paths.ECON_ROOT) / "data_archive" / "external"
+    if not arch_ext_root.is_dir():
+        arch_ext_root = Path("/mnt/HDD_Backup/data_archive/external")
+    meta_path = Path(paths.EXT_DATASETS_DIR) / "external_metadata_51make.csv"
+    if not meta_path.is_file():
+        meta_path = arch_ext_root / "external_metadata_51make.csv"
+    meta = pd.read_csv(meta_path)
     cc = meta[meta["color_label"] >= 0].copy()
-    cc_items = [
-        (resolve_image_path(p, "external"), int(lbl), 0.0, 0.05)
-        for p, lbl in zip(cc["image_path"], cc["color_label"])
-    ]
-    cc_items = [it for it in cc_items if Path(it[0]).is_file()]
+    ext_file_map = {
+        f: os.path.join(r, f)
+        for r, _, fs in os.walk(paths.EXT_DATASETS_DIR)
+        for f in fs
+        if f.endswith((".jpg", ".jpeg", ".png"))
+    }
+    cc_items = []
+    for p, lbl in zip(cc["image_path"], cc["color_label"]):
+        fn = Path(str(p)).name
+        rel = str(p).split("external_resized_512/", 1)[-1].lstrip("/")
+        if fn in ext_file_map:
+            cc_items.append((ext_file_map[fn], int(lbl), 0.0, 0.05))
+        elif (arch_ext_root / rel).is_file():
+            cc_items.append((str(arch_ext_root / rel), int(lbl), 0.0, 0.05))
 
     # 2. vCorR colour_dataset/test
     cd_raw = _collect_colour_folder(Path(paths.COLOUR_DATASET_DIR) / "test")

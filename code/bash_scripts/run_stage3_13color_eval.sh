@@ -10,8 +10,8 @@ STAGE1_DIR="${MOBILENET_DIR}/run6/output_run6/stage1_mm"
 PROBE_DIR="${MOBILENET_DIR}/run6/output_run6/color_probe"
 STAGE3_DIR="${MOBILENET_DIR}/run6/output_run6/stage3_multitask"
 LABEL_MAP_1235="${MOBILENET_DIR}/run5/output_run5/models/label_map.json"
-BODY_MAP_1235="${MOBILENET_DIR}/body_type/data/body_type_map_1235.json"
-ANNOTATIONS_CSV="${MOBILENET_DIR}/run3_letters_annotations.csv"
+BODY_MAP_1235="${MOBILENET_DIR}/annotations/body_type/class_wise/data/body_type_map_1235.json"
+ANNOTATIONS_CSV="${ANNOT_OUT_DIR}/annotation_run3_updated/annotations.csv"
 STAGE3_EPOCHS="${STAGE3_EPOCHS:-15}"
 
 echo "=== [1/4] Stage 3 Training (13-class color, no ColorJitter, ${STAGE3_EPOCHS} epochs) ==="
@@ -38,6 +38,7 @@ echo "=== [1/4] Stage 3 Training (13-class color, no ColorJitter, ${STAGE3_EPOCH
   --lr 2e-4 \
   --epochs "${STAGE3_EPOCHS}" \
   --save-pt \
+  --resume-auto \
   --output-dir "${STAGE3_DIR}" \
   "$@"
 
