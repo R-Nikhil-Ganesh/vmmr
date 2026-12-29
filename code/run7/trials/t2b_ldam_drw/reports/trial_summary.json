@@ -1,0 +1,90 @@
+{
+  "total_sec": 360.0,
+  "best": {
+    "best_epoch": 3,
+    "val": {
+      "overall_acc": 81.94,
+      "overall_macro_f1": 69.58,
+      "per_domain": {
+        "pm": {
+          "n": 12032,
+          "acc": 80.98,
+          "macro_f1": 71.39
+        },
+        "ext": {
+          "n": 12032,
+          "acc": 82.9,
+          "macro_f1": 60.43
+        }
+      },
+      "per_class_f1": {
+        "sedan": 81.65,
+        "suv": 91.37,
+        "hatchback": 78.39,
+        "coupe": 69.57,
+        "convertible": 35.48,
+        "wagon": 9.93,
+        "pickup": 76.93,
+        "van": 86.99,
+        "motorcycle": 95.9
+      }
+    },
+    "val_multibody_acc": 70.66
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "sec": 97.3,
+      "train_loss": 8.5725,
+      "train_acc": 79.67,
+      "val_acc": 80.95,
+      "val_macro_f1": 68.41,
+      "val_multibody_acc": 70.82,
+      "f1_sedan": 80.8,
+      "f1_suv": 91.34,
+      "f1_hatchback": 76.24,
+      "f1_coupe": 69.91,
+      "f1_convertible": 35.94,
+      "f1_wagon": 9.86,
+      "f1_pickup": 71.36,
+      "f1_van": 83.95,
+      "f1_motorcycle": 96.33
+    },
+    {
+      "epoch": 2,
+      "sec": 96.0,
+      "train_loss": 7.8104,
+      "train_acc": 79.21,
+      "val_acc": 81.69,
+      "val_macro_f1": 69.06,
+      "val_multibody_acc": 70.66,
+      "f1_sedan": 81.24,
+      "f1_suv": 91.52,
+      "f1_hatchback": 77.9,
+      "f1_coupe": 69.34,
+      "f1_convertible": 33.12,
+      "f1_wagon": 9.75,
+      "f1_pickup": 76.03,
+      "f1_van": 86.56,
+      "f1_motorcycle": 96.12
+    },
+    {
+      "epoch": 3,
+      "sec": 96.2,
+      "train_loss": 7.5455,
+      "train_acc": 79.72,
+      "val_acc": 81.94,
+      "val_macro_f1": 69.58,
+      "val_multibody_acc": 70.66,
+      "f1_sedan": 81.65,
+      "f1_suv": 91.37,
+      "f1_hatchback": 78.39,
+      "f1_coupe": 69.57,
+      "f1_convertible": 35.48,
+      "f1_wagon": 9.93,
+      "f1_pickup": 76.93,
+      "f1_van": 86.99,
+      "f1_motorcycle": 95.9
+    }
+  ]
+}

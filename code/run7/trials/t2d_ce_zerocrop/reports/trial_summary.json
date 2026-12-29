@@ -1,0 +1,90 @@
+{
+  "total_sec": 355.1,
+  "best": {
+    "best_epoch": 3,
+    "val": {
+      "overall_acc": 84.66,
+      "overall_macro_f1": 79.13,
+      "per_domain": {
+        "pm": {
+          "n": 12032,
+          "acc": 84.77,
+          "macro_f1": 80.92
+        },
+        "ext": {
+          "n": 12032,
+          "acc": 84.56,
+          "macro_f1": 72.15
+        }
+      },
+      "per_class_f1": {
+        "sedan": 83.98,
+        "suv": 94.37,
+        "hatchback": 79.28,
+        "coupe": 76.64,
+        "convertible": 57.67,
+        "wagon": 52.75,
+        "pickup": 85.91,
+        "van": 85.45,
+        "motorcycle": 96.16
+      }
+    },
+    "val_multibody_acc": 77.92
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "sec": 96.0,
+      "train_loss": 1.0807,
+      "train_acc": 82.48,
+      "val_acc": 83.44,
+      "val_macro_f1": 76.75,
+      "val_multibody_acc": 76.34,
+      "f1_sedan": 82.64,
+      "f1_suv": 94.25,
+      "f1_hatchback": 77.67,
+      "f1_coupe": 75.86,
+      "f1_convertible": 54.12,
+      "f1_wagon": 41.29,
+      "f1_pickup": 85.52,
+      "f1_van": 83.72,
+      "f1_motorcycle": 95.63
+    },
+    {
+      "epoch": 2,
+      "sec": 94.8,
+      "train_loss": 0.9029,
+      "train_acc": 83.44,
+      "val_acc": 84.41,
+      "val_macro_f1": 78.7,
+      "val_multibody_acc": 77.44,
+      "f1_sedan": 83.69,
+      "f1_suv": 94.38,
+      "f1_hatchback": 78.82,
+      "f1_coupe": 76.6,
+      "f1_convertible": 57.3,
+      "f1_wagon": 50.48,
+      "f1_pickup": 85.8,
+      "f1_van": 85.21,
+      "f1_motorcycle": 96.05
+    },
+    {
+      "epoch": 3,
+      "sec": 94.9,
+      "train_loss": 0.8384,
+      "train_acc": 84.4,
+      "val_acc": 84.66,
+      "val_macro_f1": 79.13,
+      "val_multibody_acc": 77.92,
+      "f1_sedan": 83.98,
+      "f1_suv": 94.37,
+      "f1_hatchback": 79.28,
+      "f1_coupe": 76.64,
+      "f1_convertible": 57.67,
+      "f1_wagon": 52.75,
+      "f1_pickup": 85.91,
+      "f1_van": 85.45,
+      "f1_motorcycle": 96.16
+    }
+  ]
+}

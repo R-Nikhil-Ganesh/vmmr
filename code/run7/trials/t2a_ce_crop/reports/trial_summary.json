@@ -1,0 +1,90 @@
+{
+  "total_sec": 356.8,
+  "best": {
+    "best_epoch": 3,
+    "val": {
+      "overall_acc": 84.74,
+      "overall_macro_f1": 79.27,
+      "per_domain": {
+        "pm": {
+          "n": 12032,
+          "acc": 84.65,
+          "macro_f1": 80.71
+        },
+        "ext": {
+          "n": 12032,
+          "acc": 84.82,
+          "macro_f1": 65.02
+        }
+      },
+      "per_class_f1": {
+        "sedan": 84.23,
+        "suv": 94.41,
+        "hatchback": 79.56,
+        "coupe": 76.45,
+        "convertible": 59.66,
+        "wagon": 51.38,
+        "pickup": 86.6,
+        "van": 85.24,
+        "motorcycle": 95.93
+      }
+    },
+    "val_multibody_acc": 76.81
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "sec": 96.6,
+      "train_loss": 1.0939,
+      "train_acc": 82.45,
+      "val_acc": 83.37,
+      "val_macro_f1": 76.54,
+      "val_multibody_acc": 75.39,
+      "f1_sedan": 82.79,
+      "f1_suv": 94.17,
+      "f1_hatchback": 77.67,
+      "f1_coupe": 75.45,
+      "f1_convertible": 53.68,
+      "f1_wagon": 39.28,
+      "f1_pickup": 86.32,
+      "f1_van": 83.63,
+      "f1_motorcycle": 95.85
+    },
+    {
+      "epoch": 2,
+      "sec": 94.9,
+      "train_loss": 0.912,
+      "train_acc": 83.34,
+      "val_acc": 84.4,
+      "val_macro_f1": 78.6,
+      "val_multibody_acc": 76.5,
+      "f1_sedan": 83.89,
+      "f1_suv": 94.38,
+      "f1_hatchback": 79.11,
+      "f1_coupe": 76.18,
+      "f1_convertible": 57.73,
+      "f1_wagon": 48.6,
+      "f1_pickup": 86.84,
+      "f1_van": 84.85,
+      "f1_motorcycle": 95.81
+    },
+    {
+      "epoch": 3,
+      "sec": 94.8,
+      "train_loss": 0.8432,
+      "train_acc": 84.26,
+      "val_acc": 84.74,
+      "val_macro_f1": 79.27,
+      "val_multibody_acc": 76.81,
+      "f1_sedan": 84.23,
+      "f1_suv": 94.41,
+      "f1_hatchback": 79.56,
+      "f1_coupe": 76.45,
+      "f1_convertible": 59.66,
+      "f1_wagon": 51.38,
+      "f1_pickup": 86.6,
+      "f1_van": 85.24,
+      "f1_motorcycle": 95.93
+    }
+  ]
+}

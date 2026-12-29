@@ -1,0 +1,10 @@
+{
+  "layer": "Embedding",
+  "tap_idx": -1,
+  "channels": 1280,
+  "lin_top1": 87.56,
+  "lin_macro_f1": 87.53,
+  "mlp_top1": 89.78,
+  "mlp_macro_f1": 89.78,
+  "per_class_f1_mlp": "{\"sedan\": 84.61, \"suv\": 90.6, \"hatchback\": 85.2, \"coupe\": 81.88, \"convertible\": 89.99, \"wagon\": 89.11, \"pickup\": 94.92, \"van\": 92.23, \"motorcycle\": 99.5}"
+}

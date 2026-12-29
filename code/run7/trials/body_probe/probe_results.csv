@@ -1,0 +1,8 @@
+layer,tap_idx,channels,lin_top1,lin_macro_f1,mlp_top1,mlp_macro_f1,per_class_f1_mlp
+L6,6,32,38.8,37.77,44.6,44.27,"{""sedan"": 39.77, ""suv"": 33.2, ""hatchback"": 35.04, ""coupe"": 33.43, ""convertible"": 33.82, ""wagon"": 28.47, ""pickup"": 50.65, ""van"": 49.11, ""motorcycle"": 94.96}"
+L10,10,64,47.18,46.78,53.96,53.84,"{""sedan"": 46.33, ""suv"": 48.63, ""hatchback"": 43.53, ""coupe"": 41.02, ""convertible"": 46.32, ""wagon"": 40.76, ""pickup"": 62.8, ""van"": 57.62, ""motorcycle"": 97.6}"
+L13,13,96,53.49,53.19,63.18,63.0,"{""sedan"": 55.63, ""suv"": 58.62, ""hatchback"": 51.89, ""coupe"": 50.41, ""convertible"": 62.41, ""wagon"": 48.18, ""pickup"": 73.74, ""van"": 67.71, ""motorcycle"": 98.4}"
+L16,16,160,74.96,74.95,81.73,81.75,"{""sedan"": 75.37, ""suv"": 81.44, ""hatchback"": 76.72, ""coupe"": 69.5, ""convertible"": 80.0, ""wagon"": 76.14, ""pickup"": 89.44, ""van"": 87.74, ""motorcycle"": 99.4}"
+L17,17,320,80.8,80.79,86.27,86.27,"{""sedan"": 80.65, ""suv"": 84.98, ""hatchback"": 81.4, ""coupe"": 76.84, ""convertible"": 85.54, ""wagon"": 82.94, ""pickup"": 93.6, ""van"": 91.24, ""motorcycle"": 99.2}"
+L18,18,1280,82.6,82.56,89.4,89.42,"{""sedan"": 84.7, ""suv"": 90.71, ""hatchback"": 83.5, ""coupe"": 81.98, ""convertible"": 89.59, ""wagon"": 86.65, ""pickup"": 95.63, ""van"": 92.45, ""motorcycle"": 99.6}"
+Embedding,-1,1280,87.56,87.53,89.78,89.78,"{""sedan"": 84.61, ""suv"": 90.6, ""hatchback"": 85.2, ""coupe"": 81.88, ""convertible"": 89.99, ""wagon"": 89.11, ""pickup"": 94.92, ""van"": 92.23, ""motorcycle"": 99.5}"

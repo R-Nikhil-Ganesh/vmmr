@@ -1,0 +1,55 @@
+{
+  "checkpoint": "repo-clone/vmmr/code/run7/trials/t3_joint_smoke/models/mobilenet_v2_best.pt",
+  "latency": {
+    "pt_b1_ms_per_img": 3.386,
+    "pt_b32_ms_per_img": 0.876
+  },
+  "test_platesmania": {
+    "n": 109340,
+    "model_top1": 93.22,
+    "make_acc": 98.81,
+    "body_acc": 87.62,
+    "body_macro_f1": 84.8,
+    "body_per_class_f1": {
+      "sedan": 86.98,
+      "suv": 94.44,
+      "hatchback": 82.42,
+      "coupe": 80.84,
+      "convertible": 72.52,
+      "wagon": 68.87,
+      "pickup": 88.95,
+      "van": 91.08,
+      "motorcycle": 97.14
+    },
+    "multibody_acc": 75.32
+  },
+  "test_external": {
+    "n": 43462,
+    "model_top1": 96.56,
+    "make_acc": 98.87,
+    "body_acc": 89.66,
+    "body_macro_f1": 82.6,
+    "body_per_class_f1": {
+      "sedan": 91.62,
+      "suv": 95.79,
+      "hatchback": 79.0,
+      "coupe": 78.53,
+      "convertible": 62.56,
+      "wagon": 70.56,
+      "pickup": 93.69,
+      "van": 89.08,
+      "motorcycle": 0.0
+    },
+    "multibody_acc": 79.68
+  },
+  "color_compcars_cctv_gt": {
+    "n": 20516,
+    "top1": 86.88,
+    "macro_f1": 69.94
+  },
+  "color_vcorr_test": {
+    "n": 1556,
+    "top1": 93.12,
+    "macro_f1": 93.01
+  }
+}
